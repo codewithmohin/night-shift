@@ -1,0 +1,83 @@
+{
+  "project": "sample-app-2",
+  "cycle": 10,
+  "scannedAt": "2026-12-20T18:08:18.858Z",
+  "total": 4,
+  "inScope": 4,
+  "candidateCount": 4,
+  "skipped": [],
+  "retrying": [],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "ERROR",
+        "actual": "3",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKT5c_xr3C4QNlFcwRI",
+      "rule": "javascript:S1862",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/stock.js",
+      "line": 17,
+      "message": "This condition is covered by the one on line 15"
+    },
+    {
+      "key": "AaKT5c_xr3C4QNlFcwRJ",
+      "rule": "javascript:S905",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/stock.js",
+      "line": 25,
+      "message": "Expected an assignment or function call and instead saw an expression."
+    },
+    {
+      "key": "AaKUez50Pz3OZibHpIMA",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app-2/format.js",
+      "line": 26,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    },
+    {
+      "key": "AaKT5c-Or3C4QNlFcwRE",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app-2/orders.js",
+      "line": 28,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    }
+  ]
+}

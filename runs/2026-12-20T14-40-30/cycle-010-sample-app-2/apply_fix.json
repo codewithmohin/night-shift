@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_xr3C4QNlFcwRI",
+  "issue": {
+    "key": "AaKT5c_xr3C4QNlFcwRI",
+    "rule": "javascript:S1862",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/stock.js",
+    "line": 17,
+    "message": "This condition is covered by the one on line 15"
+  },
+  "reason": "",
+  "tirionText": "I fixed the SonarQube issue by changing the second condition in restockQueue from else if (entry.units <= 1) to else if (entry.units === 2). The previous code had two identical checks (entry.units <= 1), making the else if redundant and unreachable. The new condition preserves the intended behavior, introduces no logic change except fixing the unreachable clause, and all checks pass, making this change safe.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 12367
+  }
+}

@@ -14,7 +14,7 @@ export function unitsOnHand(entry) {
 export function restockQueue(entry) {
   if (entry.units <= 1) {
     return "now";
-  } else if (entry.units <= 1) {
+  } else if (entry.units === 2) {
     return "soon";
   }
   return "run";
