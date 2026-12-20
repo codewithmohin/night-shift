@@ -1,0 +1,24 @@
+{
+  "name": "my-night-shift",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Night Shift: an Omega agent crew that fixes SonarQube issues through Tirion while you sleep.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "crew": "node crew/run.mjs",
+    "once": "node crew/run.mjs --once",
+    "check": "node --test sample-app/test/*.test.js",
+    "test": "node --test selftest/*.test.mjs sample-app/test/*.test.js",
+    "report": "node crew/report.mjs",
+    "reset": "node scripts/reset.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.0",
+    "@future-agi/omega-memory": "^1.8.0",
+    "@future-agi/omega-sdk": "^1.8.0"
+  }
+}

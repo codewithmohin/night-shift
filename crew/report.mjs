@@ -1,0 +1,130 @@
+/**
+ * The morning report: what got fixed, what failed, what needs a person, and how long it ran.
+ * Plain markdown, honest about the parts that did not work.
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readJson, readJsonLines, writeJsonAtomic } from "./paths.mjs";
+
+const OUTCOME_WORDS = {
+  fixed: "fixed and confirmed by SonarQube",
+  unconfirmed: "committed, waiting for SonarQube",
+  committed: "committed locally, not pushed",
+  discarded: "thrown away: the checks failed",
+  reverted: "reverted: SonarQube still reported it",
+  failed: "failed"
+};
+
+function durationText(from, to) {
+  const ms = Math.max(0, Date.parse(to) - Date.parse(from));
+  const minutes = Math.round(ms / 60_000);
+  const hours = Math.floor(minutes / 60);
+  return hours === 0 ? `${minutes}m` : `${hours}h ${minutes % 60}m`;
+}
+
+/** The night's attempts, split by what happened to them. */
+export function fixedAndFailed(state) {
+  const attempts = Object.values(state.attempts ?? {});
+  return {
+    fixed: attempts.filter((attempt) => attempt.outcome === "fixed"),
+    pending: attempts.filter((attempt) => ["unconfirmed", "committed"].includes(attempt.outcome)),
+    lost: attempts.filter((attempt) => ["failed", "discarded", "reverted"].includes(attempt.outcome))
+  };
+}
+
+/**
+ * @param {{state: any, paths: any, gate: any, settings: any, journal?: any[]}} input
+ */
+export function buildReport(input) {
+  const { state, paths, gate, settings } = input;
+  const journal = input.journal ?? readJsonLines(paths.journal);
+  const { fixed, pending, lost } = fixedAndFailed(state);
+  const end = state.finishedAt ?? new Date().toISOString();
+  const lines = [];
+  lines.push(`# Morning report: night ${state.runId}`, "");
+  lines.push(
+    `Ran from ${state.startedAt} to ${end} (${durationText(state.startedAt, end)}), ` +
+      `${state.cycle} cycles, ${settings?.projects?.length ?? 1} project(s), stop reason: ${state.stopReason ?? "running"}.`,
+    ""
+  );
+  lines.push(`SonarQube quality gate now: **${gate?.status ?? "UNKNOWN"}**`, "");
+  lines.push("## Fixed", "");
+  if (fixed.length === 0) lines.push("Nothing was confirmed fixed tonight.", "");
+  for (const attempt of fixed) {
+    const commit = attempt.commit ? ` (commit ${attempt.commit})` : "";
+    lines.push(`- \`${attempt.rule ?? "issue"}\` in \`${attempt.path ?? "?"}\`${commit}: ${attempt.note ?? ""}`);
+  }
+  if (fixed.length > 0) lines.push("");
+  if (pending.length > 0) {
+    lines.push("## Committed, not confirmed", "");
+    lines.push("These changes passed the project's checks but SonarQube has not confirmed them yet. Push, then check the gate again.", "");
+    for (const attempt of pending) {
+      lines.push(`- \`${attempt.rule ?? "issue"}\` in \`${attempt.path ?? "?"}\`: ${attempt.reason ?? ""}`);
+    }
+    lines.push("");
+  }
+  lines.push("## Did not land", "");
+  if (lost.length === 0) lines.push("Nothing failed.", "");
+  for (const attempt of lost) {
+    const why = attempt.reason ? ` (${attempt.reason})` : "";
+    lines.push(`- \`${attempt.rule ?? "issue"}\` in \`${attempt.path ?? "?"}\`: ${OUTCOME_WORDS[attempt.outcome] ?? attempt.outcome}${why}`);
+  }
+  lines.push("");
+  lines.push("## Needs you", "");
+  const needs = [];
+  if ((gate?.status ?? "UNKNOWN") !== "OK") needs.push(`The quality gate is ${gate?.status ?? "unknown"}: open the project and look at the new issues.`);
+  if (pending.length > 0) needs.push("Push the commits that are still local, then check the gate again.");
+  if (lost.length > 0) needs.push(`${lost.length} issue(s) need a person: see "Did not land".`);
+  if (needs.length === 0) needs.push("Nothing. The gate is green.");
+  for (const need of needs) lines.push(`- ${need}`);
+  lines.push("");
+  lines.push("## The night", "");
+  lines.push(
+    `- ${state.totals.fixed} fixed, ${state.totals.unconfirmed} unconfirmed, ${state.totals.discarded} discarded, ` +
+      `${state.totals.reverted} reverted, ${state.totals.failed} failed, ${state.totals.idleCycles} idle cycles.`
+  );
+  lines.push(`- Log: \`${paths.log}\``);
+  lines.push(`- Every cycle: \`${paths.journal}\``);
+  lines.push(`- Checkpoints: \`${paths.checkpoints}\``);
+  const errors = journal.filter((line) => line.outcome === "error");
+  if (errors.length > 0) {
+    lines.push("");
+    lines.push("### What went wrong", "");
+    for (const error of errors.slice(-10)) lines.push(`- ${error.at} ${error.project}: ${error.note}`);
+  }
+  lines.push("");
+  return lines.join("\n");
+}
+
+/** Write the report beside the log and point `runs/latest.json` at it. */
+export function writeReport(input) {
+  const { state, paths, gate } = input;
+  const markdown = buildReport(input);
+  writeJsonAtomic(paths.report.replace(/\.md$/, ".json"), { at: new Date().toISOString(), gate });
+  writeFileSync(paths.report, markdown);
+  writeJsonAtomic(paths.latest, { runId: state.runId, report: paths.report, log: paths.log });
+  return paths.report;
+}
+
+/** `npm run report`: print the newest report, or the one from a named night. */
+export function latestReport(root, runId) {
+  if (runId !== undefined) {
+    const file = `${root}/runs/${runId}/morning-report.md`;
+    return existsSync(file) ? readFileSync(file, "utf8") : undefined;
+  }
+  const latest = readJson(`${root}/runs/latest.json`, undefined);
+  if (latest !== undefined && existsSync(latest.report)) return readFileSync(latest.report, "utf8");
+  return undefined;
+}
+
+// `npm run report`: print the newest morning report.
+if (process.argv[1] === new URL(import.meta.url).pathname) {
+  const root = process.cwd();
+  const runId = process.argv[2];
+  const report = latestReport(root, runId);
+  if (report === undefined) {
+    process.stderr.write("no morning report yet: run the crew first, or pass a run id from runs/\n");
+    process.exitCode = 1;
+  } else {
+    process.stdout.write(report);
+  }
+}

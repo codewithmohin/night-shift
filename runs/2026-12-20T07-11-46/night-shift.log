@@ -1,0 +1,5 @@
+Night Shift 2026-12-20T07-11-46: sample-app
+07:11:46  start     6h, a cycle every 600s, push on
+07:11:46  start     this night ends at 2026-12-20T13:11:46.125Z
+07:11:46  error     /home/mohin/night-shift-omega/my-night-shift is not a git repository, and the crew commits every fix it keeps
+07:11:46  error     run `git init` here, or start the crew inside the repository it should work on

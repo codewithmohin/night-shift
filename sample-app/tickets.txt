@@ -1,0 +1,4 @@
+T-1042|Card reader offline in store 12|1|2026-12-21|asha|hardware,store
+T-1043|Refund not showing on statement|2|2026-12-23|rahul|billing
+T-1044|Add GST number to invoice PDF|3|2026-12-28||billing,pdf
+T-1045|Login loop on the Android app|1|2026-12-20|meera|mobile

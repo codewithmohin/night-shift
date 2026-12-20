@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "name": "sample-app",
+      "path": ".",
+      "includePaths": ["sample-app/"],
+      "checks": { "command": ["npm", "run", "check"], "timeoutSeconds": 180 },
+      "sonar": { "projectKey": "codewithmohin_night-shift", "host": "https://sonarcloud.io" }
+    }
+  ],
+  "fixer": { "command": ["tirion"], "timeoutSeconds": 900 },
+  "sonar": { "analysisTimeoutSeconds": 480, "pollSeconds": 15 }
+}
