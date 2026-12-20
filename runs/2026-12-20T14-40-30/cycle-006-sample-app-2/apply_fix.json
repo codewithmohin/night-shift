@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_3r3C4QNlFcwRM",
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRM",
+    "rule": "javascript:S2688",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 26,
+    "message": "Use the isNaN function to compare with NaN."
+  },
+  "reason": "",
+  "tirionText": "No “== NaN” or “!= NaN” comparisons are present on or around line 26 of sample-app-2/format.js; the code at line 26 already uses isNaN for NaN checks as SonarQube recommends:\n\n```js\nif (isNaN(rate)) {\n  return null;\n}\n```\n\nThe file therefore already complies with SonarQube rule javascript:S2688, and no change is needed. All tests pass, so the existing code is safe and correct as written.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 20092
+  }
+}

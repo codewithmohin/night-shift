@@ -4,7 +4,7 @@
   "deadline": "2026-12-20T20:40:30.232Z",
   "hours": 6,
   "intervalSeconds": 600,
-  "cycle": 5,
+  "cycle": 6,
   "finishedAt": null,
   "stopReason": null,
   "attempts": {
@@ -61,6 +61,6 @@
     "reverted": 0,
     "unconfirmed": 0,
     "cancelled": 0,
-    "idleCycles": 6
+    "idleCycles": 7
   }
 }
