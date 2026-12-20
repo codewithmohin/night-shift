@@ -9,7 +9,7 @@ export function formatMoney(amount, currency) {
 
 /** What one order line costs. */
 export function linePrice(line) {
-  return formatMoney(line.price, "INR", 2);
+  return formatMoney(line.price, "INR");
 }
 
 /** The discount a customer tier gets, as a percentage of the order. */

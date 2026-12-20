@@ -1,0 +1,137 @@
+{
+  "project": "sample-app-2",
+  "cycle": 2,
+  "scannedAt": "2026-12-20T14:50:34.818Z",
+  "total": 10,
+  "inScope": 10,
+  "candidateCount": 10,
+  "skipped": [],
+  "retrying": [],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "ERROR",
+        "actual": "4",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKT5c_3r3C4QNlFcwRK",
+      "rule": "javascript:S930",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app-2/format.js",
+      "line": 12,
+      "message": "This function expects 2 arguments, but 3 were provided."
+    },
+    {
+      "key": "AaKT5c_xr3C4QNlFcwRH",
+      "rule": "javascript:S4125",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app-2/stock.js",
+      "line": 7,
+      "message": "Invalid typeof comparison value."
+    },
+    {
+      "key": "AaKT5c_3r3C4QNlFcwRL",
+      "rule": "javascript:S1763",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/format.js",
+      "line": 21,
+      "message": "Unreachable code."
+    },
+    {
+      "key": "AaKT5c_3r3C4QNlFcwRM",
+      "rule": "javascript:S2688",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/format.js",
+      "line": 27,
+      "message": "Use the isNaN function to compare with NaN."
+    },
+    {
+      "key": "AaKT5c_3r3C4QNlFcwRN",
+      "rule": "javascript:S1244",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/format.js",
+      "line": 36,
+      "message": "Do not check floating point equality or inequality with exact values, use a range instead."
+    },
+    {
+      "key": "AaKT5c-Or3C4QNlFcwRF",
+      "rule": "javascript:S1751",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/orders.js",
+      "line": 36,
+      "message": "Invalid loop. Its body allows only one iteration."
+    },
+    {
+      "key": "AaKT5c-Or3C4QNlFcwRG",
+      "rule": "javascript:S2123",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/orders.js",
+      "line": 46,
+      "message": "Remove this increment or correct the code not to waste it."
+    },
+    {
+      "key": "AaKT5c_xr3C4QNlFcwRI",
+      "rule": "javascript:S1862",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/stock.js",
+      "line": 17,
+      "message": "This condition is covered by the one on line 15"
+    },
+    {
+      "key": "AaKT5c_xr3C4QNlFcwRJ",
+      "rule": "javascript:S905",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app-2/stock.js",
+      "line": 25,
+      "message": "Expected an assignment or function call and instead saw an expression."
+    },
+    {
+      "key": "AaKT5c-Or3C4QNlFcwRE",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app-2/orders.js",
+      "line": 28,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    }
+  ]
+}

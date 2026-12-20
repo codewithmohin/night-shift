@@ -1,0 +1,63 @@
+Night Shift 2026-12-20T14-40-30: sample-app, sample-app-2
+14:40:30  start     6h, a cycle every 600s, push on
+14:40:30  start     this night ends at 2026-12-20T20:40:30.232Z
+14:40:30  start     Tirion tirion 0.5.0.983+a793bae22837
+14:40:30  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate OK
+14:40:30  model     agents think with the offline model night-shift-offline (set OMEGA_LIVE_MODEL to use a real one)
+14:40:30  cycle     sample-app: cycle 1 starts
+14:40:30  checkpoint sample-app: cycle 1 saved after superstep 0, next scan
+14:40:31  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 1, next triage
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 2, next fixer
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 3, next apply_fix
+14:40:31  fix       sample-app: nothing to fix this cycle
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 4, next verify
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 5, next publish
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 6, next scribe
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 7, next record
+14:40:31  cycle     sample-app: cycle 1 done (idle)
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 8, next final
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+14:40:31  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+14:40:31  cycle     sample-app-2: cycle 1 starts
+14:40:31  checkpoint sample-app-2: cycle 1 saved after superstep 0, next scan
+14:40:32  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 1, next triage
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 2, next fixer
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 3, next apply_fix
+14:40:32  fix       sample-app-2: nothing to fix this cycle
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 4, next verify
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 5, next publish
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 6, next scribe
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 7, next record
+14:40:32  cycle     sample-app-2: cycle 1 done (idle)
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 8, next final
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+14:40:32  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+14:40:32  wait      next cycle at 2:50:32 PM (600s)
+14:50:32  cycle     sample-app: cycle 2 starts
+14:50:32  checkpoint sample-app: cycle 2 saved after superstep 0, next scan
+14:50:34  scan      sample-app: 10 open, 0 in scope, 0 to try, gate ERROR
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 1, next triage
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 2, next fixer
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 3, next apply_fix
+14:50:34  fix       sample-app: nothing to fix this cycle
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 4, next verify
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 5, next publish
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 6, next scribe
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 7, next record
+14:50:34  cycle     sample-app: cycle 2 done (idle)
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 8, next final
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 9, next end
+14:50:34  checkpoint sample-app: cycle 2 saved after superstep 9, next end
+14:50:34  cycle     sample-app-2: cycle 2 starts
+14:50:34  checkpoint sample-app-2: cycle 2 saved after superstep 0, next scan
+14:50:34  scan      sample-app-2: 10 open, 10 in scope, 10 to try, gate ERROR
+14:50:34  checkpoint sample-app-2: cycle 2 saved after superstep 1, next triage
+14:50:34  checkpoint sample-app-2: cycle 2 saved after superstep 2, next fixer
+14:50:34  checkpoint sample-app-2: cycle 2 saved after superstep 3, next apply_fix
+14:50:34  fix       sample-app-2: Tirion is working on javascript:S930 in sample-app-2/format.js:12
+14:50:52  fix       sample-app-2: Tirion finished in 18s (completed)
+14:50:52  checkpoint sample-app-2: cycle 2 saved after superstep 4, next verify
+14:50:52  check     sample-app-2: npm run check passed
+14:50:52  checkpoint sample-app-2: cycle 2 saved after superstep 5, next publish

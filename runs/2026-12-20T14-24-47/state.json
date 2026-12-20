@@ -5,8 +5,8 @@
   "hours": 6,
   "intervalSeconds": 600,
   "cycle": 2,
-  "finishedAt": null,
-  "stopReason": null,
+  "finishedAt": "2026-12-20T14:40:28.647Z",
+  "stopReason": "signal",
   "attempts": {},
   "totals": {
     "fixed": 0,

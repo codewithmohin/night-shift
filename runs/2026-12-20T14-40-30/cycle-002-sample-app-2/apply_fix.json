@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_3r3C4QNlFcwRK",
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRK",
+    "rule": "javascript:S930",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 12,
+    "message": "This function expects 2 arguments, but 3 were provided."
+  },
+  "reason": "",
+  "tirionText": "I removed the third argument (2) from the call to formatMoney in linePrice, so it now calls formatMoney(line.price, \"INR\"). This fixes the SonarQube issue (rule javascript:S930) by matching the function's expected 2 arguments, not 3. All checks passed, confirming the change is safe and preserves behavior.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 17762
+  }
+}

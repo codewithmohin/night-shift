@@ -1,0 +1,8 @@
+crew: fix AaKT5c_3r3C4QNlFcwRK in sample-app-2
+
+Fixed by the Night Shift crew: Triage picked the issue, the Fixer wrote the work order,
+Tirion made the change, and the project's own checks passed before it was committed.
+
+issue: AaKT5c_3r3C4QNlFcwRK
+night: 2026-12-20T14-40-30
+cycle: 2
