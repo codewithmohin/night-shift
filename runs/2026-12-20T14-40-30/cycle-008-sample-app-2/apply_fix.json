@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c-Or3C4QNlFcwRF",
+  "issue": {
+    "key": "AaKT5c-Or3C4QNlFcwRF",
+    "rule": "javascript:S1751",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/orders.js",
+    "line": 36,
+    "message": "Invalid loop. Its body allows only one iteration."
+  },
+  "reason": "",
+  "tirionText": "I changed the for loop in the findLine function from an unconditional early return—which meant the loop could only execute once, regardless of how many items were in the array—to a conditional check that returns only when line.reference matches the reference. This fix ensures the loop correctly searches all lines for a match, and it passed all checks, so it is safe and resolves the bug SonarQube reported.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 13302
+  }
+}

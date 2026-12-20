@@ -4,7 +4,7 @@
   "deadline": "2026-12-20T20:40:30.232Z",
   "hours": 6,
   "intervalSeconds": 600,
-  "cycle": 7,
+  "cycle": 8,
   "finishedAt": null,
   "stopReason": null,
   "attempts": {
@@ -67,15 +67,30 @@
       "commit": "066ad81",
       "reason": "issue gone, gate ERROR",
       "note": "Cycle 6: javascript:S2688 in sample-app-2/format.js:26, the project's checks passed and SonarQube confirmed the issue is gone."
+    },
+    "sample-app-2::AaKT5c_3r3C4QNlFcwRN": {
+      "project": "sample-app-2",
+      "issueKey": "AaKT5c_3r3C4QNlFcwRN",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-20T17:36:19.952Z",
+      "at": "2026-12-20T17:36:19.952Z",
+      "rule": "javascript:S1244",
+      "path": "sample-app-2/format.js",
+      "line": 35,
+      "commit": "9892c36",
+      "reason": "issue gone, gate ERROR",
+      "note": "Cycle 7: javascript:S1244 in sample-app-2/format.js:35, the project's checks passed and SonarQube confirmed the issue is gone."
     }
   },
   "totals": {
-    "fixed": 4,
+    "fixed": 5,
     "failed": 0,
     "discarded": 0,
     "reverted": 0,
     "unconfirmed": 0,
     "cancelled": 0,
-    "idleCycles": 8
+    "idleCycles": 9
   }
 }

@@ -34,7 +34,9 @@ export function parseQuantity(value) {
 /** The first line with this reference, or undefined when the order has none. */
 export function findLine(lines, reference) {
   for (const line of lines) {
-    return line.reference === reference ? line : undefined;
+    if (line.reference === reference) {
+      return line;
+    }
   }
   return undefined;
 }
