@@ -25,7 +25,7 @@ export function parseLines(text) {
 
 export function parseQuantity(value) {
   const number = Number(value);
-  if (isNaN(number)) {
+  if (Number.isNaN(number)) {
     return DEFAULT_QUANTITY;
   }
   return number;

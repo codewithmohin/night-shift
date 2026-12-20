@@ -1,0 +1,56 @@
+{
+  "project": "sample-app-2",
+  "cycle": 13,
+  "scannedAt": "2026-12-20T18:41:18.249Z",
+  "total": 1,
+  "inScope": 1,
+  "candidateCount": 1,
+  "skipped": [],
+  "retrying": [],
+  "gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKT5c-Or3C4QNlFcwRE",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app-2/orders.js",
+      "line": 28,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    }
+  ]
+}

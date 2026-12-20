@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c-Or3C4QNlFcwRE",
+  "issue": {
+    "key": "AaKT5c-Or3C4QNlFcwRE",
+    "rule": "javascript:S7773",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "path": "sample-app-2/orders.js",
+    "line": 28,
+    "message": "Prefer `Number.isNaN` over `isNaN`."
+  },
+  "reason": "",
+  "tirionText": "I changed the condition on line 28 of sample-app-2/orders.js from isNaN(number) to Number.isNaN(number) to comply with the SonarQube rule javascript:S7773, which prefers Number.isNaN for safer and more predictable NaN checks. This change is safe because Number.isNaN only returns true when its argument is actually the number NaN, matching the intended logic without affecting other behaviors. All checks passed after this change.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 12879
+  }
+}

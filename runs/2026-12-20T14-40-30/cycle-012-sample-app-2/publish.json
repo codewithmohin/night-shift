@@ -1,0 +1,10 @@
+{
+  "outcome": "fixed",
+  "commit": "bd34bca",
+  "sonar": {
+    "confirmed": true,
+    "detail": "issue gone, gate OK",
+    "gate": "OK"
+  },
+  "reason": "issue gone, gate OK"
+}

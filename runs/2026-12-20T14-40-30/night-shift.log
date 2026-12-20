@@ -448,3 +448,38 @@ Nothing failed.
 18:30:41  checkpoint sample-app-2: cycle 12 saved after superstep 4, next verify
 18:30:41  check     sample-app-2: npm run check passed
 18:30:41  checkpoint sample-app-2: cycle 12 saved after superstep 5, next publish
+18:30:43  publish   sample-app-2: pushed bd34bca, waiting for SonarQube to analyse it
+18:31:16  publish   sample-app-2: fixed bd34bca (issue gone, gate OK)
+18:31:16  checkpoint sample-app-2: cycle 12 saved after superstep 6, next scribe
+18:31:16  checkpoint sample-app-2: cycle 12 saved after superstep 7, next record
+18:31:16  cycle     sample-app-2: cycle 12 done (fixed)
+18:31:16  checkpoint sample-app-2: cycle 12 saved after superstep 8, next final
+18:31:16  checkpoint sample-app-2: cycle 12 saved after superstep 9, next end
+18:31:16  checkpoint sample-app-2: cycle 12 saved after superstep 9, next end
+18:31:16  wait      next cycle at 6:41:16 PM (600s)
+18:41:16  cycle     sample-app: cycle 13 starts
+18:41:16  checkpoint sample-app: cycle 13 saved after superstep 0, next scan
+18:41:17  scan      sample-app: 1 open, 0 in scope, 0 to try, gate OK
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 1, next triage
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 2, next fixer
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 3, next apply_fix
+18:41:17  fix       sample-app: nothing to fix this cycle
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 4, next verify
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 5, next publish
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 6, next scribe
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 7, next record
+18:41:17  cycle     sample-app: cycle 13 done (idle)
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 8, next final
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 9, next end
+18:41:17  checkpoint sample-app: cycle 13 saved after superstep 9, next end
+18:41:17  cycle     sample-app-2: cycle 13 starts
+18:41:17  checkpoint sample-app-2: cycle 13 saved after superstep 0, next scan
+18:41:18  scan      sample-app-2: 1 open, 1 in scope, 1 to try, gate OK
+18:41:18  checkpoint sample-app-2: cycle 13 saved after superstep 1, next triage
+18:41:18  checkpoint sample-app-2: cycle 13 saved after superstep 2, next fixer
+18:41:18  checkpoint sample-app-2: cycle 13 saved after superstep 3, next apply_fix
+18:41:18  fix       sample-app-2: Tirion is working on javascript:S7773 in sample-app-2/orders.js:28
+18:41:31  fix       sample-app-2: Tirion finished in 13s (completed)
+18:41:31  checkpoint sample-app-2: cycle 13 saved after superstep 4, next verify
+18:41:31  check     sample-app-2: npm run check passed
+18:41:31  checkpoint sample-app-2: cycle 13 saved after superstep 5, next publish
