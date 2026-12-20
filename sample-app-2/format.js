@@ -18,7 +18,6 @@ export function discountFor(tier) {
     return 15;
   }
   return 0;
-  return 5;
 }
 
 /** The rate a step maps to, or null when the step is not a number. */

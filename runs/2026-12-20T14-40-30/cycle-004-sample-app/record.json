@@ -1,0 +1,16 @@
+{
+  "cycle": 4,
+  "project": "sample-app",
+  "outcome": "idle",
+  "issueKey": null,
+  "note": "Cycle 4: nothing to fix, the queue was empty or the change was skipped.",
+  "totals": {
+    "fixed": 2,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 5
+  }
+}

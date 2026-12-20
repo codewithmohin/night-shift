@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_3r3C4QNlFcwRL",
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRL",
+    "rule": "javascript:S1763",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 21,
+    "message": "Unreachable code."
+  },
+  "reason": "",
+  "tirionText": "I removed the unreachable code by deleting the redundant second \"return 5;\" statement in the discountFor function, leaving only \"return 0;\" after the gold tier check. This change is safe because code after a return statement cannot be executed, and the logic now matches the intended behavior: gold tier returns 15, everything else returns 0. All checks passed with this edit.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 14157
+  }
+}

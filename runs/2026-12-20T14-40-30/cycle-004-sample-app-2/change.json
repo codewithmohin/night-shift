@@ -1,0 +1,3 @@
+{
+  "diff": ".../checkpoint-sample-app-2.json                   |  2 +-\n .../2026-12-20T14-40-30/checkpoint-sample-app.json |  2 +-\n runs/2026-12-20T14-40-30/checkpoints.jsonl         | 22 ++++++++++++++\n runs/2026-12-20T14-40-30/cycles.jsonl              |  2 ++\n runs/2026-12-20T14-40-30/night-shift.log           | 35 ++++++++++++++++++++++\n runs/2026-12-20T14-40-30/state.json                | 21 +++++++++++--\n sample-app-2/format.js                             |  1 -\n 7 files changed, 79 insertions(+), 6 deletions(-)"
+}
