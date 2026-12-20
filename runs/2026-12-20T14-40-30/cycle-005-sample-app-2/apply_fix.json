@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_3r3C4QNlFcwRM",
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRM",
+    "rule": "javascript:S2688",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 26,
+    "message": "Use the isNaN function to compare with NaN."
+  },
+  "reason": "",
+  "tirionText": "I replaced the incorrect comparison rate === Number.NaN at line 26 in sample-app-2/format.js with the correct isNaN(rate) check. This change directly addresses the SonarQube javascript:S2688 issue—rate === Number.NaN always fails because NaN is not equal to itself, while isNaN(rate) properly detects NaN values. All tests passed, confirming the fix is safe and the behavior is unchanged outside this check.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 13213
+  }
+}
