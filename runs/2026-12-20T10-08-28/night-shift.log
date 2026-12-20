@@ -1,0 +1,17 @@
+Night Shift 2026-12-20T10-08-28: sample-app
+10:08:28  start     6h, a cycle every 600s, push on
+10:08:28  start     this night ends at 2026-12-20T16:08:28.440Z
+10:08:28  start     Tirion tirion 0.5.0.983+a793bae22837
+10:08:30  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate ERROR
+10:08:30  model     agents think with the offline model night-shift-offline (set OMEGA_LIVE_MODEL to use a real one)
+10:08:30  cycle     sample-app: cycle 1 starts
+10:08:30  checkpoint sample-app: cycle 1 saved after superstep 0, next scan
+10:08:33  scan      sample-app: 14 open, 14 in scope, 14 to try, gate ERROR
+10:08:34  checkpoint sample-app: cycle 1 saved after superstep 1, next triage
+10:08:34  checkpoint sample-app: cycle 1 saved after superstep 2, next fixer
+10:08:34  checkpoint sample-app: cycle 1 saved after superstep 3, next apply_fix
+10:08:34  fix       sample-app: Tirion is working on javascript:S4125 in sample-app/dates.js:34
+10:13:08  fix       sample-app: Tirion finished in 275s (completed)
+10:13:08  checkpoint sample-app: cycle 1 saved after superstep 4, next verify
+10:13:09  check     sample-app: npm run check passed
+10:13:09  checkpoint sample-app: cycle 1 saved after superstep 5, next publish

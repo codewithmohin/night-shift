@@ -1,0 +1,6 @@
+{"at":"2026-12-20T10:08:30.238Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":0,"next":["scan"]}
+{"at":"2026-12-20T10:08:34.003Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":1,"next":["triage"]}
+{"at":"2026-12-20T10:08:34.047Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":2,"next":["fixer"]}
+{"at":"2026-12-20T10:08:34.052Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":3,"next":["apply_fix"]}
+{"at":"2026-12-20T10:13:08.974Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":4,"next":["verify"]}
+{"at":"2026-12-20T10:13:09.267Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":5,"next":["publish"]}

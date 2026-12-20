@@ -1,0 +1,6 @@
+Night Shift 2026-12-20T10-06-32: sample-app
+10:06:32  start     6h, a cycle every 600s, push on
+10:06:32  start     this night ends at 2026-12-20T16:06:32.760Z
+10:06:32  start     Tirion tirion 0.5.0.983+a793bae22837
+10:06:43  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate UNKNOWN (fetch failed)
+10:06:43  error     cannot read the quality gate; check SONAR_TOKEN and SONAR_PROJECT_KEY in .env
