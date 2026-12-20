@@ -1,0 +1,19 @@
+{
+  "runId": "2026-12-20T14-16-36",
+  "startedAt": "2026-12-20T14:16:36.606Z",
+  "deadline": "2026-12-20T20:16:36.606Z",
+  "hours": 6,
+  "intervalSeconds": 600,
+  "cycle": 1,
+  "finishedAt": null,
+  "stopReason": null,
+  "attempts": {},
+  "totals": {
+    "fixed": 0,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "idleCycles": 0
+  }
+}

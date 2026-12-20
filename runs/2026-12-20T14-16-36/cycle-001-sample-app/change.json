@@ -1,0 +1,3 @@
+{
+  "diff": "runs/current.json     | 4 ++--\n runs/latest.json      | 6 +++---\n sample-app/tickets.js | 2 +-\n 3 files changed, 6 insertions(+), 6 deletions(-)"
+}

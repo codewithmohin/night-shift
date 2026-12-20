@@ -1,0 +1,55 @@
+{
+  "project": "sample-app",
+  "cycle": 1,
+  "scannedAt": "2026-12-20T14:16:38.989Z",
+  "total": 1,
+  "inScope": 1,
+  "candidateCount": 1,
+  "skipped": [],
+  "gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne7",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app/tickets.js",
+      "line": 33,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    }
+  ]
+}

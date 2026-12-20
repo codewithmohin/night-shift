@@ -30,7 +30,7 @@ export function parseTickets(text) {
 
 export function parsePriority(value) {
   const number = Number(value);
-  if (isNaN(number)) {
+  if (Number.isNaN(number)) {
     return 3;
   }
   return number;

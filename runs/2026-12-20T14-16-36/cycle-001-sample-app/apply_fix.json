@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKSVlilv2QS2ug_4Ne7",
+  "issue": {
+    "key": "AaKSVlilv2QS2ug_4Ne7",
+    "rule": "javascript:S7773",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "path": "sample-app/tickets.js",
+    "line": 33,
+    "message": "Prefer `Number.isNaN` over `isNaN`."
+  },
+  "reason": "",
+  "tirionText": "I replaced isNaN(number) with Number.isNaN(number) in the parsePriority function to align with best practices recommended by SonarQube rule javascript:S7773. This change is safe because Number.isNaN only returns true for values that are actually the NaN number, preserving the intended logic, and all checks passed after the update.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 16236
+  }
+}
