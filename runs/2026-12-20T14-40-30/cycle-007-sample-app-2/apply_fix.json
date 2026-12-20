@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_3r3C4QNlFcwRN",
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRN",
+    "rule": "javascript:S1244",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 35,
+    "message": "Do not check floating point equality or inequality with exact values, use a range instead."
+  },
+  "reason": "",
+  "tirionText": "Changed a floating-point equality check in sample-app-2/format.js at line 35 from return ratio === 0.1; to using a tolerance: return Math.abs(ratio - 0.1) < Number.EPSILON * 10;. This avoids exact floating-point comparison, eliminating risk due to representation errors, while safely retaining existing behavior. All checks passed after the change.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 23933
+  }
+}

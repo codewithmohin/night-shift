@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "key": "AaKT5c_3r3C4QNlFcwRN",
+    "rule": "javascript:S1244",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/format.js",
+    "line": 35,
+    "message": "Do not check floating point equality or inequality with exact values, use a range instead."
+  },
+  "workOrder": "You are fixing exactly one SonarQube issue in this repository.\nProject: sample-app-2\nFile: sample-app-2/format.js:35\nRule: javascript:S1244 (MAJOR, BUG)\nSonarQube says: Do not check floating point equality or inequality with exact values, use a range instead.\nWhat to do:\n1. Open sample-app-2/format.js and read the code around line 35.\n2. Make the smallest change that removes this exact problem. The plan from the crew: resolve javascript:S1244 at sample-app-2/format.js:35 by changing only what the rule points at, so the code keeps its current behaviour\n3. Change nothing else. Do not touch tests, do not reformat the file, do not rename anything.\n4. Run `npm run check` and make sure it passes.\n5. Reply with one short paragraph: what you changed, and why it is safe.\nIf the issue cannot be fixed safely in one small edit, change nothing and reply starting with SKIP: and the reason."
+}

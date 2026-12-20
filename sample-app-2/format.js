@@ -32,5 +32,6 @@ export function rateOrNull(step) {
 /** Whether a step sits exactly on the one-in-ten boundary the SLA is written against. */
 export function isAtBoundary(step) {
   const ratio = step / 10;
-  return ratio === 0.1;
+  // Use a tolerance to check for floating-point equality
+  return Math.abs(ratio - 0.1) < Number.EPSILON * 10;
 }

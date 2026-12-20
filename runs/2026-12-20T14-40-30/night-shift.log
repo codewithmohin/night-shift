@@ -199,3 +199,77 @@ Night Shift 2026-12-20T14-40-30: sample-app, sample-app-2
 17:23:56  checkpoint sample-app-2: cycle 6 saved after superstep 4, next verify
 17:23:56  check     sample-app-2: npm run check passed
 17:23:56  checkpoint sample-app-2: cycle 6 saved after superstep 5, next publish
+17:23:58  publish   sample-app-2: pushed 066ad81, waiting for SonarQube to analyse it
+17:24:04  publish   sample-app-2: fixed b650261 (issue gone, gate ERROR)
+17:24:04  checkpoint sample-app-2: cycle 5 saved after superstep 6, next scribe
+17:24:04  checkpoint sample-app-2: cycle 5 saved after superstep 7, next record
+17:24:04  cycle     sample-app-2: cycle 5 done (fixed)
+17:24:04  checkpoint sample-app-2: cycle 5 saved after superstep 8, next final
+17:24:04  checkpoint sample-app-2: cycle 5 saved after superstep 9, next end
+17:24:04  checkpoint sample-app-2: cycle 5 saved after superstep 9, next end
+17:24:04  report    morning report written to /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/morning-report.md
+# Morning report: night 2026-12-20T14-40-30
+
+Ran from 2026-12-20T14:40:30.232Z to 2026-12-20T17:24:04.592Z (2h 44m), 5 cycles, 2 project(s), stop reason: signal.
+
+SonarQube quality gate now: **ERROR**
+
+## Fixed
+
+- `javascript:S930` in `sample-app-2/format.js` (commit 1fa06e7): Cycle 2: javascript:S930 in sample-app-2/format.js:12, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S4125` in `sample-app-2/stock.js` (commit 88058fb): Cycle 3: javascript:S4125 in sample-app-2/stock.js:7, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S1763` in `sample-app-2/format.js` (commit 331b5a9): Cycle 4: javascript:S1763 in sample-app-2/format.js:21, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S2688` in `sample-app-2/format.js` (commit b650261): Cycle 5: javascript:S2688 in sample-app-2/format.js:26, the project's checks passed and SonarQube confirmed the issue is gone.
+
+## Did not land
+
+Nothing failed.
+
+
+## Needs you
+
+- The quality gate is ERROR: open the project and look at the new issues.
+
+## The night
+
+- 4 fixed, 0 unconfirmed, 0 discarded, 0 reverted, 0 failed, 0 cancelled, 6 idle cycles.
+- Log: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/night-shift.log`
+- Every cycle: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/cycles.jsonl`
+- Checkpoints: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/checkpoints.jsonl`
+
+17:24:04  done      night 2026-12-20T14-40-30 finished: signal; report /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/morning-report.md
+17:24:46  sonar     sample-app-2: fetch failed
+17:25:03  publish   sample-app-2: fixed 066ad81 (issue gone, gate ERROR)
+17:25:03  checkpoint sample-app-2: cycle 6 saved after superstep 6, next scribe
+17:25:03  checkpoint sample-app-2: cycle 6 saved after superstep 7, next record
+17:25:03  cycle     sample-app-2: cycle 6 done (fixed)
+17:25:03  checkpoint sample-app-2: cycle 6 saved after superstep 8, next final
+17:25:03  checkpoint sample-app-2: cycle 6 saved after superstep 9, next end
+17:25:03  checkpoint sample-app-2: cycle 6 saved after superstep 9, next end
+17:25:03  wait      next cycle at 5:35:03 PM (600s)
+17:35:03  cycle     sample-app: cycle 7 starts
+17:35:03  checkpoint sample-app: cycle 7 saved after superstep 0, next scan
+17:35:04  scan      sample-app: 7 open, 0 in scope, 0 to try, gate ERROR
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 1, next triage
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 2, next fixer
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 3, next apply_fix
+17:35:04  fix       sample-app: nothing to fix this cycle
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 4, next verify
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 5, next publish
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 6, next scribe
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 7, next record
+17:35:04  cycle     sample-app: cycle 7 done (idle)
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 8, next final
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 9, next end
+17:35:04  checkpoint sample-app: cycle 7 saved after superstep 9, next end
+17:35:04  cycle     sample-app-2: cycle 7 starts
+17:35:04  checkpoint sample-app-2: cycle 7 saved after superstep 0, next scan
+17:35:05  scan      sample-app-2: 7 open, 7 in scope, 7 to try, gate ERROR
+17:35:05  checkpoint sample-app-2: cycle 7 saved after superstep 1, next triage
+17:35:05  checkpoint sample-app-2: cycle 7 saved after superstep 2, next fixer
+17:35:05  checkpoint sample-app-2: cycle 7 saved after superstep 3, next apply_fix
+17:35:05  fix       sample-app-2: Tirion is working on javascript:S1244 in sample-app-2/format.js:35
+17:35:29  fix       sample-app-2: Tirion finished in 24s (completed)
+17:35:29  checkpoint sample-app-2: cycle 7 saved after superstep 4, next verify
+17:35:29  check     sample-app-2: npm run check passed
+17:35:29  checkpoint sample-app-2: cycle 7 saved after superstep 5, next publish
