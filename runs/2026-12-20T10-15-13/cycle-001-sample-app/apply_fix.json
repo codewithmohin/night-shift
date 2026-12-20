@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKSVlitv2QS2ug_4NfF",
+  "issue": {
+    "key": "AaKSVlitv2QS2ug_4NfF",
+    "rule": "javascript:S930",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app/report.js",
+    "line": 11,
+    "message": "This function expects 2 arguments, but 3 were provided."
+  },
+  "reason": "Tirion failed: warning: interrupted; stopping after the current step, and retained background work keeps running until it settles; press ctrl+c again to exit now, keeping only the last committed session state (external child processes may continue)\ntirion: cancelled after 1m 47s · 6 tool calls · 1 file · gpt-4.1 · 62,426 input and 186 output tokens · $0.00 · session sess_38c87ad1dc1eab0d\nerror: interrupted by termination signal (SIGINT)\n  next: continue it in the session with `tirion --resume sess_38c87ad1dc1eab0d`",
+  "tirionText": "",
+  "tirion": {
+    "status": "cancelled",
+    "exitCode": 130,
+    "durationMs": 108831
+  }
+}

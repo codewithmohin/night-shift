@@ -8,7 +8,7 @@ function formatAmount(value, currency) {
 }
 
 export function priorityCost(ticket) {
-  return formatAmount(ticket.priority, "P", 2);
+  return formatAmount(ticket.priority, "P");
 }
 
 export function totalPriority(tickets) {

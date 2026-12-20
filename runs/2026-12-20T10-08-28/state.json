@@ -5,11 +5,24 @@
   "hours": 6,
   "intervalSeconds": 600,
   "cycle": 1,
-  "finishedAt": null,
-  "stopReason": null,
-  "attempts": {},
+  "finishedAt": "2026-12-20T10:13:57.672Z",
+  "stopReason": "once",
+  "attempts": {
+    "sample-app::AaKSVlirv2QS2ug_4NfE": {
+      "project": "sample-app",
+      "issueKey": "AaKSVlirv2QS2ug_4NfE",
+      "outcome": "fixed",
+      "at": "2026-12-20T10:13:56.103Z",
+      "rule": "javascript:S4125",
+      "path": "sample-app/dates.js",
+      "line": 34,
+      "commit": "381780f",
+      "reason": "issue gone, gate ERROR",
+      "note": "Cycle 1: javascript:S4125 in sample-app/dates.js:34, the project's checks passed and SonarQube confirmed the issue is gone."
+    }
+  },
   "totals": {
-    "fixed": 0,
+    "fixed": 1,
     "failed": 0,
     "discarded": 0,
     "reverted": 0,

@@ -1,0 +1,1 @@
+{"at":"2026-12-20T10:13:56.103Z","cycle":1,"project":"sample-app","issueKey":"AaKSVlirv2QS2ug_4NfE","rule":"javascript:S4125","path":"sample-app/dates.js","outcome":"fixed","note":"Cycle 1: javascript:S4125 in sample-app/dates.js:34, the project's checks passed and SonarQube confirmed the issue is gone.","commit":"381780f"}
