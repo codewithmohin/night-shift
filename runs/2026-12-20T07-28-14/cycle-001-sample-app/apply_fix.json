@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKSVlirv2QS2ug_4NfE",
+  "issue": {
+    "key": "AaKSVlirv2QS2ug_4NfE",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app/dates.js",
+    "line": 34,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "Tirion failed: error: no provider is configured\n  cause: choose primary credentials in this Provider profile's Authentication settings\n  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary",
+  "tirionText": "",
+  "tirion": {
+    "status": "failed",
+    "exitCode": 1,
+    "durationMs": 528
+  }
+}

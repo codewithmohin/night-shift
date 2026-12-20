@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKSVlirv2QS2ug_4NfE",
+  "issue": {
+    "key": "AaKSVlirv2QS2ug_4NfE",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app/dates.js",
+    "line": 34,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "Tirion failed: tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 29s · no tool calls · gemini-3.8-flash · session sess_909a0b61209bb692\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 89s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_909a0b61209bb692`",
+  "tirionText": "",
+  "tirion": {
+    "status": "failed",
+    "exitCode": 75,
+    "durationMs": 150658
+  }
+}

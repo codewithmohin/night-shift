@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKSVlirv2QS2ug_4NfE",
+  "issue": {
+    "key": "AaKSVlirv2QS2ug_4NfE",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app/dates.js",
+    "line": 34,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "Tirion failed: warning: --timeout elapsed; cancelling the run and finalizing the session\ntirion: cancelled after 15m 01s · 5 tool calls · 2 files · gemini-3.8-flash · 61,944 input and 2,035 output tokens · $0.04 · session sess_2fa0947f9e4fd409\nerror: interrupted by termination signal (SIGTERM)\n  next: continue it in the session with `tirion --resume sess_2fa0947f9e4fd409`",
+  "tirionText": "",
+  "tirion": {
+    "status": "cancelled",
+    "exitCode": 143,
+    "durationMs": 902474
+  }
+}

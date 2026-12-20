@@ -1,0 +1,50 @@
+Night Shift 2026-12-20T07-28-14: sample-app
+07:28:14  start     6h, a cycle every 600s, push on
+07:28:14  start     this night ends at 2026-12-20T13:28:14.668Z
+07:28:14  start     Tirion tirion 0.5.0.983+a793bae22837
+07:28:22  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate ERROR
+07:28:22  model     agents think with the offline model night-shift-offline (set OMEGA_LIVE_MODEL to use a real one)
+07:28:22  cycle     sample-app: cycle 1 starts
+07:28:22  checkpoint sample-app: cycle 1 saved after superstep 0, next scan
+07:28:24  scan      sample-app: 14 open, 14 in scope, 14 to try, gate ERROR
+07:28:24  checkpoint sample-app: cycle 1 saved after superstep 1, next triage
+07:28:24  checkpoint sample-app: cycle 1 saved after superstep 2, next fixer
+07:28:24  checkpoint sample-app: cycle 1 saved after superstep 3, next apply_fix
+07:28:24  fix       sample-app: Tirion is working on javascript:S4125 in sample-app/dates.js:34
+07:28:25  fix       sample-app: Tirion failed in 1s (failed)
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 4, next verify
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 5, next publish
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 6, next scribe
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 7, next record
+07:28:25  cycle     sample-app: cycle 1 done (idle)
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 8, next final
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+07:28:25  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+07:28:25  report    morning report written to /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T07-28-14/morning-report.md
+# Morning report: night 2026-12-20T07-28-14
+
+Ran from 2026-12-20T07:28:14.668Z to 2026-12-20T07:28:25.824Z (0m), 1 cycles, 1 project(s), stop reason: once.
+
+SonarQube quality gate now: **ERROR**
+
+## Fixed
+
+Nothing was confirmed fixed tonight.
+
+## Did not land
+
+Nothing failed.
+
+
+## Needs you
+
+- The quality gate is ERROR: open the project and look at the new issues.
+
+## The night
+
+- 0 fixed, 0 unconfirmed, 0 discarded, 0 reverted, 0 failed, 1 idle cycles.
+- Log: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T07-28-14/night-shift.log`
+- Every cycle: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T07-28-14/cycles.jsonl`
+- Checkpoints: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T07-28-14/checkpoints.jsonl`
+
+07:28:25  done      night 2026-12-20T07-28-14 finished: once; report /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T07-28-14/morning-report.md

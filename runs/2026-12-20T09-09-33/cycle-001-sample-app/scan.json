@@ -1,0 +1,172 @@
+{
+  "project": "sample-app",
+  "cycle": 1,
+  "scannedAt": "2026-12-20T09:09:54.107Z",
+  "total": 14,
+  "inScope": 14,
+  "candidateCount": 14,
+  "skipped": [],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "ERROR",
+        "actual": "4",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "ERROR",
+        "actual": "3",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKSVlirv2QS2ug_4NfE",
+      "rule": "javascript:S4125",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app/dates.js",
+      "line": 34,
+      "message": "Invalid typeof comparison value."
+    },
+    {
+      "key": "AaKSVlitv2QS2ug_4NfF",
+      "rule": "javascript:S930",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app/report.js",
+      "line": 11,
+      "message": "This function expects 2 arguments, but 3 were provided."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4NfA",
+      "rule": "javascript:S4125",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app/tickets.js",
+      "line": 76,
+      "message": "Invalid typeof comparison value."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4NfB",
+      "rule": "javascript:S930",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app/tickets.js",
+      "line": 87,
+      "message": "This function expects 2 arguments, but 3 were provided."
+    },
+    {
+      "key": "AaKSVlirv2QS2ug_4NfD",
+      "rule": "javascript:S2251",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/dates.js",
+      "line": 27,
+      "message": "\"index\" is decremented and will never reach its stop condition."
+    },
+    {
+      "key": "AaKSVlitv2QS2ug_4NfG",
+      "rule": "javascript:S905",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/report.js",
+      "line": 20,
+      "message": "Expected an assignment or function call and instead saw an expression."
+    },
+    {
+      "key": "AaKSVlitv2QS2ug_4NfH",
+      "rule": "javascript:S1763",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/report.js",
+      "line": 26,
+      "message": "Unreachable code."
+    },
+    {
+      "key": "AaKSVlitv2QS2ug_4NfI",
+      "rule": "javascript:S1862",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/report.js",
+      "line": 32,
+      "message": "This condition is covered by the one on line 30"
+    },
+    {
+      "key": "AaKSVlitv2QS2ug_4NfJ",
+      "rule": "javascript:S1244",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/report.js",
+      "line": 40,
+      "message": "Do not check floating point equality or inequality with exact values, use a range instead."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne8",
+      "rule": "javascript:S1751",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/tickets.js",
+      "line": 47,
+      "message": "Invalid loop. Its body allows only one iteration."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne9",
+      "rule": "javascript:S2123",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/tickets.js",
+      "line": 63,
+      "message": "Remove this increment or correct the code not to waste it."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne-",
+      "rule": "javascript:S2688",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "path": "sample-app/tickets.js",
+      "line": 69,
+      "message": "Use the isNaN function to compare with NaN."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne7",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app/tickets.js",
+      "line": 33,
+      "message": "Prefer `Number.isNaN` over `isNaN`."
+    },
+    {
+      "key": "AaKSVlilv2QS2ug_4Ne_",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "path": "sample-app/tickets.js",
+      "line": 69,
+      "message": "Prefer `Number.NaN` over `NaN`."
+    }
+  ]
+}
