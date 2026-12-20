@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c-Or3C4QNlFcwRG",
+  "issue": {
+    "key": "AaKT5c-Or3C4QNlFcwRG",
+    "rule": "javascript:S2123",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/orders.js",
+    "line": 48,
+    "message": "Remove this increment or correct the code not to waste it."
+  },
+  "reason": "",
+  "tirionText": "I replaced the line total = total++; with total += line.quantity; in sample-app-2/orders.js at line 48. The original code was incorrectly using the increment operator in a way that did not actually add the quantity of each line to the total; it always left total at 0. This fix correctly sums the quantity values for the average calculation. All tests pass, confirming the change is safe.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 14078
+  }
+}

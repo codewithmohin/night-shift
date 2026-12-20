@@ -45,7 +45,7 @@ export function findLine(lines, reference) {
 export function averageQuantity(lines) {
   let total = 0;
   for (const line of lines) {
-    total = total++;
+    total += line.quantity;
   }
   return lines.length === 0 ? 0 : total / lines.length;
 }

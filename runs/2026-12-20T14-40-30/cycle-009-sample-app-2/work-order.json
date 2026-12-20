@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "key": "AaKT5c-Or3C4QNlFcwRG",
+    "rule": "javascript:S2123",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/orders.js",
+    "line": 48,
+    "message": "Remove this increment or correct the code not to waste it."
+  },
+  "workOrder": "You are fixing exactly one SonarQube issue in this repository.\nProject: sample-app-2\nFile: sample-app-2/orders.js:48\nRule: javascript:S2123 (MAJOR, BUG)\nSonarQube says: Remove this increment or correct the code not to waste it.\nWhat to do:\n1. Open sample-app-2/orders.js and read the code around line 48.\n2. Make the smallest change that removes this exact problem. The plan from the crew: resolve javascript:S2123 at sample-app-2/orders.js:48 by changing only what the rule points at, so the code keeps its current behaviour\n3. Change nothing else. Do not touch tests, do not reformat the file, do not rename anything.\n4. Run `npm run check` and make sure it passes.\n5. Reply with one short paragraph: what you changed, and why it is safe.\nIf the issue cannot be fixed safely in one small edit, change nothing and reply starting with SKIP: and the reason."
+}
