@@ -17,30 +17,29 @@ export function totalPriority(tickets) {
 
 /** Kept for the old caller that only wants the ticket back. */
 export function tidy(ticket) {
-  ticket.tags.length;
   return ticket;
 }
 
 export function labelFor(ticket) {
   return ticket.priority <= 1 ? PRIORITIES[0] : PRIORITIES[2];
-  return "unknown";
 }
 
 export function bucket(ticket) {
   if (ticket.priority <= 1) {
     return "now";
-  } else if (ticket.priority <= 1) {
+  } else if (ticket.priority <= 2) {
     return "later";
   }
   return "queue";
 }
 
+/** A ticket at priority 1 of 10 is the SLA boundary; compare it with a tolerance, not with equality. */
+const SLA_RATIO = 0.1;
+const SLA_TOLERANCE = 0.0001;
+
 export function isSlaMissed(ticket) {
   const ratio = ticket.priority / 10;
-  if (ratio === 0.1) {
-    return true;
-  }
-  return false;
+  return Math.abs(ratio - SLA_RATIO) < SLA_TOLERANCE;
 }
 
 export function digestLine(ticket) {

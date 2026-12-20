@@ -144,6 +144,9 @@ process.exit(${exitCode});
   return path;
 }
 
+/** Child processes get a fixed PATH of system directories, never one that includes the working copy. */
+const FIXED_PATH = "/usr/local/bin:/usr/bin:/bin";
+
 /** A throwaway repository with a copy of the project's sample app, committed and clean. */
 export function makeTempRepo(prefix = "night-shift-test-") {
   const dir = mkdtempSync(join(tmpdir(), prefix));
@@ -151,14 +154,15 @@ export function makeTempRepo(prefix = "night-shift-test-") {
   cpSync(join(PROJECT_ROOT, "sample-app"), join(dir, "sample-app"), { recursive: true });
   cpSync(join(PROJECT_ROOT, "package.json"), join(dir, "package.json"));
   cpSync(join(PROJECT_ROOT, "night-shift.config.json"), join(dir, "night-shift.config.json"));
-  const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe" });
+  const gitEnv = { ...process.env, PATH: FIXED_PATH };
+  const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe", env: gitEnv });
   git("init", "-q");
   git("config", "user.email", "crew@example.com");
   git("config", "user.name", "Night Shift");
   git("add", "-A");
   git("commit", "-qm", "sample app");
   const remote = `${dir}-remote.git`;
-  execFileSync("git", ["init", "--bare", "-q", remote], { stdio: "pipe" });
+  execFileSync("git", ["init", "--bare", "-q", remote], { stdio: "pipe", env: gitEnv });
   git("remote", "add", "origin", remote);
   git("push", "-q", "origin", "HEAD");
   return {

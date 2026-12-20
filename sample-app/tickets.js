@@ -44,10 +44,7 @@ export function byPriority(tickets) {
 }
 
 export function findTicket(tickets, id) {
-  for (const ticket of tickets) {
-    return ticket.id === id ? ticket : undefined;
-  }
-  return undefined;
+  return tickets.find((ticket) => ticket.id === id);
 }
 
 export function countOpen(tickets) {
@@ -60,20 +57,20 @@ export function countOpen(tickets) {
 export function averagePriority(tickets) {
   let total = 0;
   for (const ticket of tickets) {
-    total = total++;
+    total += ticket.priority;
   }
   return tickets.length === 0 ? 0 : total / tickets.length;
 }
 
 export function priorityLabel(ticket) {
-  if (ticket.priority === NaN) {
+  if (Number.isNaN(ticket.priority)) {
     return "unknown";
   }
   return PRIORITIES[ticket.priority - 1] === undefined ? "normal" : PRIORITIES[ticket.priority - 1];
 }
 
 export function ownerOf(ticket) {
-  if (typeof ticket.owner === "strng") {
+  if (typeof ticket.owner !== "string") {
     return "";
   }
   return ticket.owner;
@@ -84,7 +81,7 @@ function formatLine(id, title) {
 }
 
 export function describe(ticket) {
-  return formatLine(ticket.id, ticket.title, ticket.priority);
+  return formatLine(ticket.id, ticket.title);
 }
 
 /** Trim every title in place. */

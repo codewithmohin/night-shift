@@ -2,7 +2,8 @@
  * The morning report: what got fixed, what failed, what needs a person, and how long it ran.
  * Plain markdown, honest about the parts that did not work.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { readJson, readJsonLines, writeJsonAtomic } from "./paths.mjs";
 
 const OUTCOME_WORDS = {
@@ -105,11 +106,24 @@ export function writeReport(input) {
   return paths.report;
 }
 
+/**
+ * The report file of one night. The run id is matched against the directories that really exist,
+ * so a value from the command line can never name a path outside runs/.
+ */
+function reportFileOf(root, runId) {
+  const runsDir = join(root, "runs");
+  if (!existsSync(runsDir)) return undefined;
+  const known = readdirSync(runsDir, { withFileTypes: true }).filter(
+    (entry) => entry.isDirectory() && entry.name === runId
+  );
+  return known.length === 0 ? undefined : join(runsDir, known[0].name, "morning-report.md");
+}
+
 /** `npm run report`: print the newest report, or the one from a named night. */
 export function latestReport(root, runId) {
   if (runId !== undefined) {
-    const file = `${root}/runs/${runId}/morning-report.md`;
-    return existsSync(file) ? readFileSync(file, "utf8") : undefined;
+    const file = reportFileOf(root, runId);
+    return file !== undefined && existsSync(file) ? readFileSync(file, "utf8") : undefined;
   }
   const latest = readJson(`${root}/runs/latest.json`, undefined);
   if (latest !== undefined && existsSync(latest.report)) return readFileSync(latest.report, "utf8");

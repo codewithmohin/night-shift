@@ -24,7 +24,7 @@ export function oldestFirst(dates) {
 /** The days between today and the due date, one entry per day. */
 export function eachDay(count) {
   const days = [];
-  for (let index = 0; index < count; index--) {
+  for (let index = 0; index < count; index++) {
     days.push(index);
   }
   return days;
