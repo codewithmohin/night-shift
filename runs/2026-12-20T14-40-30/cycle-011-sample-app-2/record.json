@@ -1,0 +1,16 @@
+{
+  "cycle": 11,
+  "project": "sample-app-2",
+  "outcome": "fixed",
+  "issueKey": "AaKT5c_xr3C4QNlFcwRJ",
+  "note": "Cycle 11: javascript:S905 in sample-app-2/stock.js:25, the project's checks passed and SonarQube confirmed the issue is gone.",
+  "totals": {
+    "fixed": 9,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 12
+  }
+}

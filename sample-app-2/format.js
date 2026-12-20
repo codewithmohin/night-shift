@@ -23,7 +23,7 @@ export function discountFor(tier) {
 /** The rate a step maps to, or null when the step is not a number. */
 export function rateOrNull(step) {
   const rate = Number(step);
-  if (isNaN(rate)) {
+  if (Number.isNaN(rate)) {
     return null;
   }
   return rate;

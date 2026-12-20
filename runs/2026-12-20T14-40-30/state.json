@@ -4,7 +4,7 @@
   "deadline": "2026-12-20T20:40:30.232Z",
   "hours": 6,
   "intervalSeconds": 600,
-  "cycle": 11,
+  "cycle": 12,
   "finishedAt": null,
   "stopReason": null,
   "attempts": {
@@ -127,15 +127,30 @@
       "commit": "c7b4ed2",
       "reason": "issue gone, gate ERROR",
       "note": "Cycle 10: javascript:S1862 in sample-app-2/stock.js:17, the project's checks passed and SonarQube confirmed the issue is gone."
+    },
+    "sample-app-2::AaKT5c_xr3C4QNlFcwRJ": {
+      "project": "sample-app-2",
+      "issueKey": "AaKT5c_xr3C4QNlFcwRJ",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-20T18:20:26.238Z",
+      "at": "2026-12-20T18:20:26.238Z",
+      "rule": "javascript:S905",
+      "path": "sample-app-2/stock.js",
+      "line": 25,
+      "commit": "f604412",
+      "reason": "issue gone, gate OK",
+      "note": "Cycle 11: javascript:S905 in sample-app-2/stock.js:25, the project's checks passed and SonarQube confirmed the issue is gone."
     }
   },
   "totals": {
-    "fixed": 8,
+    "fixed": 9,
     "failed": 0,
     "discarded": 0,
     "reverted": 0,
     "unconfirmed": 0,
     "cancelled": 0,
-    "idleCycles": 12
+    "idleCycles": 13
   }
 }
