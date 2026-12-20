@@ -22,6 +22,6 @@ export function restockQueue(entry) {
 
 /** The one-line summary the shelf label prints. */
 export function summaryOf(entry) {
-  entry.units;
+  // entry.units;
   return `${entry.code}: ${entry.units}`;
 }

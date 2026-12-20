@@ -1,0 +1,12 @@
+{
+  "issue": {
+    "key": "AaKT5c_xr3C4QNlFcwRJ",
+    "rule": "javascript:S905",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "path": "sample-app-2/stock.js",
+    "line": 25,
+    "message": "Expected an assignment or function call and instead saw an expression."
+  },
+  "workOrder": "You are fixing exactly one SonarQube issue in this repository.\nProject: sample-app-2\nFile: sample-app-2/stock.js:25\nRule: javascript:S905 (MAJOR, BUG)\nSonarQube says: Expected an assignment or function call and instead saw an expression.\nWhat to do:\n1. Open sample-app-2/stock.js and read the code around line 25.\n2. Make the smallest change that removes this exact problem. The plan from the crew: resolve javascript:S905 at sample-app-2/stock.js:25 by changing only what the rule points at, so the code keeps its current behaviour\n3. Change nothing else. Do not touch tests, do not reformat the file, do not rename anything.\n4. Run `npm run check` and make sure it passes.\n5. Reply with one short paragraph: what you changed, and why it is safe.\nIf the issue cannot be fixed safely in one small edit, change nothing and reply starting with SKIP: and the reason."
+}

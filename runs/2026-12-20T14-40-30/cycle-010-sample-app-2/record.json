@@ -1,0 +1,16 @@
+{
+  "cycle": 10,
+  "project": "sample-app-2",
+  "outcome": "fixed",
+  "issueKey": "AaKT5c_xr3C4QNlFcwRI",
+  "note": "Cycle 10: javascript:S1862 in sample-app-2/stock.js:17, the project's checks passed and SonarQube confirmed the issue is gone.",
+  "totals": {
+    "fixed": 8,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 11
+  }
+}
