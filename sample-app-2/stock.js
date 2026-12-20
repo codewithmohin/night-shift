@@ -4,7 +4,7 @@
 
 /** The units on the shelf, or zero when the count is not a number. */
 export function unitsOnHand(entry) {
-  if (typeof entry.units === "String") {
+  if (typeof entry.units === "string") {
     return 0;
   }
   return entry.units;

@@ -61,3 +61,38 @@ Night Shift 2026-12-20T14-40-30: sample-app, sample-app-2
 14:50:52  checkpoint sample-app-2: cycle 2 saved after superstep 4, next verify
 14:50:52  check     sample-app-2: npm run check passed
 14:50:52  checkpoint sample-app-2: cycle 2 saved after superstep 5, next publish
+14:50:55  publish   sample-app-2: pushed 1fa06e7, waiting for SonarQube to analyse it
+14:51:43  publish   sample-app-2: fixed 1fa06e7 (issue gone, gate ERROR)
+14:51:43  checkpoint sample-app-2: cycle 2 saved after superstep 6, next scribe
+14:51:43  checkpoint sample-app-2: cycle 2 saved after superstep 7, next record
+14:51:43  cycle     sample-app-2: cycle 2 done (fixed)
+14:51:43  checkpoint sample-app-2: cycle 2 saved after superstep 8, next final
+14:51:43  checkpoint sample-app-2: cycle 2 saved after superstep 9, next end
+14:51:43  checkpoint sample-app-2: cycle 2 saved after superstep 9, next end
+14:51:43  wait      next cycle at 3:01:43 PM (600s)
+15:01:43  cycle     sample-app: cycle 3 starts
+15:01:43  checkpoint sample-app: cycle 3 saved after superstep 0, next scan
+15:01:45  scan      sample-app: 9 open, 0 in scope, 0 to try, gate ERROR
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 1, next triage
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 2, next fixer
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 3, next apply_fix
+15:01:45  fix       sample-app: nothing to fix this cycle
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 4, next verify
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 5, next publish
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 6, next scribe
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 7, next record
+15:01:45  cycle     sample-app: cycle 3 done (idle)
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 8, next final
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 9, next end
+15:01:45  checkpoint sample-app: cycle 3 saved after superstep 9, next end
+15:01:45  cycle     sample-app-2: cycle 3 starts
+15:01:45  checkpoint sample-app-2: cycle 3 saved after superstep 0, next scan
+15:01:46  scan      sample-app-2: 9 open, 9 in scope, 9 to try, gate ERROR
+15:01:46  checkpoint sample-app-2: cycle 3 saved after superstep 1, next triage
+15:01:46  checkpoint sample-app-2: cycle 3 saved after superstep 2, next fixer
+15:01:46  checkpoint sample-app-2: cycle 3 saved after superstep 3, next apply_fix
+15:01:46  fix       sample-app-2: Tirion is working on javascript:S4125 in sample-app-2/stock.js:7
+15:02:01  fix       sample-app-2: Tirion finished in 16s (completed)
+15:02:01  checkpoint sample-app-2: cycle 3 saved after superstep 4, next verify
+15:02:02  check     sample-app-2: npm run check passed
+15:02:02  checkpoint sample-app-2: cycle 3 saved after superstep 5, next publish

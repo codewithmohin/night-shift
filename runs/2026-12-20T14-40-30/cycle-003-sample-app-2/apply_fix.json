@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKT5c_xr3C4QNlFcwRH",
+  "issue": {
+    "key": "AaKT5c_xr3C4QNlFcwRH",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app-2/stock.js",
+    "line": 7,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "",
+  "tirionText": "I changed the typeof comparison on line 7 from typeof entry.units === \"String\" to typeof entry.units === \"string\" because typeof always returns lowercase type strings in JavaScript. This resolves the SonarQube javascript:S4125 issue, and it is safe because it corrects a bug without altering any other logic—confirmed by all project checks passing after the change.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 15577
+  }
+}
