@@ -4,7 +4,7 @@
  */
 import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -147,6 +147,12 @@ process.exit(${exitCode});
 /** Child processes get a fixed PATH of system directories, never one that includes the working copy. */
 const FIXED_PATH = "/usr/local/bin:/usr/bin:/bin";
 
+/**
+ * Git by absolute path. The tests never look the binary up on PATH, so a writable directory on
+ * PATH cannot swap in a different git.
+ */
+const GIT = ["/usr/bin/git", "/usr/local/bin/git", "/bin/git"].find((candidate) => existsSync(candidate)) ?? "/usr/bin/git";
+
 /** A throwaway repository with a copy of the project's sample app, committed and clean. */
 export function makeTempRepo(prefix = "night-shift-test-") {
   const dir = mkdtempSync(join(tmpdir(), prefix));
@@ -155,14 +161,14 @@ export function makeTempRepo(prefix = "night-shift-test-") {
   cpSync(join(PROJECT_ROOT, "package.json"), join(dir, "package.json"));
   cpSync(join(PROJECT_ROOT, "night-shift.config.json"), join(dir, "night-shift.config.json"));
   const gitEnv = { ...process.env, PATH: FIXED_PATH };
-  const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe", env: gitEnv });
+  const git = (...args) => execFileSync(GIT, args, { cwd: dir, stdio: "pipe", env: gitEnv });
   git("init", "-q");
   git("config", "user.email", "crew@example.com");
   git("config", "user.name", "Night Shift");
   git("add", "-A");
   git("commit", "-qm", "sample app");
   const remote = `${dir}-remote.git`;
-  execFileSync("git", ["init", "--bare", "-q", remote], { stdio: "pipe", env: gitEnv });
+  execFileSync(GIT, ["init", "--bare", "-q", remote], { stdio: "pipe", env: gitEnv });
   git("remote", "add", "origin", remote);
   git("push", "-q", "origin", "HEAD");
   return {
