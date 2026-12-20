@@ -137,3 +137,72 @@ test("a fix whose checks fail is thrown away and never committed", async () => {
     repo.remove();
   }
 });
+
+test("an attempt that never reached a result is taken again next cycle instead of being skipped", async () => {
+  const repo = makeTempRepo();
+  const sonarMock = await startMockSonar({ gate: "ERROR" });
+  const fake = writeFakeTirion(repo.dir);
+  try {
+    const log = recordingLog();
+    // Push off, so SonarQube never confirms the change: the outcome of the attempt is unknown.
+    const settings = testSettings({ root: repo.dir, sonarHost: sonarMock.host, fixerCommand: [process.execPath, fake], push: false });
+    const paths = runPaths(repo.dir, "retry-night");
+    const state = freshState(paths);
+    const sonar = createSonar({ host: sonarMock.host, projectKey: "demo" });
+    const git = createGit({ dir: repo.dir });
+    const model = resolveModel({ log });
+
+    const first = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model, sonar, git });
+    assert.equal(first.status, "succeeded");
+    assert.equal(first.output.outcome, "committed");
+    const attempt = state.current.attempts["sample-app::AX1"];
+    assert.equal(attempt.outcome, "unconfirmed");
+    assert.equal(attempt.retired, false, "an unconfirmed attempt does not end the issue's night");
+
+    const second = await runCycle({ settings, project: settings.projects[0], cycle: 2, paths, log, state, model, sonar, git });
+    assert.equal(second.status, "succeeded");
+    assert.equal(second.output.issueKey, "AX1", "the issue the crew could not confirm is taken again");
+    const scan = JSON.parse(readFileSync(join(paths.cycle("sample-app", 2), "scan.json"), "utf8"));
+    assert.equal(scan.candidateCount, 3);
+    assert.equal(scan.issues.some((issue) => issue.key === "AX1"), true, "the unconfirmed issue is offered again");
+    assert.equal(scan.retrying.length, 1);
+    assert.equal(scan.retrying[0].key, "AX1");
+    assert.equal(scan.skipped.length, 0);
+    assert.match(log.lines.join("\n"), /left unfinished earlier tonight, so they are tried again/);
+  } finally {
+    await sonarMock.close();
+    repo.remove();
+  }
+});
+
+test("a cancelled run leaves the issue in the queue and takes its half-made change away", async () => {
+  const repo = makeTempRepo();
+  const sonarMock = await startMockSonar({ gate: "ERROR" });
+  const fake = writeFakeTirion(repo.dir, { exitCode: 130 });
+  try {
+    const log = recordingLog();
+    const settings = testSettings({ root: repo.dir, sonarHost: sonarMock.host, fixerCommand: [process.execPath, fake], push: true });
+    const paths = runPaths(repo.dir, "cancelled-night");
+    const state = freshState(paths);
+    const sonar = createSonar({ host: sonarMock.host, projectKey: "demo" });
+    const git = createGit({ dir: repo.dir });
+    const model = resolveModel({ log });
+
+    const first = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model, sonar, git });
+    assert.equal(first.status, "succeeded");
+    const attempt = state.current.attempts["sample-app::AX1"];
+    assert.equal(attempt.outcome, "cancelled");
+    assert.equal(attempt.retired, false, "a cancelled attempt does not end the issue's night");
+    assert.equal(state.wasAttempted("sample-app", "AX1"), false);
+    assert.match(log.lines.join("\n"), /Tirion was cancelled/);
+    const source = readFileSync(join(repo.dir, "sample-app/tickets.js"), "utf8");
+    assert.doesNotMatch(source, /fixed by the fake Tirion/, "the half-made change was thrown away");
+
+    const second = await runCycle({ settings, project: settings.projects[0], cycle: 2, paths, log, state, model, sonar, git });
+    assert.equal(second.status, "succeeded");
+    assert.equal(second.output.issueKey, "AX1", "the next cycle takes the same issue again");
+  } finally {
+    await sonarMock.close();
+    repo.remove();
+  }
+});

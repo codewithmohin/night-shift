@@ -47,6 +47,16 @@ function sleep(ms) {
 }
 
 /**
+ * A run that never reached a verdict: killed, cancelled, timed out, or stopped before Tirion
+ * answered. Its outcome is unknown, so the issue is tried again instead of being retired.
+ */
+function interrupted(run) {
+  if (run.timedOut === true) return true;
+  if (run.status === "cancelled" || run.status === "incomplete") return true;
+  return [130, 137, 143].includes(run.exitCode);
+}
+
+/**
  * @param {{settings: any, project: any, cycle: number, cycleDir: string, log: any,
  *          sonar: any, git: any, state: any, runId: string, now?: () => Date}} ctx
  */
@@ -62,18 +72,22 @@ export function createCycleTools(ctx) {
 
   const scan = tool({
     name: "scan",
-    description: "Read the project's open SonarQube issues and keep the ones this crew may fix tonight.",
+    description: "Read the project's open SonarQube issues and keep the ones this crew may still fix tonight: the ones it has not retired.",
     inputSchema: { project: "string", cycle: "number" },
     execute: async () => {
       const found = await sonar.listIssues({ pageSize: 100 });
       const scoped = found.issues.filter((issue) => inScope(issue, project));
       const candidates = [];
       const skipped = [];
+      const retrying = [];
       for (const issue of scoped) {
+        const attempt = state.attemptOf(project.name, issue.key);
         if (state.wasAttempted(project.name, issue.key)) {
-          skipped.push({ key: issue.key, why: "already tried tonight", rule: issue.rule, path: issue.path });
+          skipped.push({ key: issue.key, why: "already retired tonight", rule: issue.rule, path: issue.path, outcome: attempt?.outcome });
         } else if (candidates.length < 25) {
           candidates.push(issue);
+          // An attempt that never reached a result is offered again, and the scan says so.
+          if (attempt !== undefined) retrying.push({ key: issue.key, rule: issue.rule, path: issue.path, outcome: attempt.outcome });
         }
       }
       const gate = await sonar
@@ -88,10 +102,14 @@ export function createCycleTools(ctx) {
         inScope: scoped.length,
         candidateCount: candidates.length,
         skipped,
+        retrying,
         gate,
         issues: candidates
       };
       log.line("scan", `${project.name}: ${found.total} open, ${scoped.length} in scope, ${candidates.length} to try, gate ${gate.status}`);
+      if (retrying.length > 0) {
+        log.line("scan", `${project.name}: ${retrying.length} of them were left unfinished earlier tonight, so they are tried again`);
+      }
       return remember("scan.json", summary);
     }
   });
@@ -129,15 +147,33 @@ export function createCycleTools(ctx) {
         timeoutSeconds: settings.fixer.timeoutSeconds,
         extraArgs: settings.fixer.extraArgs
       });
+      const cancelled = run.ok === false && interrupted(run);
       const result = {
         applied: run.ok,
         issueKey: issue.key,
         issue,
-        reason: run.ok ? "" : `Tirion ${run.timedOut ? "timed out" : "failed"}: ${tail(run.stderr, 4)}`,
+        reason: run.ok
+          ? ""
+          : cancelled
+            ? `Tirion was cancelled before it finished (${run.timedOut === true ? "timed out" : `exit ${run.exitCode}`}), so the issue stays in the queue`
+            : `Tirion failed: ${tail(run.stderr, 4)}`,
         tirionText: run.finalText,
         tirion: { status: run.status, exitCode: run.exitCode, durationMs: run.durationMs }
       };
-      log.line("fix", `${project.name}: Tirion ${run.ok ? "finished" : "failed"} in ${Math.round(run.durationMs / 1000)}s (${run.status})`);
+      if (cancelled) {
+        // An attempt that never reached a result does not retire the issue: the next cycle takes it
+        // again. Its half-finished edit is thrown away first, so the retry starts from the code the
+        // cancelled run found, and the record makes the cancelled run visible in the state too.
+        const discarded = await git.resetHard();
+        if (discarded.ok === false) log.line("fix", `${project.name}: could not undo the cancelled change: ${tail(discarded.stderr, 3)}`);
+        state.recordAttempt(project.name, issue.key, "cancelled", {
+          rule: issue.rule,
+          path: issue.path,
+          line: issue.line,
+          reason: result.reason
+        });
+      }
+      log.line("fix", `${project.name}: Tirion ${run.ok ? "finished" : cancelled ? "was cancelled" : "failed"} in ${Math.round(run.durationMs / 1000)}s (${run.status})`);
       return remember("apply_fix.json", result);
     }
   });

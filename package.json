@@ -11,8 +11,8 @@
   "scripts": {
     "crew": "node crew/run.mjs",
     "once": "node crew/run.mjs --once",
-    "check": "node --test sample-app/test/*.test.js",
-    "test": "node --test selftest/*.test.mjs sample-app/test/*.test.js",
+    "check": "node --test sample-app/test/*.test.js sample-app-2/test/*.test.js",
+    "test": "node --test selftest/*.test.mjs sample-app/test/*.test.js sample-app-2/test/*.test.js",
     "report": "node crew/report.mjs",
     "reset": "node scripts/reset.mjs"
   },

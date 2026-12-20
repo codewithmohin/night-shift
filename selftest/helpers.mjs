@@ -53,6 +53,9 @@ export async function startMockSonar(options = {}) {
     requests: { issues: 0, gate: 0, analyses: 0 },
     analysisAt: options.analysisAt ?? "2026-12-20T00:00:00+0000",
     autoResolve: options.autoResolve ?? true,
+    // The keys the next analysis closes. Empty means every open issue, which is the usual stand-in
+    // for a fix that worked; a list closes only those, so the rest of the queue stays for the test.
+    resolve: options.resolve ?? [],
     advanceOnAnalysis: 0
   };
 
@@ -83,7 +86,9 @@ export async function startMockSonar(options = {}) {
       state.advanceOnAnalysis += 1;
       state.analysisAt = new Date(Date.now() + state.advanceOnAnalysis * 60_000).toISOString();
       if (state.autoResolve) {
-        for (const issue of state.issues) issue.open = false;
+        for (const issue of state.issues) {
+          if (state.resolve.length === 0 || state.resolve.includes(issue.key)) issue.open = false;
+        }
         state.gate = "CLEARED";
       }
       return send({ analyses: [{ date: state.analysisAt }] });
@@ -158,6 +163,7 @@ export function makeTempRepo(prefix = "night-shift-test-") {
   const dir = mkdtempSync(join(tmpdir(), prefix));
   mkdirSync(join(dir, "sample-app"), { recursive: true });
   cpSync(join(PROJECT_ROOT, "sample-app"), join(dir, "sample-app"), { recursive: true });
+  cpSync(join(PROJECT_ROOT, "sample-app-2"), join(dir, "sample-app-2"), { recursive: true });
   cpSync(join(PROJECT_ROOT, "package.json"), join(dir, "package.json"));
   cpSync(join(PROJECT_ROOT, "night-shift.config.json"), join(dir, "night-shift.config.json"));
   const gitEnv = { ...process.env, PATH: FIXED_PATH };

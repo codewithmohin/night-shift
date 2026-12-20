@@ -6,6 +6,13 @@
       "includePaths": ["sample-app/"],
       "checks": { "command": ["npm", "run", "check"], "timeoutSeconds": 180 },
       "sonar": { "projectKey": "codewithmohin_night-shift", "host": "https://sonarcloud.io" }
+    },
+    {
+      "name": "sample-app-2",
+      "path": ".",
+      "includePaths": ["sample-app-2/"],
+      "checks": { "command": ["npm", "run", "check"], "timeoutSeconds": 180 },
+      "sonar": { "projectKey": "codewithmohin_night-shift", "host": "https://sonarcloud.io" }
     }
   ],
   "fixer": { "command": ["tirion"], "timeoutSeconds": 900 },

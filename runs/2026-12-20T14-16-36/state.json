@@ -5,11 +5,24 @@
   "hours": 6,
   "intervalSeconds": 600,
   "cycle": 1,
-  "finishedAt": null,
-  "stopReason": null,
-  "attempts": {},
+  "finishedAt": "2026-12-20T14:17:31.245Z",
+  "stopReason": "signal",
+  "attempts": {
+    "sample-app::AaKSVlilv2QS2ug_4Ne7": {
+      "project": "sample-app",
+      "issueKey": "AaKSVlilv2QS2ug_4Ne7",
+      "outcome": "fixed",
+      "at": "2026-12-20T14:17:31.010Z",
+      "rule": "javascript:S7773",
+      "path": "sample-app/tickets.js",
+      "line": 33,
+      "commit": "fefa401",
+      "reason": "issue gone, gate OK",
+      "note": "Cycle 1: javascript:S7773 in sample-app/tickets.js:33, the project's checks passed and SonarQube confirmed the issue is gone."
+    }
+  },
   "totals": {
-    "fixed": 0,
+    "fixed": 1,
     "failed": 0,
     "discarded": 0,
     "reverted": 0,

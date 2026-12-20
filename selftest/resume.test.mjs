@@ -86,11 +86,13 @@ test("a process killed in the middle of a fix resumes the same cycle without sca
 
 test("a finished cycle is not repeated by the next process", async () => {
   const repo = makeTempRepo("night-shift-repeat-");
-  const sonarMock = await startMockSonar({ gate: "ERROR" });
+  // Push on, and the analysis closes only the issue the first cycle fixed: the rest of the queue
+  // is still open when the second process starts.
+  const sonarMock = await startMockSonar({ gate: "ERROR", resolve: ["AX1"] });
   const tirion = writeFakeTirion(repo.dir);
   try {
     const log = recordingLog();
-    const settings = testSettings({ root: repo.dir, sonarHost: sonarMock.host, fixerCommand: [process.execPath, tirion], push: false });
+    const settings = testSettings({ root: repo.dir, sonarHost: sonarMock.host, fixerCommand: [process.execPath, tirion], push: true });
     const paths = runPaths(repo.dir, "repeat-night");
     const state = createStateStore(paths.state);
     state.load(
@@ -106,6 +108,7 @@ test("a finished cycle is not repeated by the next process", async () => {
     const git = createGit({ dir: repo.dir });
     const first = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model: resolveModel({ log }), sonar, git });
     assert.equal(first.status, "succeeded");
+    assert.equal(first.output.outcome, "fixed", "SonarQube confirmed the fix, so the issue is retired");
     const attemptsAfterFirst = Object.keys(state.current.attempts).length;
 
     const reloaded = createStateStore(paths.state);
@@ -123,7 +126,9 @@ test("a finished cycle is not repeated by the next process", async () => {
     });
     assert.equal(second.status, "succeeded");
     assert.notEqual(second.output.issueKey, "AX1", "the second cycle does not take the issue the first one fixed");
-    assert.equal(Object.keys(reloaded.current.attempts).length, attemptsAfterFirst + 1);
+    assert.equal(reloaded.current.attempts["sample-app::AX1"].tries, 1, "the retired issue is never tried again");
+    assert.equal(reloaded.wasAttempted("sample-app", "AX1"), true);
+    assert.equal(attemptsAfterFirst, 1);
   } finally {
     await sonarMock.close();
     repo.remove();

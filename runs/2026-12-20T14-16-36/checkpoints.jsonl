@@ -4,3 +4,8 @@
 {"at":"2026-12-20T14:16:39.031Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":3,"next":["apply_fix"]}
 {"at":"2026-12-20T14:16:55.270Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":4,"next":["verify"]}
 {"at":"2026-12-20T14:16:55.485Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":5,"next":["publish"]}
+{"at":"2026-12-20T14:17:31.003Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":6,"next":["scribe"]}
+{"at":"2026-12-20T14:17:31.008Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":7,"next":["record"]}
+{"at":"2026-12-20T14:17:31.011Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":8,"next":["final"]}
+{"at":"2026-12-20T14:17:31.012Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":9,"next":[]}
+{"at":"2026-12-20T14:17:31.013Z","cycle":1,"project":"sample-app","phase":"finished","superstep":9,"next":[]}

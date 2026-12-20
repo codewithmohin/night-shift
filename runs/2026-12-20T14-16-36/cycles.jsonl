@@ -1,0 +1,1 @@
+{"at":"2026-12-20T14:17:31.011Z","cycle":1,"project":"sample-app","issueKey":"AaKSVlilv2QS2ug_4Ne7","rule":"javascript:S7773","path":"sample-app/tickets.js","outcome":"fixed","note":"Cycle 1: javascript:S7773 in sample-app/tickets.js:33, the project's checks passed and SonarQube confirmed the issue is gone.","commit":"fefa401"}

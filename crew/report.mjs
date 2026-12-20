@@ -12,7 +12,8 @@ const OUTCOME_WORDS = {
   committed: "committed locally, not pushed",
   discarded: "thrown away: the checks failed",
   reverted: "reverted: SonarQube still reported it",
-  failed: "failed"
+  failed: "failed",
+  cancelled: "cancelled before it finished: the next cycle tries it again"
 };
 
 function durationText(from, to) {
@@ -28,7 +29,7 @@ export function fixedAndFailed(state) {
   return {
     fixed: attempts.filter((attempt) => attempt.outcome === "fixed"),
     pending: attempts.filter((attempt) => ["unconfirmed", "committed"].includes(attempt.outcome)),
-    lost: attempts.filter((attempt) => ["failed", "discarded", "reverted"].includes(attempt.outcome))
+    lost: attempts.filter((attempt) => ["failed", "discarded", "reverted", "cancelled"].includes(attempt.outcome))
   };
 }
 
@@ -81,7 +82,8 @@ export function buildReport(input) {
   lines.push("## The night", "");
   lines.push(
     `- ${state.totals.fixed} fixed, ${state.totals.unconfirmed} unconfirmed, ${state.totals.discarded} discarded, ` +
-      `${state.totals.reverted} reverted, ${state.totals.failed} failed, ${state.totals.idleCycles} idle cycles.`
+      `${state.totals.reverted} reverted, ${state.totals.failed} failed, ${state.totals.cancelled ?? 0} cancelled, ` +
+      `${state.totals.idleCycles} idle cycles.`
   );
   lines.push(`- Log: \`${paths.log}\``);
   lines.push(`- Every cycle: \`${paths.journal}\``);

@@ -1,11 +1,29 @@
 /**
- * The night's durable memory: which cycle we are on, which issues were already tried,
- * and the totals. Written atomically after every change, so a process killed with SIGKILL
- * loses at most the step that was running, never the finished work.
+ * The night's durable memory: which cycle we are on, which issues are retired, and the totals.
+ * Written atomically after every change, so a process killed with SIGKILL loses at most the step
+ * that was running, never the finished work.
+ *
+ * An issue is retired only by a definite outcome: the crew fixed it, or it made a change and the
+ * change was rejected. Everything else - a run that was cancelled, one that timed out, an answer
+ * SonarQube never gave - leaves the issue in the queue, so the next cycle tries it again instead of
+ * sitting idle next to an issue it could still fix.
  */
 import { readJson, writeJsonAtomic } from "./paths.mjs";
 
-const COUNTED = ["fixed", "failed", "discarded", "reverted", "unconfirmed"];
+const COUNTED = ["fixed", "failed", "discarded", "reverted", "unconfirmed", "cancelled"];
+
+/** The outcomes that end an issue's night: fixed, or a fix that was made and then rejected. */
+export const RETIRING_OUTCOMES = ["fixed", "discarded", "reverted"];
+
+/** Whether this outcome means the crew is done with the issue. */
+export function retires(outcome) {
+  return RETIRING_OUTCOMES.includes(outcome);
+}
+
+/** A record from an older night has no `retired` flag: judge it by the outcome it holds. */
+function isRetired(record) {
+  return record.retired ?? retires(record.outcome);
+}
 
 export function emptyState({ runId, startedAt, deadline, hours, intervalSeconds }) {
   return {
@@ -18,7 +36,7 @@ export function emptyState({ runId, startedAt, deadline, hours, intervalSeconds 
     finishedAt: null,
     stopReason: null,
     attempts: {},
-    totals: { fixed: 0, failed: 0, discarded: 0, reverted: 0, unconfirmed: 0, idleCycles: 0 }
+    totals: { fixed: 0, failed: 0, discarded: 0, reverted: 0, unconfirmed: 0, cancelled: 0, idleCycles: 0 }
   };
 }
 
@@ -47,19 +65,40 @@ export function createStateStore(filePath) {
       return state;
     },
     save,
-    /** Record one issue's outcome once. A repeat attempt returns the first record. */
+    /**
+     * Record one issue's outcome. A retired issue keeps its first record and a later attempt
+     * changes nothing; an unfinished one is replaced by the retry, so the state and the report
+     * always show what really happened to the issue last.
+     */
     recordAttempt(project, issueKey, outcome, detail = {}) {
       const key = attemptKey(project, issueKey);
-      if (state.attempts[key] !== undefined) return state.attempts[key];
-      const record = { project, issueKey, outcome, at: new Date().toISOString(), ...detail };
+      const previous = state.attempts[key];
+      if (previous !== undefined && isRetired(previous)) return previous;
+      if (previous !== undefined && COUNTED.includes(previous.outcome) && state.totals[previous.outcome] > 0) {
+        state.totals[previous.outcome] -= 1;
+      }
+      const at = new Date().toISOString();
+      const record = {
+        project,
+        issueKey,
+        outcome,
+        retired: retires(outcome),
+        tries: (previous?.tries ?? 0) + 1,
+        firstAt: previous?.firstAt ?? at,
+        at,
+        ...detail
+      };
       state.attempts[key] = record;
       if (COUNTED.includes(outcome)) state.totals[outcome] += 1;
       save();
       return record;
     },
+    /** True only when the crew is done with this issue: fixed, or its fix was rejected. */
     wasAttempted(project, issueKey) {
-      return state.attempts[attemptKey(project, issueKey)] !== undefined;
+      const record = state.attempts[attemptKey(project, issueKey)];
+      return record !== undefined && isRetired(record);
     },
+    /** The record of one issue, retired or not. */
     attemptOf(project, issueKey) {
       return state.attempts[attemptKey(project, issueKey)];
     },
