@@ -1,0 +1,24 @@
+{
+  "runId": "2026-12-21T06-26-32",
+  "startedAt": "2026-12-21T06:26:32.650Z",
+  "deadline": "2026-12-21T07:26:32.650Z",
+  "hours": 1,
+  "intervalSeconds": 300,
+  "cycle": 0,
+  "finishedAt": "2026-12-21T06:26:32.726Z",
+  "stopReason": "preflight",
+  "branch": null,
+  "baseBranch": null,
+  "pullRequest": null,
+  "merged": null,
+  "attempts": {},
+  "totals": {
+    "fixed": 0,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 0
+  }
+}

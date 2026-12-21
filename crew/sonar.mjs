@@ -87,13 +87,13 @@ export function createSonar(options) {
   return {
     projectKey,
     host: base,
-    /** Every unresolved bug and code smell of one branch, most severe first. */
+    /** Every unresolved bug, vulnerability and code smell of one branch, most severe first. */
     async listIssues({ pageSize = 100, branch } = {}) {
       const payload = await request("api/issues/search", {
         componentKeys: projectKey,
         branch,
         resolved: "false",
-        types: "BUG,CODE_SMELL",
+        types: "BUG,VULNERABILITY,CODE_SMELL",
         statuses: "OPEN,CONFIRMED",
         ps: pageSize,
         p: 1,
