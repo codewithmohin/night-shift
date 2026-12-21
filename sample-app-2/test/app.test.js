@@ -3,6 +3,7 @@ import test from "node:test";
 import { averageQuantity, findLine, parseLine, parseLines, parseQuantity } from "../orders.js";
 import { restockQueue, summaryOf, unitsOnHand } from "../stock.js";
 import { discountFor, isAtBoundary, linePrice, rateOrNull } from "../format.js";
+import { hasText } from "../extra.js";
 
 const LINES = ["PO-1|3|bolt,nut", "PO-2|1|washer"];
 
@@ -76,4 +77,12 @@ test("step one is on the boundary, the steps after it are not", () => {
   assert.equal(isAtBoundary(1), true);
   assert.equal(isAtBoundary(2), false);
   assert.equal(isAtBoundary(3), false);
+});
+
+test("a form field has text only when it contains non-whitespace text", () => {
+  assert.equal(hasText("ready"), true);
+  assert.equal(hasText("  ready  "), true);
+  assert.equal(hasText("   "), false);
+  assert.equal(hasText(""), false);
+  assert.equal(hasText(42), false);
 });

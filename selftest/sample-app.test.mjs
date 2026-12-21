@@ -17,22 +17,24 @@ import { PROJECT_ROOT } from "./helpers.mjs";
  * from this list. The crew itself then took the last `isNaN` in tickets.js (javascript:S7773) off
  * the queue, which is why the S6679 entry that used to sit here is gone as well: the code now
  * calls `Number.isNaN`. What remains is the rest of the crew's playground, the defects SonarQube
- * does not report on this project, kept so the sample app stays a realistic queue.
+ * does not report on this project, kept so the sample app stays a realistic queue. One new S4125
+ * issue in sample-app-2/extra.js is the active fixture for the next run.
  */
 const DEFECTS = [
   { file: "sample-app/tickets.js", rule: "javascript:S2871", pattern: /copy\.sort\(\);/ },
   { file: "sample-app/tickets.js", rule: "javascript:S3981", pattern: /tickets\.length >= 0/ },
   { file: "sample-app/tickets.js", rule: "javascript:S2201", pattern: /tickets\.map\(\(ticket\) => \{/ },
   { file: "sample-app/dates.js", rule: "javascript:S2871", pattern: /copy\.sort\(\);/ },
-  { file: "sample-app/report.js", rule: "javascript:S6959", pattern: /\.reduce\(\(sum, ticket\) => sum \+ ticket\.priority\)/ }
+  { file: "sample-app/report.js", rule: "javascript:S6959", pattern: /\.reduce\(\(sum, ticket\) => sum \+ ticket\.priority\)/ },
+  { file: "sample-app-2/extra.js", rule: "javascript:S4125", pattern: /typeof value === "String"/ }
 ];
 
-test("every issue the crew is meant to find is still in the sample app", () => {
+test("every tracked sample-app defect is still present", () => {
   for (const defect of DEFECTS) {
     const source = readFileSync(join(PROJECT_ROOT, defect.file), "utf8");
     assert.match(source, defect.pattern, `${defect.rule} is missing from ${defect.file}`);
   }
-  assert.equal(DEFECTS.length, 5, "the sample app still has 5 of its 2021-style defects");
+  assert.equal(DEFECTS.length, 6, "the tracked sample apps still have 6 guarded defects");
 });
 
 /**
