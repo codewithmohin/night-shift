@@ -4,12 +4,16 @@
   "deadline": "2026-12-21T07:32:11.048Z",
   "hours": 1,
   "intervalSeconds": 300,
-  "cycle": 1,
+  "cycle": 2,
   "finishedAt": null,
   "stopReason": null,
   "branch": "crew/night-2026-12-21T06-32-11",
   "baseBranch": "main",
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 2,
+    "url": "https://github.com/codewithmohin/night-shift/pull/2",
+    "at": "2026-12-21T06:32:51.771Z"
+  },
   "merged": null,
   "attempts": {},
   "totals": {
@@ -19,6 +23,6 @@
     "reverted": 0,
     "unconfirmed": 0,
     "cancelled": 0,
-    "idleCycles": 1
+    "idleCycles": 2
   }
 }
