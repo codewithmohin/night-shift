@@ -99,7 +99,7 @@ export function buildReport(input) {
   if (fixed.length > 0) lines.push("");
   if (pending.length > 0) {
     lines.push("## Committed, not confirmed", "");
-    lines.push("These changes passed the project's checks and are on the night's branch, but SonarQube has not confirmed them on that branch yet.", "");
+    lines.push("These changes passed the project's checks and are on the night's branch, but the pull request analysis has not confirmed them yet.", "");
     for (const attempt of pending) {
       lines.push(`- \`${attempt.rule ?? "issue"}\` in \`${attempt.path ?? "?"}\`: ${attempt.reason ?? ""}`);
     }
@@ -117,7 +117,7 @@ export function buildReport(input) {
   if ((gate?.status ?? "UNKNOWN") !== "OK" && pending.length === 0) {
     needs.push(`The quality gate on the base branch is ${gate?.status ?? "unknown"}: open the project and look at the new issues.`);
   }
-  if (pending.length > 0) needs.push(`Check the branch's analysis for the ${pending.length} fix(es) SonarQube has not confirmed yet.`);
+  if (pending.length > 0) needs.push(`Check the pull request's analysis for the ${pending.length} fix(es) SonarQube has not confirmed yet.`);
   if (lost.length > 0) needs.push(`${lost.length} issue(s) need a person: see "Did not land".`);
   pullNeeds(pull, needs);
   if (needs.length === 0) needs.push("Nothing. The gate is green.");

@@ -204,7 +204,7 @@ git add -A && git commit -m "night shift: the night's log and morning report" &&
 | `the token cannot open pull requests` | The token is missing **Pull requests: Read and write** (fine-grained) or the `repo` scope (classic). The branch is still pushed: open the pull request by hand, or fix the token and run again. |
 | `no GITHUB_TOKEN in .env` | The branch was pushed and no pull request was opened. Add the token and run the crew again; it finds the branch and opens the pull request. |
 | A fix was thrown away | Read `runs/<night>/cycle-*/verify.json`: the project's own checks failed. That is the gate working. |
-| SonarQube has not confirmed a fix | It says `committed, waiting for SonarQube`. SonarQube has not analysed the branch yet: look at the branch or the pull request on SonarQube. |
+| SonarQube has not confirmed a fix | It says `committed, waiting for SonarQube`. The pull request's analysis has not appeared yet: open the night's pull request on SonarQube and check whether it has been analysed. |
 | The pull request gate is not OK | The crew did not merge, by design. Open the pull request, read the new issues SonarQube found on it, and merge only when you are happy. |
 | The gate is red and you need to submit now | `npm run reset -- --drop --yes` removes `sample-app/` and commits, which takes the seeded issues out of the project. Then push. |
 | You want the crew's own code cleaned instead | Set `includePaths` in `night-shift.config.json` to `["crew/", "selftest/"]`. |

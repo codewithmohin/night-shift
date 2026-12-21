@@ -46,11 +46,13 @@ function fixTable(state) {
 }
 
 /**
- * The pull request body: what the crew did, the commit SHAs, and the gate it read before opening.
- * @param {{state: any, branch: string, baseBranch: string, commits: any[], gate: any}} input
+ * The pull request body: what the crew did and the commit SHAs. The gate is not written here: the
+ * pull request is opened as soon as the first fix is pushed, before SonarQube has analysed it, and
+ * the morning report carries the gate it ended on.
+ * @param {{state: any, branch: string, baseBranch: string, commits: any[]}} input
  */
 export function buildPullRequestBody(input) {
-  const { state, branch, baseBranch, commits, gate } = input;
+  const { state, branch, baseBranch, commits } = input;
   const counts = outcomeCounts(state);
   const lines = [
     `Night Shift worked on \`${branch}\` overnight and opened this pull request for a person to merge.`,
@@ -58,7 +60,7 @@ export function buildPullRequestBody(input) {
     "",
     `- Night: \`${state.runId}\``,
     `- Branch: \`${branch}\` into \`${baseBranch}\``,
-    `- SonarQube quality gate on the branch when this was opened: **${gate?.status ?? "UNKNOWN"}**`,
+    "- SonarQube gate: read from this pull request's own analysis, the only analysis SonarQube Cloud makes of a night's branch",
     `- Fixes: ${counts.fixed} confirmed, ${counts.waiting} waiting for SonarQube, ${counts.lost} did not land`,
     "",
     "## Fixes",
@@ -82,7 +84,7 @@ export function buildPullRequestBody(input) {
 
 /** The pull request this branch already has, or a new one. Never a second one for one branch. */
 export async function ensurePullRequest(input) {
-  const { github, store, log, commits, gate, branch, baseBranch } = input;
+  const { github, store, log, commits, branch, baseBranch } = input;
   const existing = await github.findPullRequest({ head: branch, base: baseBranch });
   if (existing !== undefined) {
     log.line("pull", `#${existing.number} already exists for ${branch}${existing.merged ? " (merged)" : ""}: ${existing.url}`);
@@ -90,7 +92,7 @@ export async function ensurePullRequest(input) {
     return { number: existing.number, url: existing.url, created: false, merged: existing.merged };
   }
   const title = `Night Shift: ${commits.length} fix(es) from ${store.current.runId}`;
-  const body = buildPullRequestBody({ state: store.current, branch, baseBranch, commits, gate });
+  const body = buildPullRequestBody({ state: store.current, branch, baseBranch, commits });
   try {
     const created = await github.createPullRequest({ head: branch, base: baseBranch, title, body });
     store.setPullRequest({ number: created.number, url: created.url });
@@ -131,7 +133,7 @@ export async function waitForPullRequestGate(input) {
     }
   }
   log.line("sonar", `pull request #${number}: the gate did not settle in ${timeoutSeconds}s`);
-  return { status: "UNKNOWN", settled: false, detail: `no pull request analysis within ${timeoutSeconds}s` };
+  return { status: "UNKNOWN", settled: false, detail: `its analysis did not appear within ${timeoutSeconds}s` };
 }
 
 /** Merge, only when the crew was asked to and the pull request gate is OK. */
@@ -188,10 +190,12 @@ export async function publishNight(input) {
     appendJsonLine(paths.journal, { at: new Date().toISOString(), outcome: "error", note: error });
     return { status: "failed", branch, baseBranch, error };
   }
-  const branchGate = await sonar.gate({ branch }).catch(() => ({ status: "UNKNOWN" }));
+  // The pull request is usually already open: the cycle opens it the moment the first fix is
+  // pushed, because that is the analysis its gate comes from. Opening it here again is a lookup,
+  // never a second pull request.
   let opened;
   try {
-    opened = await ensurePullRequest({ github, store: state, log, commits, gate: branchGate, branch, baseBranch });
+    opened = await ensurePullRequest({ github, store: state, log, commits, branch, baseBranch });
   } catch (error) {
     const line = oneLine(error);
     log.line("error", line);

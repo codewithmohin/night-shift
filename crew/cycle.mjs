@@ -10,10 +10,10 @@ import { cycleWorkflow } from "./workflow.mjs";
 
 /**
  * @param {{settings: any, project: any, cycle: number, paths: any, log: any, state: any,
- *          model: any, sonar: any, git: any}} input
+ *          model: any, sonar: any, git: any, github?: any}} input
  */
 export async function runCycle(input) {
-  const { settings, project, cycle, paths, log, state, model, sonar, git } = input;
+  const { settings, project, cycle, paths, log, state, model, sonar, git, github } = input;
   const cycleDir = paths.cycle(project.name, cycle);
   const checkpointPath = paths.checkpoint(project.name);
   const agents = createAgents(model.id);
@@ -26,6 +26,7 @@ export async function runCycle(input) {
     log,
     sonar,
     git,
+    github,
     state,
     runId: state.current.runId,
     branch: state.current.branch ?? undefined,

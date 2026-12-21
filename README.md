@@ -31,8 +31,8 @@ You can point the crew at any repository instead: see `night-shift.config.json`.
 | Fixer | Omega agent | Decides the smallest safe change and writes the work order for the coding agent. |
 | Tirion | Sonar's coding agent, headless | Reads the work order on stdin, edits the file, runs the checks. |
 | Checker | Omega tool | Runs the project's own checks. A change that fails them is thrown away. |
-| Publisher | Omega tool | Commits on the night's branch, pushes that branch, waits for SonarQube's analysis of it, and keeps the change only if the issue is gone. |
-| Closer | Omega tool | At the end of the night: opens one pull request to `main`, reads its own quality gate, and merges it only with `--merge` and a green gate. |
+| Publisher | Omega tool | Commits on the night's branch, pushes that branch, opens the night's pull request straight away, and confirms the fix from that pull request's own SonarQube analysis. |
+| Closer | Omega tool | At the end of the night: reuses the pull request the night opened, reads its own quality gate, and merges it only with `--merge` and a green gate. |
 | Scribe | Omega agent | Writes the line that goes into the morning report. |
 
 ## How one cycle works
@@ -43,14 +43,15 @@ input ─▶ scan ─▶ triage ─▶ fixer ─▶ apply_fix ─▶ verify ─�
          └─ SonarQube API    └─ work    └─ Tirion   └─ npm run  └─ commit, └─ report  └─ state
             open issues         order      edits       check       push the   line       + journal
                                                                     branch,
-                                                                    wait for
-                                                                    SonarQube
+                                                                    open the
+                                                                    pull request,
+                                                                    read its gate
 ```
 
 Then, once, at the end of the night:
 
 ```
-publish ─▶ push the branch ─▶ open one pull request ─▶ read its own gate ─▶ merge only with --merge
+push the branch ─▶ reuse the night's one pull request ─▶ read its own gate ─▶ merge only with --merge
 ```
 
 Every arrow is a superstep, and Omega writes a checkpoint to disk after each one
@@ -63,12 +64,16 @@ already on disk and not repeated.
 - **One branch per night.** The first thing the crew does is create `crew/night-<timestamp>` from
   `main`. Every fix commit of that night goes there. The crew has no code path that pushes to `main`:
   `git push` always names the night's branch.
-- **One pull request at the end.** After the last cycle the crew pushes the branch and opens one pull
-  request to `main` through the GitHub API. Its title and body list the fixes, their commit SHAs and
-  the gate it read.
+- **One pull request, opened as soon as the first fix is pushed.** A pushed fix is only confirmed by
+  a SonarQube analysis, and SonarQube Cloud with automatic analysis analyses `main` and pull
+  requests, never a branch the crew invents. So the crew opens the pull request to `main` through the
+  GitHub API right after the push, and every later fix joins the same pull request. Its title and
+  body list the fixes and their commit SHAs as they stood when it was opened; the morning report has
+  the rest.
 - **It reads the pull request's own analysis.** The crew asks SonarQube for the gate of that pull
-  request (not the gate of `main`) and waits for it to settle. If it is not OK, the crew does not
-  merge, and the morning report says so.
+  request (`project_status?pullRequest=<n>`) and waits for it to settle. A pull request that has not
+  been analysed yet is pending, not a failure. If the gate is not OK, the fix is not confirmed, the
+  crew does not merge, and the morning report says so.
 - **By default it merges nothing.** The pull request is left open for you. Add `--merge` and the crew
   merges it itself, but only when the pull request gate is OK.
 - **A restart never makes a second one.** The branch name and the pull request number live in
@@ -77,10 +82,10 @@ already on disk and not repeated.
 
 ## Why the work can be trusted
 
-- **The fix is not accepted on the agent's word.** A change is kept only if the project's checks pass
-  *and* SonarQube's analysis of the night's branch no longer reports the issue. If that analysis still
-  reports it, the commit is reverted. `main` is never the thing being confirmed: the crew does not
-  push there.
+- **The fix is not accepted on the agent's word.** A change counts as fixed only if the project's
+  checks pass *and* the gate of the night's pull request comes back OK. A gate that is not OK leaves
+  the fix on the branch, marked unconfirmed, with the reason in the morning report. `main` is never
+  the thing being confirmed: the crew does not push there.
 - **Every step is written down before the next one starts**: the scan, the work order, Tirion's
   answer, the checks, the commit, the outcome. A resumed cycle reuses those files instead of doing
   the work twice.
@@ -107,7 +112,7 @@ already on disk and not repeated.
 ```
 crew/           the agents, the workflow, the tools, the night loop, the report
 sample-app/     the legacy module the crew cleans up (the queue), with its own tests
-selftest/       93 tests, no API key needed
+selftest/       96 tests, no API key needed
 scripts/        reset: the escape hatch
 runs/           every night's log, checkpoints, journal and morning report
 ```
@@ -195,11 +200,13 @@ pushed. No key, no network, no Tirion needed.
   complex, say) is a job for a person.
 - Without a model key the agents run on a deterministic offline model: the crew, its checkpoints and
   its gates are real, the thinking is a template.
-- The crew confirms a fix against the **branch's** analysis, because `main` never changes. SonarQube
-  Cloud analyses branches and pull requests automatically for public projects; if your plan does not,
-  every fix shows as "committed, waiting for SonarQube" and the pull request gate stays UNKNOWN.
-- The pull request gate is read once, when the night ends. If you push to the branch in the morning,
-  the crew does not read that analysis again.
+- The crew confirms a fix against the **pull request's** analysis, because `main` never changes and
+  SonarQube Cloud with automatic analysis does not analyse the night's branch at all. If the pull
+  request analysis never appears, the fix shows as "committed, waiting for SonarQube" and the report
+  says the analysis did not arrive in time.
+- A later push to the same pull request can be read against the analysis of the commit before it:
+  SonarQube answers the pull request gate with the newest analysis it has finished. The morning
+  report's per-fix line is the place to check.
 - A SonarQube analysis takes a minute or two, so a cycle is not instant. The crew waits for it.
 
 ## License
