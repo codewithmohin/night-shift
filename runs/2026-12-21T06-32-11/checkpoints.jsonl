@@ -1,0 +1,17 @@
+{"at":"2026-12-21T06:32:12.868Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":0,"next":["scan"]}
+{"at":"2026-12-21T06:32:13.804Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":1,"next":["triage"]}
+{"at":"2026-12-21T06:32:13.851Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":2,"next":["fixer"]}
+{"at":"2026-12-21T06:32:13.857Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":3,"next":["apply_fix"]}
+{"at":"2026-12-21T06:32:13.859Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":4,"next":["verify"]}
+{"at":"2026-12-21T06:32:13.861Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":5,"next":["publish"]}
+{"at":"2026-12-21T06:32:13.864Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":6,"next":["scribe"]}
+{"at":"2026-12-21T06:32:13.868Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":7,"next":["record"]}
+{"at":"2026-12-21T06:32:13.872Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":8,"next":["final"]}
+{"at":"2026-12-21T06:32:13.873Z","cycle":1,"project":"sample-app","phase":"after_superstep","superstep":9,"next":[]}
+{"at":"2026-12-21T06:32:13.874Z","cycle":1,"project":"sample-app","phase":"finished","superstep":9,"next":[]}
+{"at":"2026-12-21T06:32:13.879Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":0,"next":["scan"]}
+{"at":"2026-12-21T06:32:14.620Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":1,"next":["triage"]}
+{"at":"2026-12-21T06:32:14.624Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":2,"next":["fixer"]}
+{"at":"2026-12-21T06:32:14.647Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":3,"next":["apply_fix"]}
+{"at":"2026-12-21T06:32:46.442Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":4,"next":["verify"]}
+{"at":"2026-12-21T06:32:46.751Z","cycle":1,"project":"sample-app-2","phase":"after_superstep","superstep":5,"next":["publish"]}
