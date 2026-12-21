@@ -6,7 +6,9 @@
  * goes to runs/<run id>/, so a restart continues instead of starting over.
  */
 import { mkdirSync } from "node:fs";
+import { baseBranchFor, branchFor } from "./branch.mjs";
 import { createGit } from "./gitops.mjs";
+import { createGitHub, repoFromRemote } from "./github.mjs";
 import { createLog } from "./log.mjs";
 import { resolveModel } from "./model.mjs";
 import { runNight } from "./night.mjs";
@@ -106,9 +108,41 @@ async function main() {
     return;
   }
 
+  // One branch for the whole night. Every fix commit goes here, and the base branch is never
+  // pushed to: a restart finds the branch the state already saved and continues on it.
+  const branch = branchFor(state.current, runId);
+  // The base branch is the one the night saved, then the one the config names if it exists here,
+  // then the branch this start is on. A name that is not a branch in this repository is ignored,
+  // so a stale config entry cannot make the crew compare its work against nothing.
+  const configuredBase = settings.github.baseBranch;
+  const knownBase = configuredBase !== undefined && (await git.branchExists(configuredBase)) ? configuredBase : undefined;
+  const baseBranch = baseBranchFor(await git.currentBranch(), state.current.baseBranch ?? knownBase);
+  const onBranch = await git.ensureBranch(branch);
+  if (onBranch.ok === false) {
+    log.line("error", `could not check out the night's branch ${branch}: ${onBranch.stderr.trim().split("\n")[0]}`);
+    state.finish("preflight");
+    process.exitCode = 2;
+    return;
+  }
+  state.setBranch({ branch, baseBranch });
+  log.line("branch", `${branch} from ${baseBranch}: every fix is committed here, never to ${baseBranch}`);
+
+  const repoName = settings.github.repo ?? repoFromRemote(await git.remoteUrl());
+  const github = createGitHub({ token: settings.github.token, repo: repoName, apiBase: settings.github.apiBase });
+  if (github.enabled === false) {
+    log.line("branch", "no GITHUB_TOKEN: the branch is pushed, but no pull request can be opened at the end of the night");
+  } else {
+    log.line("branch", `pull requests for ${repoName}, ${settings.merge ? "merged when the gate is OK" : "left open for you to merge"}`);
+  }
+
   const model = resolveModel({ spec: settings.modelSpec, log });
   const { shouldStop } = stopSignals();
-  const result = await runNight({ settings, paths, log, state, model, sonar, git, shouldStop });
+  const result = await runNight({ settings, paths, log, state, model, sonar, git, github, shouldStop });
+  if (result.pull?.url !== undefined) {
+    log.line("done", `pull request #${result.pull.number} ${result.pull.status}: ${result.pull.url}`);
+  } else if (result.pull?.reason !== undefined) {
+    log.line("done", `no pull request: ${result.pull.reason}`);
+  }
   log.line("done", `night ${runId} finished: ${result.stopReason}; report ${result.reportPath}`);
 }
 

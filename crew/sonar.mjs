@@ -65,13 +65,33 @@ export function createSonar(options) {
     }
   }
 
+  /** The gate of the base branch, of one branch, or of one pull request. */
+  async function readGate(scope = {}) {
+    const payload = await request("api/qualitygates/project_status", {
+      projectKey,
+      branch: scope.branch,
+      pullRequest: scope.pullRequest
+    });
+    const status = payload.projectStatus ?? {};
+    return {
+      status: status.status ?? "UNKNOWN",
+      conditions: (status.conditions ?? []).map((condition) => ({
+        metric: condition.metricKey,
+        status: condition.status,
+        actual: condition.actualValue,
+        threshold: condition.errorThreshold
+      }))
+    };
+  }
+
   return {
     projectKey,
     host: base,
-    /** Every unresolved bug and code smell, most severe first. */
-    async listIssues({ pageSize = 100 } = {}) {
+    /** Every unresolved bug and code smell of one branch, most severe first. */
+    async listIssues({ pageSize = 100, branch } = {}) {
       const payload = await request("api/issues/search", {
         componentKeys: projectKey,
+        branch,
         resolved: "false",
         types: "BUG,CODE_SMELL",
         statuses: "OPEN,CONFIRMED",
@@ -88,29 +108,24 @@ export function createSonar(options) {
       });
       return { total: payload.total ?? issues.length, issues };
     },
-    /** Whether one issue is still open. Undefined when SonarQube does not know the key. */
-    async isIssueOpen(issueKey) {
-      const open = await request("api/issues/search", { issues: issueKey, resolved: "false", ps: 10, p: 1 });
+    /** Whether one issue is still open on one branch. Undefined when SonarQube does not know the key. */
+    async isIssueOpen(issueKey, { branch } = {}) {
+      const open = await request("api/issues/search", { issues: issueKey, branch, resolved: "false", ps: 10, p: 1 });
       if ((open.issues ?? []).some((issue) => issue.key === issueKey)) return true;
-      const known = await request("api/issues/search", { issues: issueKey, ps: 10, p: 1 });
+      const known = await request("api/issues/search", { issues: issueKey, branch, ps: 10, p: 1 });
       return (known.issues ?? []).length > 0 ? false : undefined;
     },
-    async gate() {
-      const payload = await request("api/qualitygates/project_status", { projectKey });
-      const status = payload.projectStatus ?? {};
-      return {
-        status: status.status ?? "UNKNOWN",
-        conditions: (status.conditions ?? []).map((condition) => ({
-          metric: condition.metricKey,
-          status: condition.status,
-          actual: condition.actualValue,
-          threshold: condition.errorThreshold
-        }))
-      };
+    /** The gate of the base branch, or of the branch named in `scope`. */
+    async gate(scope = {}) {
+      return readGate(scope);
     },
-    /** The date of the newest analysis, or undefined when the project has none. */
-    async lastAnalysis() {
-      const payload = await request("api/project_analyses/search", { project: projectKey, ps: 1, p: 1 });
+    /** The gate SonarQube gives the pull request's own analysis, not the base branch's. */
+    async pullRequestGate(number) {
+      return readGate({ pullRequest: number });
+    },
+    /** The date of the newest analysis of one branch, or undefined when it has none. */
+    async lastAnalysis({ branch } = {}) {
+      const payload = await request("api/project_analyses/search", { project: projectKey, branch, ps: 1, p: 1 });
       const newest = (payload.analyses ?? [])[0];
       if (newest === undefined) return undefined;
       return { date: newest.date, revision: newest.revision };

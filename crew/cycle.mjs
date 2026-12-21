@@ -28,6 +28,7 @@ export async function runCycle(input) {
     git,
     state,
     runId: state.current.runId,
+    branch: state.current.branch ?? undefined,
     paths
   });
   for (const definition of definitions) tools.register(definition);

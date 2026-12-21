@@ -35,6 +35,10 @@ export function emptyState({ runId, startedAt, deadline, hours, intervalSeconds 
     cycle: 0,
     finishedAt: null,
     stopReason: null,
+    branch: null,
+    baseBranch: null,
+    pullRequest: null,
+    merged: null,
     attempts: {},
     totals: { fixed: 0, failed: 0, discarded: 0, reverted: 0, unconfirmed: 0, cancelled: 0, idleCycles: 0 }
   };
@@ -104,6 +108,21 @@ export function createStateStore(filePath) {
     },
     setCycle(cycle) {
       state.cycle = cycle;
+      return save();
+    },
+    /** The one branch this night commits to, and the branch its pull request goes into. */
+    setBranch({ branch, baseBranch }) {
+      state.branch = branch;
+      state.baseBranch = baseBranch;
+      return save();
+    },
+    /** The pull request of this night, so a restart finds the same one instead of opening another. */
+    setPullRequest({ number, url }) {
+      state.pullRequest = { number, url, at: new Date().toISOString() };
+      return save();
+    },
+    setMerged({ sha }) {
+      state.merged = { sha: sha ?? null, at: new Date().toISOString() };
       return save();
     },
     countIdle() {

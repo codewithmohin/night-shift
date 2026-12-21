@@ -483,3 +483,391 @@ Nothing failed.
 18:41:31  checkpoint sample-app-2: cycle 13 saved after superstep 4, next verify
 18:41:31  check     sample-app-2: npm run check passed
 18:41:31  checkpoint sample-app-2: cycle 13 saved after superstep 5, next publish
+18:41:33  publish   sample-app-2: pushed 787e2f0, waiting for SonarQube to analyse it
+18:42:05  publish   sample-app-2: fixed 787e2f0 (issue gone, gate OK)
+18:42:05  checkpoint sample-app-2: cycle 13 saved after superstep 6, next scribe
+18:42:05  checkpoint sample-app-2: cycle 13 saved after superstep 7, next record
+18:42:05  cycle     sample-app-2: cycle 13 done (fixed)
+18:42:05  checkpoint sample-app-2: cycle 13 saved after superstep 8, next final
+18:42:05  checkpoint sample-app-2: cycle 13 saved after superstep 9, next end
+18:42:05  checkpoint sample-app-2: cycle 13 saved after superstep 9, next end
+18:42:05  wait      next cycle at 6:52:05 PM (600s)
+18:52:05  cycle     sample-app: cycle 14 starts
+18:52:05  checkpoint sample-app: cycle 14 saved after superstep 0, next scan
+18:52:06  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 1, next triage
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 2, next fixer
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 3, next apply_fix
+18:52:06  fix       sample-app: nothing to fix this cycle
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 4, next verify
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 5, next publish
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 6, next scribe
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 7, next record
+18:52:06  cycle     sample-app: cycle 14 done (idle)
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 8, next final
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 9, next end
+18:52:06  checkpoint sample-app: cycle 14 saved after superstep 9, next end
+18:52:06  cycle     sample-app-2: cycle 14 starts
+18:52:06  checkpoint sample-app-2: cycle 14 saved after superstep 0, next scan
+18:52:07  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 1, next triage
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 2, next fixer
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 3, next apply_fix
+18:52:07  fix       sample-app-2: nothing to fix this cycle
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 4, next verify
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 5, next publish
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 6, next scribe
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 7, next record
+18:52:07  cycle     sample-app-2: cycle 14 done (idle)
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 8, next final
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 9, next end
+18:52:07  checkpoint sample-app-2: cycle 14 saved after superstep 9, next end
+18:52:07  wait      next cycle at 7:02:07 PM (600s)
+19:02:07  cycle     sample-app: cycle 15 starts
+19:02:07  checkpoint sample-app: cycle 15 saved after superstep 0, next scan
+19:02:08  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 1, next triage
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 2, next fixer
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 3, next apply_fix
+19:02:08  fix       sample-app: nothing to fix this cycle
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 4, next verify
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 5, next publish
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 6, next scribe
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 7, next record
+19:02:08  cycle     sample-app: cycle 15 done (idle)
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 8, next final
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 9, next end
+19:02:08  checkpoint sample-app: cycle 15 saved after superstep 9, next end
+19:02:08  cycle     sample-app-2: cycle 15 starts
+19:02:08  checkpoint sample-app-2: cycle 15 saved after superstep 0, next scan
+19:02:09  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 1, next triage
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 2, next fixer
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 3, next apply_fix
+19:02:09  fix       sample-app-2: nothing to fix this cycle
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 4, next verify
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 5, next publish
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 6, next scribe
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 7, next record
+19:02:09  cycle     sample-app-2: cycle 15 done (idle)
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 8, next final
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 9, next end
+19:02:09  checkpoint sample-app-2: cycle 15 saved after superstep 9, next end
+19:02:09  wait      next cycle at 7:12:09 PM (600s)
+19:12:09  cycle     sample-app: cycle 16 starts
+19:12:09  checkpoint sample-app: cycle 16 saved after superstep 0, next scan
+19:12:10  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 1, next triage
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 2, next fixer
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 3, next apply_fix
+19:12:10  fix       sample-app: nothing to fix this cycle
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 4, next verify
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 5, next publish
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 6, next scribe
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 7, next record
+19:12:10  cycle     sample-app: cycle 16 done (idle)
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 8, next final
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 9, next end
+19:12:10  checkpoint sample-app: cycle 16 saved after superstep 9, next end
+19:12:10  cycle     sample-app-2: cycle 16 starts
+19:12:10  checkpoint sample-app-2: cycle 16 saved after superstep 0, next scan
+19:12:11  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 1, next triage
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 2, next fixer
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 3, next apply_fix
+19:12:11  fix       sample-app-2: nothing to fix this cycle
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 4, next verify
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 5, next publish
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 6, next scribe
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 7, next record
+19:12:11  cycle     sample-app-2: cycle 16 done (idle)
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 8, next final
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 9, next end
+19:12:11  checkpoint sample-app-2: cycle 16 saved after superstep 9, next end
+19:12:11  wait      next cycle at 7:22:11 PM (600s)
+19:22:11  cycle     sample-app: cycle 17 starts
+19:22:11  checkpoint sample-app: cycle 17 saved after superstep 0, next scan
+19:22:12  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 1, next triage
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 2, next fixer
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 3, next apply_fix
+19:22:12  fix       sample-app: nothing to fix this cycle
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 4, next verify
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 5, next publish
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 6, next scribe
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 7, next record
+19:22:12  cycle     sample-app: cycle 17 done (idle)
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 8, next final
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 9, next end
+19:22:12  checkpoint sample-app: cycle 17 saved after superstep 9, next end
+19:22:12  cycle     sample-app-2: cycle 17 starts
+19:22:12  checkpoint sample-app-2: cycle 17 saved after superstep 0, next scan
+19:22:13  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 1, next triage
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 2, next fixer
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 3, next apply_fix
+19:22:13  fix       sample-app-2: nothing to fix this cycle
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 4, next verify
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 5, next publish
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 6, next scribe
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 7, next record
+19:22:13  cycle     sample-app-2: cycle 17 done (idle)
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 8, next final
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 9, next end
+19:22:13  checkpoint sample-app-2: cycle 17 saved after superstep 9, next end
+19:22:13  wait      next cycle at 7:32:13 PM (600s)
+19:32:13  cycle     sample-app: cycle 18 starts
+19:32:13  checkpoint sample-app: cycle 18 saved after superstep 0, next scan
+19:32:14  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 1, next triage
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 2, next fixer
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 3, next apply_fix
+19:32:14  fix       sample-app: nothing to fix this cycle
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 4, next verify
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 5, next publish
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 6, next scribe
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 7, next record
+19:32:14  cycle     sample-app: cycle 18 done (idle)
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 8, next final
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 9, next end
+19:32:14  checkpoint sample-app: cycle 18 saved after superstep 9, next end
+19:32:14  cycle     sample-app-2: cycle 18 starts
+19:32:14  checkpoint sample-app-2: cycle 18 saved after superstep 0, next scan
+19:32:15  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 1, next triage
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 2, next fixer
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 3, next apply_fix
+19:32:15  fix       sample-app-2: nothing to fix this cycle
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 4, next verify
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 5, next publish
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 6, next scribe
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 7, next record
+19:32:15  cycle     sample-app-2: cycle 18 done (idle)
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 8, next final
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 9, next end
+19:32:15  checkpoint sample-app-2: cycle 18 saved after superstep 9, next end
+19:32:15  wait      next cycle at 7:42:15 PM (600s)
+19:42:15  cycle     sample-app: cycle 19 starts
+19:42:15  checkpoint sample-app: cycle 19 saved after superstep 0, next scan
+19:42:16  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:42:16  checkpoint sample-app: cycle 19 saved after superstep 1, next triage
+19:42:16  checkpoint sample-app: cycle 19 saved after superstep 2, next fixer
+19:42:16  checkpoint sample-app: cycle 19 saved after superstep 3, next apply_fix
+19:42:16  fix       sample-app: nothing to fix this cycle
+19:42:16  checkpoint sample-app: cycle 19 saved after superstep 4, next verify
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 5, next publish
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 6, next scribe
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 7, next record
+19:42:17  cycle     sample-app: cycle 19 done (idle)
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 8, next final
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 9, next end
+19:42:17  checkpoint sample-app: cycle 19 saved after superstep 9, next end
+19:42:17  cycle     sample-app-2: cycle 19 starts
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 0, next scan
+19:42:17  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 1, next triage
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 2, next fixer
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 3, next apply_fix
+19:42:17  fix       sample-app-2: nothing to fix this cycle
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 4, next verify
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 5, next publish
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 6, next scribe
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 7, next record
+19:42:17  cycle     sample-app-2: cycle 19 done (idle)
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 8, next final
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 9, next end
+19:42:17  checkpoint sample-app-2: cycle 19 saved after superstep 9, next end
+19:42:17  wait      next cycle at 7:52:17 PM (600s)
+19:52:17  cycle     sample-app: cycle 20 starts
+19:52:17  checkpoint sample-app: cycle 20 saved after superstep 0, next scan
+19:52:18  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 1, next triage
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 2, next fixer
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 3, next apply_fix
+19:52:18  fix       sample-app: nothing to fix this cycle
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 4, next verify
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 5, next publish
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 6, next scribe
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 7, next record
+19:52:18  cycle     sample-app: cycle 20 done (idle)
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 8, next final
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 9, next end
+19:52:18  checkpoint sample-app: cycle 20 saved after superstep 9, next end
+19:52:18  cycle     sample-app-2: cycle 20 starts
+19:52:18  checkpoint sample-app-2: cycle 20 saved after superstep 0, next scan
+19:52:20  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 1, next triage
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 2, next fixer
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 3, next apply_fix
+19:52:20  fix       sample-app-2: nothing to fix this cycle
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 4, next verify
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 5, next publish
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 6, next scribe
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 7, next record
+19:52:20  cycle     sample-app-2: cycle 20 done (idle)
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 8, next final
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 9, next end
+19:52:20  checkpoint sample-app-2: cycle 20 saved after superstep 9, next end
+19:52:20  wait      next cycle at 8:02:20 PM (600s)
+20:02:20  cycle     sample-app: cycle 21 starts
+20:02:20  checkpoint sample-app: cycle 21 saved after superstep 0, next scan
+20:02:21  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 1, next triage
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 2, next fixer
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 3, next apply_fix
+20:02:21  fix       sample-app: nothing to fix this cycle
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 4, next verify
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 5, next publish
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 6, next scribe
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 7, next record
+20:02:21  cycle     sample-app: cycle 21 done (idle)
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 8, next final
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 9, next end
+20:02:21  checkpoint sample-app: cycle 21 saved after superstep 9, next end
+20:02:21  cycle     sample-app-2: cycle 21 starts
+20:02:21  checkpoint sample-app-2: cycle 21 saved after superstep 0, next scan
+20:02:22  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 1, next triage
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 2, next fixer
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 3, next apply_fix
+20:02:22  fix       sample-app-2: nothing to fix this cycle
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 4, next verify
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 5, next publish
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 6, next scribe
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 7, next record
+20:02:22  cycle     sample-app-2: cycle 21 done (idle)
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 8, next final
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 9, next end
+20:02:22  checkpoint sample-app-2: cycle 21 saved after superstep 9, next end
+20:02:22  wait      next cycle at 8:12:22 PM (600s)
+20:12:22  cycle     sample-app: cycle 22 starts
+20:12:22  checkpoint sample-app: cycle 22 saved after superstep 0, next scan
+20:12:24  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 1, next triage
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 2, next fixer
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 3, next apply_fix
+20:12:24  fix       sample-app: nothing to fix this cycle
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 4, next verify
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 5, next publish
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 6, next scribe
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 7, next record
+20:12:24  cycle     sample-app: cycle 22 done (idle)
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 8, next final
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 9, next end
+20:12:24  checkpoint sample-app: cycle 22 saved after superstep 9, next end
+20:12:24  cycle     sample-app-2: cycle 22 starts
+20:12:24  checkpoint sample-app-2: cycle 22 saved after superstep 0, next scan
+20:12:25  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 1, next triage
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 2, next fixer
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 3, next apply_fix
+20:12:25  fix       sample-app-2: nothing to fix this cycle
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 4, next verify
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 5, next publish
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 6, next scribe
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 7, next record
+20:12:25  cycle     sample-app-2: cycle 22 done (idle)
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 8, next final
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 9, next end
+20:12:25  checkpoint sample-app-2: cycle 22 saved after superstep 9, next end
+20:12:25  wait      next cycle at 8:22:25 PM (600s)
+20:22:25  cycle     sample-app: cycle 23 starts
+20:22:25  checkpoint sample-app: cycle 23 saved after superstep 0, next scan
+20:22:26  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 1, next triage
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 2, next fixer
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 3, next apply_fix
+20:22:26  fix       sample-app: nothing to fix this cycle
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 4, next verify
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 5, next publish
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 6, next scribe
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 7, next record
+20:22:26  cycle     sample-app: cycle 23 done (idle)
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 8, next final
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 9, next end
+20:22:26  checkpoint sample-app: cycle 23 saved after superstep 9, next end
+20:22:26  cycle     sample-app-2: cycle 23 starts
+20:22:26  checkpoint sample-app-2: cycle 23 saved after superstep 0, next scan
+20:22:27  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 1, next triage
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 2, next fixer
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 3, next apply_fix
+20:22:27  fix       sample-app-2: nothing to fix this cycle
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 4, next verify
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 5, next publish
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 6, next scribe
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 7, next record
+20:22:27  cycle     sample-app-2: cycle 23 done (idle)
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 8, next final
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 9, next end
+20:22:27  checkpoint sample-app-2: cycle 23 saved after superstep 9, next end
+20:22:27  wait      next cycle at 8:32:27 PM (600s)
+20:32:27  cycle     sample-app: cycle 24 starts
+20:32:27  checkpoint sample-app: cycle 24 saved after superstep 0, next scan
+20:32:28  scan      sample-app: 0 open, 0 in scope, 0 to try, gate OK
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 1, next triage
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 2, next fixer
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 3, next apply_fix
+20:32:28  fix       sample-app: nothing to fix this cycle
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 4, next verify
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 5, next publish
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 6, next scribe
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 7, next record
+20:32:28  cycle     sample-app: cycle 24 done (idle)
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 8, next final
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 9, next end
+20:32:28  checkpoint sample-app: cycle 24 saved after superstep 9, next end
+20:32:28  cycle     sample-app-2: cycle 24 starts
+20:32:28  checkpoint sample-app-2: cycle 24 saved after superstep 0, next scan
+20:32:29  scan      sample-app-2: 0 open, 0 in scope, 0 to try, gate OK
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 1, next triage
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 2, next fixer
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 3, next apply_fix
+20:32:29  fix       sample-app-2: nothing to fix this cycle
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 4, next verify
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 5, next publish
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 6, next scribe
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 7, next record
+20:32:29  cycle     sample-app-2: cycle 24 done (idle)
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 8, next final
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 9, next end
+20:32:29  checkpoint sample-app-2: cycle 24 saved after superstep 9, next end
+20:32:29  wait      next cycle at 8:40:30 PM (481s)
+20:40:31  report    morning report written to /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/morning-report.md
+# Morning report: night 2026-12-20T14-40-30
+
+Ran from 2026-12-20T14:40:30.232Z to 2026-12-20T20:40:31.124Z (6h 0m), 24 cycles, 2 project(s), stop reason: deadline.
+
+SonarQube quality gate now: **OK**
+
+## Fixed
+
+- `javascript:S930` in `sample-app-2/format.js` (commit 1fa06e7): Cycle 2: javascript:S930 in sample-app-2/format.js:12, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S4125` in `sample-app-2/stock.js` (commit 88058fb): Cycle 3: javascript:S4125 in sample-app-2/stock.js:7, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S1763` in `sample-app-2/format.js` (commit 331b5a9): Cycle 4: javascript:S1763 in sample-app-2/format.js:21, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S2688` in `sample-app-2/format.js` (commit 066ad81): Cycle 6: javascript:S2688 in sample-app-2/format.js:26, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S1244` in `sample-app-2/format.js` (commit 9892c36): Cycle 7: javascript:S1244 in sample-app-2/format.js:35, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S1751` in `sample-app-2/orders.js` (commit 3a7ca5b): Cycle 8: javascript:S1751 in sample-app-2/orders.js:36, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S2123` in `sample-app-2/orders.js` (commit 9d9bec9): Cycle 9: javascript:S2123 in sample-app-2/orders.js:48, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S1862` in `sample-app-2/stock.js` (commit c7b4ed2): Cycle 10: javascript:S1862 in sample-app-2/stock.js:17, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S905` in `sample-app-2/stock.js` (commit f604412): Cycle 11: javascript:S905 in sample-app-2/stock.js:25, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S7773` in `sample-app-2/format.js` (commit bd34bca): Cycle 12: javascript:S7773 in sample-app-2/format.js:26, the project's checks passed and SonarQube confirmed the issue is gone.
+- `javascript:S7773` in `sample-app-2/orders.js` (commit 787e2f0): Cycle 13: javascript:S7773 in sample-app-2/orders.js:28, the project's checks passed and SonarQube confirmed the issue is gone.
+
+## Did not land
+
+Nothing failed.
+
+
+## Needs you
+
+- Nothing. The gate is green.
+
+## The night
+
+- 11 fixed, 0 unconfirmed, 0 discarded, 0 reverted, 0 failed, 0 cancelled, 36 idle cycles.
+- Log: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/night-shift.log`
+- Every cycle: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/cycles.jsonl`
+- Checkpoints: `/home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/checkpoints.jsonl`
+
+20:40:31  done      night 2026-12-20T14-40-30 finished: deadline; report /home/mohin/night-shift-omega/my-night-shift/runs/2026-12-20T14-40-30/morning-report.md

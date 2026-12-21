@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CURRENT_NIGHT, pickRunId, rememberNight } from "../crew/night-id.mjs";
+import { CURRENT_NIGHT, nightIsOpen, pickRunId, rememberNight } from "../crew/night-id.mjs";
 import { makeTempRepo, startMockSonar, writeFakeTirion } from "./helpers.mjs";
 
 const RUN = fileURLToPath(new URL("../crew/run.mjs", import.meta.url));
@@ -41,6 +41,17 @@ test("an unfinished night is picked up again, a finished one is not", () => {
 
   writeFileSync(join(root, "runs", "night-a", "state.json"), JSON.stringify({ runId: "night-a", finishedAt: "2026-12-21T01:00:00.000Z" }));
   assert.equal(pickRunId({ root, newId: "fresh" }), "fresh", "a finished night is not reopened");
+
+  // A night whose deadline has passed cannot work any more: the next start opens a new one.
+  writeFileSync(
+    join(root, "runs", "night-a", "state.json"),
+    JSON.stringify({ runId: "night-a", finishedAt: null, deadline: "2026-12-20T01:00:00.000Z" })
+  );
+  assert.equal(pickRunId({ root, newId: "fresh", now: () => Date.parse("2026-12-21T00:00:00.000Z") }), "fresh");
+  const later = Date.parse("2026-12-21T00:00:00.000Z");
+  assert.equal(nightIsOpen({ finishedAt: null, deadline: "2026-12-22T01:00:00.000Z" }, later), true);
+  assert.equal(nightIsOpen({ finishedAt: null }, 0), true, "an older state file with no deadline is still open");
+  assert.equal(nightIsOpen({ finishedAt: "2026-12-21T01:00:00.000Z", deadline: "2026-12-22T01:00:00.000Z" }, 0), false);
 
   assert.equal(pickRunId({ root, requested: "named", newId: "fresh" }), "named", "--run-id always wins");
   assert.equal(JSON.parse(readFileSync(join(root, "runs", CURRENT_NIGHT), "utf8")).runId, "night-a");

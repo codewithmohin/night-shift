@@ -23,11 +23,13 @@ export const DEFAULTS = {
   analysisTimeoutSeconds: 480,
   pollSeconds: 15,
   checkCommand: ["npm", "run", "check"],
-  checkTimeoutSeconds: 180
+  checkTimeoutSeconds: 180,
+  mergeMethod: "merge",
+  githubApiBase: "https://api.github.com"
 };
 
 const FLAGS_WITH_VALUE = ["--hours", "--interval", "--target", "--config", "--run-id"];
-const FLAGS_ON_OFF = ["--push", "--no-push", "--once", "--quiet", "--help", "--allow-dirty"];
+const FLAGS_ON_OFF = ["--push", "--no-push", "--merge", "--no-merge", "--once", "--quiet", "--help", "--allow-dirty"];
 
 /** Parse `--hours 6 --interval 600`. Unknown flags are refused, not ignored. */
 export function parseArgs(argv) {
@@ -40,6 +42,8 @@ export function parseArgs(argv) {
       if (flag === "--quiet") options.quiet = true;
       if (flag === "--push") options.push = true;
       if (flag === "--no-push") options.push = false;
+      if (flag === "--merge") options.merge = true;
+      if (flag === "--no-merge") options.merge = false;
       if (flag === "--allow-dirty") options.allowDirty = true;
       continue;
     }
@@ -149,6 +153,8 @@ export function resolveSettings(input) {
   const intervalSeconds = Math.max(5, numberOr(flags.intervalSeconds, numberOr(config.intervalSeconds, DEFAULTS.intervalSeconds)));
   const fixer = config.fixer ?? {};
   const sonarDefaults = config.sonar ?? {};
+  const githubDefaults = config.github ?? {};
+  const analysisTimeoutSeconds = numberOr(sonarDefaults.analysisTimeoutSeconds, DEFAULTS.analysisTimeoutSeconds);
 
   return {
     root,
@@ -176,9 +182,20 @@ export function resolveSettings(input) {
       token: read("SONAR_TOKEN"),
       host: read("SONAR_HOST_URL") ?? sonarDefaults.host,
       projectKey: read("SONAR_PROJECT_KEY") ?? sonarDefaults.projectKey,
-      analysisTimeoutSeconds: numberOr(sonarDefaults.analysisTimeoutSeconds, DEFAULTS.analysisTimeoutSeconds),
-      pollSeconds: numberOr(sonarDefaults.pollSeconds, DEFAULTS.pollSeconds)
+      analysisTimeoutSeconds,
+      pollSeconds: numberOr(sonarDefaults.pollSeconds, DEFAULTS.pollSeconds),
+      prAnalysisTimeoutSeconds: numberOr(sonarDefaults.prAnalysisTimeoutSeconds, analysisTimeoutSeconds)
     },
+    github: {
+      // A token that may push the branch and open the pull request: "Contents: write" and
+      // "Pull requests: write" on a fine-grained token, or the "repo" scope on a classic one.
+      token: read("GITHUB_TOKEN") ?? read("GH_TOKEN"),
+      repo: read("GITHUB_REPOSITORY") ?? githubDefaults.repository,
+      baseBranch: githubDefaults.baseBranch,
+      apiBase: read("GITHUB_API_URL") ?? DEFAULTS.githubApiBase,
+      mergeMethod: typeof githubDefaults.mergeMethod === "string" ? githubDefaults.mergeMethod : DEFAULTS.mergeMethod
+    },
+    merge: flags.merge === undefined ? githubDefaults.merge === true : flags.merge,
     modelSpec: read("OMEGA_LIVE_MODEL")
   };
 }
@@ -195,7 +212,9 @@ export const HELP = `Night Shift: an Omega agent crew that fixes SonarQube issue
   --hours N          how long the night lasts (default 6)
   --interval N       seconds between cycles (default 600)
   --once             one cycle, then stop: the safe first run
-  --no-push          commit fixes locally, do not push, so SonarQube cannot confirm them
+  --merge            merge the night's pull request, but only when its gate is OK (default: off,
+                     the pull request is left open for you)
+  --no-push          commit fixes on the night's branch locally and push nothing
   --target DIR       work on DIR instead of the projects in night-shift.config.json
   --config FILE      read another config file
   --run-id ID        name this night instead of using its start time

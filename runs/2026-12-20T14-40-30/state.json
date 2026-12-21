@@ -4,9 +4,9 @@
   "deadline": "2026-12-20T20:40:30.232Z",
   "hours": 6,
   "intervalSeconds": 600,
-  "cycle": 13,
-  "finishedAt": null,
-  "stopReason": null,
+  "cycle": 24,
+  "finishedAt": "2026-12-20T20:40:31.124Z",
+  "stopReason": "deadline",
   "attempts": {
     "sample-app-2::AaKT5c_3r3C4QNlFcwRK": {
       "project": "sample-app-2",
@@ -157,15 +157,30 @@
       "commit": "bd34bca",
       "reason": "issue gone, gate OK",
       "note": "Cycle 12: javascript:S7773 in sample-app-2/format.js:26, the project's checks passed and SonarQube confirmed the issue is gone."
+    },
+    "sample-app-2::AaKT5c-Or3C4QNlFcwRE": {
+      "project": "sample-app-2",
+      "issueKey": "AaKT5c-Or3C4QNlFcwRE",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-20T18:42:05.623Z",
+      "at": "2026-12-20T18:42:05.623Z",
+      "rule": "javascript:S7773",
+      "path": "sample-app-2/orders.js",
+      "line": 28,
+      "commit": "787e2f0",
+      "reason": "issue gone, gate OK",
+      "note": "Cycle 13: javascript:S7773 in sample-app-2/orders.js:28, the project's checks passed and SonarQube confirmed the issue is gone."
     }
   },
   "totals": {
-    "fixed": 10,
+    "fixed": 11,
     "failed": 0,
     "discarded": 0,
     "reverted": 0,
     "unconfirmed": 0,
     "cancelled": 0,
-    "idleCycles": 14
+    "idleCycles": 36
   }
 }

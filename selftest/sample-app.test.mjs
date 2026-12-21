@@ -36,31 +36,38 @@ test("every issue the crew is meant to find is still in the sample app", () => {
 });
 
 /**
- * The second queue: ten defects, one per rule the crew already fixes, each on the line SonarQube
- * reports it on. The rule, the file and the line are the contract; the pattern says what the
- * defect is. A fix that removes a defect from this list is expected; one that removes it by
- * deleting the code around it is not.
+ * The second queue: the ten defects the crew was given, and the fix that closed each one. On the
+ * night of 2026-12-20 the crew fixed them and SonarQube closed them, so the queue is empty now.
+ * This test pins each fix, so a defect that comes back is reported instead of quietly costing the
+ * crew its work.
  */
-const QUEUE = [
-  { file: "sample-app-2/orders.js", line: 28, rule: "javascript:S7773", pattern: /if \(isNaN\(number\)\)/ },
-  { file: "sample-app-2/orders.js", line: 36, rule: "javascript:S1751", pattern: /for \(const line of lines\)/ },
-  { file: "sample-app-2/orders.js", line: 46, rule: "javascript:S2123", pattern: /total = total\+\+/ },
-  { file: "sample-app-2/stock.js", line: 7, rule: "javascript:S4125", pattern: /typeof entry\.units === "String"/ },
-  { file: "sample-app-2/stock.js", line: 17, rule: "javascript:S1862", pattern: /else if \(entry\.units <= 1\)/ },
-  { file: "sample-app-2/stock.js", line: 25, rule: "javascript:S905", pattern: /^\s*entry\.units;$/ },
-  { file: "sample-app-2/format.js", line: 12, rule: "javascript:S930", pattern: /formatMoney\(line\.price, "INR", 2\)/ },
-  { file: "sample-app-2/format.js", line: 21, rule: "javascript:S1763", pattern: /return 5;/ },
-  { file: "sample-app-2/format.js", line: 27, rule: "javascript:S2688", pattern: /if \(rate === Number\.NaN\)/ },
-  { file: "sample-app-2/format.js", line: 36, rule: "javascript:S1244", pattern: /return ratio === 0\.1;/ }
+const FIXED = [
+  { file: "sample-app-2/orders.js", rule: "javascript:S7773", fixed: /if \(Number\.isNaN\(number\)\)/, was: /if \(isNaN\(number\)\)/ },
+  { file: "sample-app-2/orders.js", rule: "javascript:S1751", fixed: /if \(line\.reference === reference\) \{\n\s*return line;/, was: /for \(const line of lines\) \{\n\s*return line;/ },
+  { file: "sample-app-2/orders.js", rule: "javascript:S2123", fixed: /total \+= line\.quantity;/, was: /total = total\+\+/ },
+  { file: "sample-app-2/stock.js", rule: "javascript:S4125", fixed: /typeof entry\.units === "string"/, was: /typeof entry\.units === "String"/ },
+  { file: "sample-app-2/stock.js", rule: "javascript:S1862", fixed: /else if \(entry\.units === 2\)/, was: /else if \(entry\.units <= 1\)/ },
+  { file: "sample-app-2/stock.js", rule: "javascript:S905", fixed: /return `\$\{entry\.code\}/, was: /^\s*entry\.units;$/m },
+  { file: "sample-app-2/format.js", rule: "javascript:S930", fixed: /formatMoney\(line\.price, "INR"\)/, was: /formatMoney\(line\.price, "INR", 2\)/ },
+  { file: "sample-app-2/format.js", rule: "javascript:S1763", fixed: /if \(tier === "gold"\) \{[\s\S]*?return 0;/, was: /return 5;/ },
+  { file: "sample-app-2/format.js", rule: "javascript:S2688", fixed: /if \(Number\.isNaN\(rate\)\)/, was: /rate === Number\.NaN/ },
+  { file: "sample-app-2/format.js", rule: "javascript:S1244", fixed: /Math\.abs\(ratio - 0\.1\) < Number\.EPSILON/, was: /return ratio === 0\.1;/ }
 ];
 
-test("the second queue still has its ten defects, one per rule, on the lines SonarQube reports", () => {
-  for (const defect of QUEUE) {
-    const lines = readFileSync(join(PROJECT_ROOT, defect.file), "utf8").split("\n");
-    assert.match(lines[defect.line - 1] ?? "", defect.pattern, `${defect.rule} is missing from ${defect.file}:${defect.line}`);
+test("the second queue's ten fixes are in place, one per rule", () => {
+  for (const defect of FIXED) {
+    const source = readFileSync(join(PROJECT_ROOT, defect.file), "utf8");
+    assert.match(source, defect.fixed, `the fix for ${defect.rule} is missing from ${defect.file}`);
   }
-  assert.equal(QUEUE.length, 10, "the second queue has ten defects");
-  assert.equal(new Set(QUEUE.map((defect) => defect.rule)).size, 10, "each rule appears once");
+  assert.equal(FIXED.length, 10, "ten fixes, one per rule the crew worked");
+  assert.equal(new Set(FIXED.map((defect) => defect.rule)).size, 10, "each rule appears once");
+});
+
+test("none of the ten defects has come back", () => {
+  for (const defect of FIXED) {
+    const source = readFileSync(join(PROJECT_ROOT, defect.file), "utf8");
+    assert.doesNotMatch(source, defect.was, `${defect.rule} is back in ${defect.file}`);
+  }
 });
 
 test("the sample app's own tests pass, so the crew starts from a green baseline", () => {

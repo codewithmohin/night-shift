@@ -1,123 +1,111 @@
-# Night Shift v4: two changes
+# Night Shift v5: the crew never pushes to main
 
-Base: `main` at `b575665`. Nothing else in the project was touched: `sample-app/` is byte for byte
-what it was, the SonarQube setup is unchanged, and the quality gate is not configured here.
+Base: `main` at `787e2f0` (the head at the time of writing; `130c0f2` and every later commit work
+too). The SonarQube gate, its configuration and `sonar-project.properties` are untouched, and so is
+every sample app.
 
-- `night-shift-v4.zip` is the whole project on that base.
-- `night-shift-v4-patch.zip` is only the changed and added files. It applies to `b575665` and to any
-  newer `main`, because it touches no file the crew writes.
+- `night-shift-pr.zip` is the whole project on that base.
+- `night-shift-pr-patch.zip` is only the changed and added files, 21 files, plus this note. It
+  applies to `787e2f0` and to any newer `main`, because it touches no file the crew writes at night
+  (`runs/` is not in either zip).
 
----
+## What the night does now
 
-## 1. An attempt that never reached a result is tried again
+1. Before the first cycle the crew creates one branch, `crew/night-<timestamp>`, from the base
+   branch, and records it in `runs/<night>/state.json`.
+2. Every fix commit is pushed with `git push origin HEAD:refs/heads/crew/night-<timestamp>`. There is
+   no code path left that pushes to `main`: the publish tool, the revert after a rejected fix, and
+   the end of the night all name the branch.
+3. Each fix is confirmed against the **branch's** SonarQube analysis, not `main`'s, because `main`
+   does not change any more. A fix that the branch analysis still reports is reverted, as before.
+4. At the end of the night the crew pushes the branch once more and opens **one** pull request to the
+   base branch through the GitHub API. The title is `Night Shift: N fix(es) from <night>`; the body
+   lists the branch, the gate it read, the fixes as a table (issue, rule, file, commit, outcome) and
+   every commit SHA with its subject.
+5. It then reads the **pull request's own** quality gate from SonarQube
+   (`api/qualitygates/project_status?pullRequest=<n>`) and polls until the gate settles or the wait
+   runs out (`sonar.prAnalysisTimeoutSeconds`, 600s in the config).
+6. Default: the pull request stays open. The morning report gets a "Needs you" line:
+   `Merge pull request #7 when you are happy with it: https://github.com/.../pull/7`, and if the pull
+   request gate is not OK it says that too, in the same list.
+7. `--merge` merges the pull request, but only when its gate is OK. Off by default.
 
-**What was wrong.** `state.recordAttempt` retired an issue on any outcome it had a name for, and
-`scan` skipped every issue with a record. So an attempt that ended `unconfirmed` (SonarQube never
-confirmed in time), `committed` (push off), `no-change`, or `failed` (the commit failed) was treated
-as done. The issue was still open, still fixable, and the crew skipped it for the rest of the night
-and sat idle.
+## Crash safety
 
-**What changed.**
+- **Branch:** the branch name lives in the state file, so a restart checks out the same branch
+  instead of making a new one (`git checkout`, not `git checkout -b`).
+- **Pull request:** before opening anything the crew asks GitHub for a pull request whose head is the
+  night's branch, open or merged. If one exists it is reused, and its number is written to the state.
+  A 422 "already exists" (the other process won the race) is answered the same way.
+- **Merge:** the pull request is read back before merging. If it is already merged, nothing happens.
+  The merge pins the head SHA, so a newer push cannot be merged unseen.
+- A process killed after the push, after the pull request, or after the merge leaves enough behind
+  for the next start to continue: the branch, the pull request on GitHub, and the state file.
 
-- `crew/state.mjs`: an issue is retired only by a definite outcome, `fixed`, `discarded` (the checks
-  rejected the change) or `reverted` (SonarQube still reported it). `cancelled`, `unconfirmed`,
-  `committed`, `no-change` and `failed` leave the issue in the queue. `wasAttempted` now means
-  "retired", so `scan` offers the issue again.
-- An unfinished attempt is no longer overwritten by nothing: the record keeps `tries` and `firstAt`,
-  and a retry replaces it, so the state and the morning report show what happened last. The totals
-  follow the same rule, so a retry that ends `fixed` does not leave a `cancelled` behind.
-- `crew/tools.mjs`: a Tirion run that is killed, cancelled, timed out or stops before it answers
-  (`exit 130/137/143`, status `cancelled`/`incomplete`) is recorded as `cancelled`, and the
-  half-finished edit is thrown away with `git reset --hard`, so the retry starts from clean code.
-  `scan` also writes a `retrying` list and one log line saying those issues are being tried again.
-- `crew/report.mjs`: a cancelled attempt is listed under "Did not land" and counted.
-- A state file from an older night, with no `retired` field, is still read by its outcome.
+## A token that cannot open pull requests
 
-**What stays exactly as it was.** Omega still checkpoints after every superstep, and a killed
-process still resumes the cycle it was in without scanning again. A finished cycle is still not
-repeated by the next process. Both tests are still there; the second one now runs with push on, so
-the issue it fixes is retired by a definite outcome.
-
-**Tests.** `selftest/state.test.mjs` now covers the retirement table, the retry of a cancelled
-attempt, and the older state file. `selftest/cycle.test.mjs` adds two cycles end to end: an
-unconfirmed attempt is taken again on the next cycle, and a cancelled run leaves the issue in the
-queue with a clean tree.
-
----
-
-## 2. `sample-app-2`: a real queue of ten defects
-
-Ten defects, one per rule the crew already fixes, over three small dependency-free files, plus a
-test file that pins the behaviour each fix has to keep. Every defect is a bug a person would fix,
-not a marker: a guard that can never fire, a lookup that only ever sees the first row, an average
-that is always zero, a dead fallback, a price printed with an argument the function never had.
-
-| # | Where | Rule | What is wrong | The correct fix |
-| --- | --- | --- | --- | --- |
-| 1 | `sample-app-2/orders.js:28` | `javascript:S7773` | `if (isNaN(number))` where `number` is already a `Number` | `if (Number.isNaN(number))` |
-| 2 | `sample-app-2/orders.js:36` | `javascript:S1751` | the `for` loop returns on its first pass, so only the first line is ever looked at | `return lines.find((line) => line.reference === reference);` and drop the `return undefined` under it |
-| 3 | `sample-app-2/orders.js:46` | `javascript:S2123` | `total = total++;` throws the increment away, so the average is always 0 | `total += line.quantity;` |
-| 4 | `sample-app-2/stock.js:7` | `javascript:S4125` | `typeof entry.units === "String"` can never be true, so a count that is not a number is passed straight through | `if (typeof entry.units !== "number")` |
-| 5 | `sample-app-2/stock.js:17` | `javascript:S1862` | `else if (entry.units <= 1)` repeats the condition above it, so the "soon" shelf is unreachable | `} else if (entry.units <= 2) {` |
-| 6 | `sample-app-2/stock.js:25` | `javascript:S905` | `entry.units;` is a statement with no effect | delete the line |
-| 7 | `sample-app-2/format.js:12` | `javascript:S930` | `formatMoney(line.price, "INR", 2)` passes three arguments to a two-argument function | `formatMoney(line.price, "INR")` |
-| 8 | `sample-app-2/format.js:21` | `javascript:S1763` | `return 5;` sits under `return 0;` and can never run | delete the line |
-| 9 | `sample-app-2/format.js:27` | `javascript:S2688` | `rate === Number.NaN` is always false, so the guard never fires | `if (Number.isNaN(rate))` |
-| 10 | `sample-app-2/format.js:36` | `javascript:S1244` | `ratio === 0.1` compares floats with `===` | `return Math.abs(ratio - 0.1) < 0.0001;` |
-
-`Number.NaN` rather than `NaN` on line 27 is deliberate: a bare `NaN` comparison is reported twice,
-as `S2688` and again as `S7773`, and the queue is meant to be exactly ten issues.
-
-**Registration.** `night-shift.config.json` lists `sample-app-2` with `includePaths: ["sample-app-2/"]`
-and the same SonarQube project, so a plain `npm run crew` works both queues, one cycle each. A test
-run in a scratch repository, against a SonarQube stand-in that returns the ten issues, logs:
+The GitHub client turns a 403 or 404 on `POST /repos/{owner}/{repo}/pulls` into one line:
 
 ```
-scan sample-app-2: 10 open, 10 in scope, 10 to try, gate ERROR
+github: the token cannot open pull requests: it needs the "Pull requests: write" permission (fine-grained token) or the "repo" scope (classic token). GitHub said: Resource not accessible by personal access token
 ```
 
-**Checks.** `npm run check` and `npm test` now run both apps' tests. They pass with the ten defects
-in place (40 checks) and pass again after the ten fixes above, which is what lets the crew's own
-"checks passed" gate work in both directions. A fix that changes behaviour fails them: the tests pin
-the reference found by the lookup, the exact price string, the shelf that waits for the normal run,
-the zero average, and the boundary step.
+That line goes to the log, to the journal and to the morning report's "Needs you". The branch is
+pushed before the pull request is attempted, and nothing reverts it, so the work is not lost.
 
-**The guard test** (`selftest/sample-app.test.mjs`) now asserts the ten defects by file, rule, line
-and pattern, and each rule once. Its old `javascript:S6679` entry for `sample-app/tickets.js` is
-gone: the crew fixed that `isNaN` itself (commit `fefa401`), so the entry no longer matched the tree.
+## Files
 
----
+| File | What changed |
+| --- | --- |
+| `crew/branch.mjs` | New. The branch name of a night, and which branch the pull request goes into. |
+| `crew/github.mjs` | New. The GitHub REST calls: find, open, read and merge a pull request; the permission message. |
+| `crew/publish.mjs` | New. The end of the night: push the branch, open the pull request, poll its gate, merge only with `--merge`, and never throw. |
+| `crew/gitops.mjs` | `currentBranch`, `branchExists`, `ensureBranch`, `commitsSince`, `remoteUrl`; `push` always names the branch. |
+| `crew/sonar.mjs` | `branch` on `listIssues`, `isIssueOpen`, `gate` and `lastAnalysis`; `pullRequestGate(number)`. |
+| `crew/state.mjs` | `branch`, `baseBranch`, `pullRequest` and `merged` in the night's state, with setters. Older state files read fine. |
+| `crew/night-id.mjs` | A night whose deadline has passed is not resumed: it cannot work, so the next start opens a new one. A night that is still running is picked up exactly as before. |
+| `crew/settings.mjs` | `--merge` / `--no-merge`, the `github` block (`GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_API_URL`, `mergeMethod`), `sonar.prAnalysisTimeoutSeconds`. |
+| `crew/tools.mjs` | `publish` pushes the branch, and `waitForSonar` asks about that branch. |
+| `crew/night.mjs` | Runs the publishing step after the last cycle, and hands its result to the report. |
+| `crew/run.mjs` | Creates the night's branch after the preflight checks, builds the GitHub client, logs the pull request at the end. |
+| `crew/report.mjs` | A "Pull request" section and the "Needs you" lines for it. |
+| `selftest/helpers.mjs` | A GitHub stand-in, and a pull request gate on the SonarQube stand-in. |
+| `selftest/publish.test.mjs` | New. The tests below. |
+| `selftest/cli.test.mjs` | The resume test covers the night whose deadline has passed. |
+| `selftest/sample-app.test.mjs` | The ten-defect guard now pins the ten fixes (see the first caveat). |
+| `README.md`, `RUN-GUIDE.md`, `.env.example`, `night-shift.config.json` | The new flow in plain words, the token, and `--merge`. |
 
-## Will the quality gate go red when this lands?
+## Tests: 93 pass, 0 fail
 
-**Yes.** Nine of the ten are bugs (reliability), so `new_reliability_rating` drops well below A on
-the new code, and the gate is red until the crew fixes them. That is the point of the queue: a red
-gate with ten real issues is the night's work, and the crew turns it green one confirmed fix at a
-time. If you need a green gate at the same moment, land change 1 on its own first, or land this
-after the six-hour run.
+Eleven new ones, one per thing that could go wrong:
 
-## Will the crew's scanner see all ten?
+- a night's branch is named after the night, and is safe as a git ref;
+- a restart checks out the branch it already made instead of making a second one;
+- the pull request body lists the fixes, their commit SHAs and the gate;
+- `--merge` off leaves the pull request open;
+- a pull request gate that is not OK blocks the merge even with `--merge` on;
+- `--merge` on with an OK gate merges it, and a second run does not merge it twice;
+- a restart finds the pull request the last run opened instead of making a second one;
+- a token that cannot open pull requests fails in one line and leaves the branch pushed;
+- a night with nothing on its branch opens no pull request;
+- a whole night commits to its branch, never to the base branch, and opens one pull request.
 
-**Yes.** SonarQube Cloud's automatic analysis reads none of `sonar-project.properties` and analyses
-the whole repository on every push, so `sample-app-2/` is analysed like any other folder. The crew
-then asks the same SonarQube project for its open bugs and code smells and keeps the paths that
-start with `sample-app-2/`. Ten issues, ten paths, all in scope, as the scan line above shows.
+The 82 tests that were already there still pass, unchanged, except the guard noted below.
 
-Two caveats worth knowing:
+## Two caveats worth knowing
 
-- `sonar-project.properties` still names only `crew` and `sample-app` as sources. That file is only
-  read by a local or CI scanner, not by automatic analysis, and it was left alone as instructed. If
-  you ever switch to a CI scan, add `sample-app-2` to `sonar.sources` and `sample-app-2/test` to
-  `sonar.tests`.
-- `README.md` was not touched, so it still describes `sample-app/` only.
+**`main` was red before this patch.** One test failed on `787e2f0`:
+`selftest/sample-app.test.mjs` asserted that the ten `sample-app-2` defects are still in the code, and
+the crew's own commits that night fixed them. The guard now pins the ten fixes and fails if a defect
+comes back, which is the same guard pointing the other way. Without this, "keep all existing tests
+passing" was not possible.
 
-## One thing I found and did not change
+**Fixes are confirmed on the branch, not on `main`.** SonarQube Cloud analyses branches and pull
+requests automatically for public projects, which is what the pull request gate needs. If a plan does
+not analyse the night's branch, every fix shows as "committed, waiting for SonarQube" and the pull
+request gate stays UNKNOWN; nothing is lost and nothing is reverted wrongly, but the report says so.
 
-When SonarQube still reports an issue after a pushed fix, the crew reverts the commit
-(`crew/tools.mjs`, `revertHead`). That commit also carries the cycle's own evidence in `runs/`, so
-the revert deletes `scan.json`, `apply_fix.json` and `verify.json` for that cycle, and `record` then
-finds no `apply_fix.json`, counts an idle cycle and does not record the rejection. The issue is
-still retried (so nothing sits idle), but the morning report says "idle" where it should say
-"reverted", and that cycle is missing from the run log. It is not part of either change, so I left
-it alone. The smallest fix is to restore `runs/<night>` from the reverted commit right after the
-revert, or to stop committing `runs/` inside the fix commit.
+**Still there from v4, unchanged:** when SonarQube still reports an issue after a pushed fix, the
+revert commit also removes that cycle's `runs/` evidence, so the report says "idle" where it should
+say "reverted". It is still outside this change; the fix is to stop committing `runs/` inside the fix
+commit.

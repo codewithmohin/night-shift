@@ -58,10 +58,11 @@ function interrupted(run) {
 
 /**
  * @param {{settings: any, project: any, cycle: number, cycleDir: string, log: any,
- *          sonar: any, git: any, state: any, runId: string, now?: () => Date}} ctx
+ *          sonar: any, git: any, state: any, runId: string, branch?: string,
+ *          now?: () => Date}} ctx
  */
 export function createCycleTools(ctx) {
-  const { settings, project, cycle, cycleDir, log, sonar, git, state, runId } = ctx;
+  const { settings, project, cycle, cycleDir, log, sonar, git, state, runId, branch } = ctx;
   const now = ctx.now ?? (() => new Date());
   const file = (name) => join(cycleDir, name);
   const cached = (name) => readJson(file(name), undefined);
@@ -217,7 +218,7 @@ export function createCycleTools(ctx) {
 
   const publish = tool({
     name: "publish",
-    description: "Commit a change that passed, push it, wait for SonarQube's analysis, and keep it only if the issue is gone.",
+    description: "Commit a change that passed, push it to the night's branch, wait for SonarQube's analysis of that branch, and keep it only if the issue is gone.",
     inputSchema: { issueKey: "string", applied: "boolean", passed: "boolean" },
     execute: async (args) => {
       const replay = cached("publish.json");
@@ -259,7 +260,7 @@ export function createCycleTools(ctx) {
         return remember("publish.json", { outcome: "committed", commit: commit.sha, reason: "push is off, SonarQube cannot confirm it yet" });
       }
       const pushedAt = now().toISOString();
-      const push = await git.push({ branch: undefined });
+      const push = await git.push({ branch });
       if (!push.ok) {
         log.line("publish", `${project.name}: git push failed: ${tail(push.stderr, 3)}`);
         return remember("publish.json", {
@@ -268,11 +269,11 @@ export function createCycleTools(ctx) {
           reason: `push failed: ${tail(push.stderr, 3)}`
         });
       }
-      log.line("publish", `${project.name}: pushed ${commit.sha}, waiting for SonarQube to analyse it`);
-      const confirmation = await waitForSonar({ sonar, issueKey: args.issueKey, pushedAt, settings, log, project });
+      log.line("publish", `${project.name}: pushed ${commit.sha} to ${branch ?? "the current branch"}, waiting for SonarQube to analyse it`);
+      const confirmation = await waitForSonar({ sonar, issueKey: args.issueKey, pushedAt, settings, log, project, branch });
       if (confirmation.confirmed === false) {
         const reverted = await git.revertHead();
-        if (reverted.ok) await git.push({ branch: undefined });
+        if (reverted.ok) await git.push({ branch });
         log.line("publish", `${project.name}: SonarQube still reports the issue, the change is reverted`);
         return remember("publish.json", {
           outcome: "reverted",
@@ -332,8 +333,11 @@ export function createCycleTools(ctx) {
   return [scan, applyFix, verify, publish, record];
 }
 
-/** Poll SonarQube until an analysis newer than the push exists, then ask whether the issue is gone. */
-export async function waitForSonar({ sonar, issueKey, pushedAt, settings, log, project }) {
+/**
+ * Poll SonarQube until an analysis of the branch newer than the push exists, then ask whether the
+ * issue is gone from that branch. The base branch is never analysed for this: nothing is pushed there.
+ */
+export async function waitForSonar({ sonar, issueKey, pushedAt, settings, log, project, branch }) {
   const deadline = Date.parse(pushedAt) + settings.sonar.analysisTimeoutSeconds * 1000;
   const pollMs = settings.sonar.pollSeconds * 1000;
   let analysed = false;
@@ -341,7 +345,7 @@ export async function waitForSonar({ sonar, issueKey, pushedAt, settings, log, p
     await sleep(pollMs);
     let newest;
     try {
-      newest = await sonar.lastAnalysis();
+      newest = await sonar.lastAnalysis({ branch });
     } catch (error) {
       log.line("sonar", `${project.name}: ${error.message}`);
       continue;
@@ -353,11 +357,11 @@ export async function waitForSonar({ sonar, issueKey, pushedAt, settings, log, p
     }
   }
   if (!analysed) {
-    return { confirmed: null, detail: `no new analysis within ${settings.sonar.analysisTimeoutSeconds}s` };
+    return { confirmed: null, detail: `no new analysis of ${branch ?? "the branch"} within ${settings.sonar.analysisTimeoutSeconds}s` };
   }
   try {
-    const open = await sonar.isIssueOpen(issueKey);
-    const gate = await sonar.gate();
+    const open = await sonar.isIssueOpen(issueKey, { branch });
+    const gate = await sonar.gate({ branch });
     if (open === false) return { confirmed: true, detail: `issue gone, gate ${gate.status}`, gate: gate.status };
     if (open === true) return { confirmed: false, detail: "the issue is still open", gate: gate.status };
     return { confirmed: null, detail: "SonarQube no longer knows this issue key", gate: gate.status };

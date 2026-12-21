@@ -51,8 +51,43 @@ export function createGit({ dir, env = {} }) {
       const run = await git(["commit", "-F", messageFile, "--no-verify"]);
       return { ok: run.code === 0, stdout: run.stdout, stderr: run.stderr, sha: await api.head() };
     },
+    /** The branch HEAD is on, or "HEAD" when the checkout is detached. */
+    async currentBranch() {
+      const run = await git(["rev-parse", "--abbrev-ref", "HEAD"]);
+      return run.code === 0 ? run.stdout.trim() : undefined;
+    },
+    async branchExists(branch) {
+      const run = await git(["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`]);
+      return run.code === 0;
+    },
+    /** Work on this branch: check out the one the night already has, or start it from HEAD. */
+    async ensureBranch(branch) {
+      if (await api.branchExists(branch)) {
+        const run = await git(["checkout", branch]);
+        return { ok: run.code === 0, created: false, stderr: run.stderr };
+      }
+      const run = await git(["checkout", "-b", branch]);
+      return { ok: run.code === 0, created: run.code === 0, stderr: run.stderr };
+    },
+    /** The commits on HEAD that `base` does not have, newest first. */
+    async commitsSince(base) {
+      const run = await git(["log", "--pretty=format:%H%x09%s", `${base}..HEAD`]);
+      if (run.code !== 0) return [];
+      return run.stdout
+        .split("\n")
+        .filter((line) => line.trim() !== "")
+        .map((line) => {
+          const [full, ...subject] = line.split("\t");
+          return { sha: full.slice(0, 7), full, subject: subject.join("\t") };
+        });
+    },
+    async remoteUrl() {
+      const run = await git(["remote", "get-url", "origin"]);
+      return run.code === 0 ? run.stdout.trim() : undefined;
+    },
+    /** Push HEAD to a branch on the remote. The crew never names the base branch here. */
     async push({ remote = "origin", branch } = {}) {
-      const args = branch === undefined ? ["push", remote, "HEAD"] : ["push", remote, `HEAD:${branch}`];
+      const args = branch === undefined || branch === null ? ["push", remote, "HEAD"] : ["push", remote, `HEAD:refs/heads/${branch}`];
       const run = await git(args, 180_000);
       return { ok: run.code === 0, stdout: run.stdout, stderr: run.stderr };
     },

@@ -52,6 +52,10 @@ export async function startMockSonar(options = {}) {
     gate: options.gate ?? "ERROR",
     requests: { issues: 0, gate: 0, analyses: 0 },
     analysisAt: options.analysisAt ?? "2026-12-20T00:00:00+0000",
+    // The gate of the pull request's own analysis. Undefined means SonarQube has not analysed the
+    // pull request yet, which is a 404 until it does.
+    prGate: options.prGate,
+    prGateRequests: 0,
     autoResolve: options.autoResolve ?? true,
     // The keys the next analysis closes. Empty means every open issue, which is the usual stand-in
     // for a fix that worked; a list closes only those, so the rest of the queue stays for the test.
@@ -78,6 +82,14 @@ export async function startMockSonar(options = {}) {
       return send({ total: open.length, issues: open, paging: { total: open.length } });
     }
     if (url.pathname === "/api/qualitygates/project_status") {
+      if (url.searchParams.get("pullRequest") !== null) {
+        state.prGateRequests += 1;
+        if (state.prGate === undefined) {
+          response.writeHead(404, { "content-type": "application/json" });
+          return response.end(JSON.stringify({ errors: [{ msg: "No analysis found for pull request" }] }));
+        }
+        return send({ projectStatus: { status: state.prGate === "CLEARED" ? "OK" : state.prGate, conditions: [] } });
+      }
       state.requests.gate += 1;
       return send({ projectStatus: { status: state.gate === "CLEARED" ? "OK" : state.gate, conditions: [] } });
     }
@@ -103,6 +115,92 @@ export async function startMockSonar(options = {}) {
   const { port } = server.address();
   return {
     host: `http://127.0.0.1:${port}`,
+    state,
+    close: () =>
+      new Promise((resolve) => {
+        server.close(resolve);
+      })
+  };
+}
+
+/**
+ * A GitHub stand-in for the four endpoints the crew calls when it publishes a night. It keeps the
+ * pull requests it was asked to open, so a test can count them, and it can refuse a creation the
+ * way a token without the pull request permission is refused.
+ */
+export async function startMockGithub(options = {}) {
+  const state = {
+    pulls: [],
+    creates: 0,
+    merges: [],
+    nextNumber: options.firstNumber ?? 1,
+    createStatus: options.createStatus ?? 201,
+    mergeStatus: options.mergeStatus ?? 200,
+    lastBody: undefined
+  };
+  const pullJson = (pull) => ({
+    number: pull.number,
+    html_url: `https://github.example/${options.repo ?? "demo/repo"}/pull/${pull.number}`,
+    state: pull.merged ? "closed" : "open",
+    merged: pull.merged,
+    merged_at: pull.merged ? "2026-12-21T05:00:00Z" : null,
+    merge_commit_sha: pull.merged ? "merge1234" : null,
+    head: { ref: pull.head, sha: "head1234" },
+    base: { ref: pull.base }
+  });
+  const server = createServer((request, response) => {
+    const url = new URL(request.url, "http://127.0.0.1");
+    const send = (status, body) => {
+      response.writeHead(status, { "content-type": "application/json" });
+      response.end(JSON.stringify(body));
+    };
+    const list = /^\/repos\/[^/]+\/[^/]+\/pulls$/.exec(url.pathname);
+    const one = /^\/repos\/[^/]+\/[^/]+\/pulls\/(\d+)$/.exec(url.pathname);
+    const merge = /^\/repos\/[^/]+\/[^/]+\/pulls\/(\d+)\/merge$/.exec(url.pathname);
+    if (list !== null && request.method === "GET") {
+      const head = url.searchParams.get("head");
+      const branch = head === null ? undefined : head.split(":")[1];
+      return send(200, state.pulls.filter((pull) => pull.head === branch).map(pullJson));
+    }
+    if (list !== null && request.method === "POST") {
+      let raw = "";
+      request.on("data", (chunk) => {
+        raw += String(chunk);
+      });
+      return request.on("end", () => {
+        if (state.createStatus !== 201) {
+          return send(state.createStatus, { message: "Resource not accessible by personal access token" });
+        }
+        state.creates += 1;
+        const body = JSON.parse(raw === "" ? "{}" : raw);
+        state.lastBody = body;
+        const pull = { number: state.nextNumber, head: body.head, base: body.base, merged: false };
+        state.nextNumber += 1;
+        state.pulls.push(pull);
+        return send(201, pullJson(pull));
+      });
+    }
+    if (one !== null && request.method === "GET") {
+      const pull = state.pulls.find((candidate) => candidate.number === Number(one[1]));
+      if (pull === undefined) return send(404, { message: "Not Found" });
+      return send(200, pullJson(pull));
+    }
+    if (merge !== null && request.method === "PUT") {
+      if (state.mergeStatus !== 200) return send(state.mergeStatus, { message: "Pull Request is not mergeable" });
+      const pull = state.pulls.find((candidate) => candidate.number === Number(merge[1]));
+      if (pull === undefined) return send(404, { message: "Not Found" });
+      pull.merged = true;
+      state.merges.push(pull.number);
+      return send(200, { merged: true, sha: "merge1234", message: "Pull Request successfully merged" });
+    }
+    return send(404, { message: "Not Found" });
+  });
+  await new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const { port } = server.address();
+  return {
+    url: `http://127.0.0.1:${port}`,
     state,
     close: () =>
       new Promise((resolve) => {
@@ -188,7 +286,7 @@ export function makeTempRepo(prefix = "night-shift-test-") {
 }
 
 /** The settings the crew would read from a config file, without touching the real project. */
-export function testSettings({ root, sonarHost, fixerCommand, push = false }) {
+export function testSettings({ root, sonarHost, fixerCommand, push = false, merge = false, github }) {
   return {
     root,
     hours: 1,
@@ -208,7 +306,16 @@ export function testSettings({ root, sonarHost, fixerCommand, push = false }) {
       }
     ],
     fixer: { command: fixerCommand, timeoutSeconds: 60, extraArgs: [] },
-    sonar: { token: undefined, host: sonarHost, projectKey: "demo", analysisTimeoutSeconds: 5, pollSeconds: 0.05 },
+    sonar: {
+      token: undefined,
+      host: sonarHost,
+      projectKey: "demo",
+      analysisTimeoutSeconds: 5,
+      pollSeconds: 0.05,
+      prAnalysisTimeoutSeconds: 5
+    },
+    github: github ?? { token: undefined, repo: undefined, apiBase: "https://api.github.com", mergeMethod: "merge" },
+    merge,
     modelSpec: undefined
   };
 }

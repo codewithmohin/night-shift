@@ -33,11 +33,51 @@ export function fixedAndFailed(state) {
   };
 }
 
+/** The pull request section: the branch, the number and URL, its own gate, and what was decided. */
+function pullSection(pull) {
+  const lines = ["## Pull request", ""];
+  if (pull.branch !== undefined && pull.number === undefined) {
+    lines.push(`- Branch \`${pull.branch}\` pushed, based on \`${pull.baseBranch ?? "main"}\``);
+  } else if (pull.branch !== undefined) {
+    const where = pull.status === "merged" ? "merged into" : "open against";
+    lines.push(`- Branch \`${pull.branch}\`, ${where} \`${pull.baseBranch ?? "main"}\``);
+  }
+  if (pull.number !== undefined) lines.push(`- Pull request #${pull.number}: ${pull.url}`);
+  if (pull.gate !== undefined) {
+    const waited = pull.gateSettled === false ? " (its analysis did not finish in time)" : "";
+    lines.push(`- SonarQube pull request gate: **${pull.gate}**${waited}`);
+  }
+  if (pull.status === "failed" || pull.status === "no-token") lines.push("- No pull request was opened.");
+  // The reason a pull request is missing is spelled out once, under "Needs you", where it is read.
+  const explains = pull.status === "open" || pull.status === "empty" || pull.status === "skipped";
+  if (explains && pull.error !== undefined) lines.push(`- ${pull.error}`);
+  if (explains && pull.reason !== undefined) lines.push(`- ${pull.reason}`);
+  lines.push("");
+  return lines;
+}
+
+/** What a person still has to do about the pull request, in the report's own words. */
+function pullNeeds(pull, needs) {
+  if (pull?.status === "open") {
+    needs.push(`Merge pull request #${pull.number} when you are happy with it: ${pull.url}`);
+    if (pull.gate !== "OK") {
+      needs.push(`The pull request gate is ${pull.gate}, so nothing was merged: look at the new issues on the pull request first.`);
+    }
+  }
+  if (pull?.status === "failed") {
+    needs.push(`No pull request is open: ${pull.error ?? pull.reason}. The branch is pushed, so you can open it yourself.`);
+  }
+  if (pull?.status === "no-token") {
+    needs.push(`No pull request was opened: ${pull.reason}. The branch is pushed, so you can open it yourself.`);
+  }
+  if (pull?.status === "empty") needs.push("Nothing was fixed tonight, so there is no pull request to merge.");
+}
+
 /**
- * @param {{state: any, paths: any, gate: any, settings: any, journal?: any[]}} input
+ * @param {{state: any, paths: any, gate: any, settings: any, journal?: any[], pull?: any}} input
  */
 export function buildReport(input) {
-  const { state, paths, gate, settings } = input;
+  const { state, paths, gate, settings, pull } = input;
   const journal = input.journal ?? readJsonLines(paths.journal);
   const { fixed, pending, lost } = fixedAndFailed(state);
   const end = state.finishedAt ?? new Date().toISOString();
@@ -48,7 +88,8 @@ export function buildReport(input) {
       `${state.cycle} cycles, ${settings?.projects?.length ?? 1} project(s), stop reason: ${state.stopReason ?? "running"}.`,
     ""
   );
-  lines.push(`SonarQube quality gate now: **${gate?.status ?? "UNKNOWN"}**`, "");
+  lines.push(`SonarQube quality gate now: **${gate?.status ?? "UNKNOWN"}** (the base branch, where the crew never pushes)`, "");
+  if (pull !== undefined) lines.push(...pullSection(pull));
   lines.push("## Fixed", "");
   if (fixed.length === 0) lines.push("Nothing was confirmed fixed tonight.", "");
   for (const attempt of fixed) {
@@ -58,7 +99,7 @@ export function buildReport(input) {
   if (fixed.length > 0) lines.push("");
   if (pending.length > 0) {
     lines.push("## Committed, not confirmed", "");
-    lines.push("These changes passed the project's checks but SonarQube has not confirmed them yet. Push, then check the gate again.", "");
+    lines.push("These changes passed the project's checks and are on the night's branch, but SonarQube has not confirmed them on that branch yet.", "");
     for (const attempt of pending) {
       lines.push(`- \`${attempt.rule ?? "issue"}\` in \`${attempt.path ?? "?"}\`: ${attempt.reason ?? ""}`);
     }
@@ -73,9 +114,12 @@ export function buildReport(input) {
   lines.push("");
   lines.push("## Needs you", "");
   const needs = [];
-  if ((gate?.status ?? "UNKNOWN") !== "OK") needs.push(`The quality gate is ${gate?.status ?? "unknown"}: open the project and look at the new issues.`);
-  if (pending.length > 0) needs.push("Push the commits that are still local, then check the gate again.");
+  if ((gate?.status ?? "UNKNOWN") !== "OK" && pending.length === 0) {
+    needs.push(`The quality gate on the base branch is ${gate?.status ?? "unknown"}: open the project and look at the new issues.`);
+  }
+  if (pending.length > 0) needs.push(`Check the branch's analysis for the ${pending.length} fix(es) SonarQube has not confirmed yet.`);
   if (lost.length > 0) needs.push(`${lost.length} issue(s) need a person: see "Did not land".`);
+  pullNeeds(pull, needs);
   if (needs.length === 0) needs.push("Nothing. The gate is green.");
   for (const need of needs) lines.push(`- ${need}`);
   lines.push("");

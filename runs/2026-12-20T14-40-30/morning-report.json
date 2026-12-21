@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-20T17:24:04.597Z",
+  "at": "2026-12-20T20:40:31.128Z",
   "gate": {
-    "status": "ERROR",
+    "status": "OK",
     "conditions": [
       {
         "metric": "new_reliability_rating",
-        "status": "ERROR",
-        "actual": "3",
+        "status": "OK",
+        "actual": "1",
         "threshold": "1"
       },
       {

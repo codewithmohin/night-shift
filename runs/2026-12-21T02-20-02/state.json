@@ -1,0 +1,20 @@
+{
+  "runId": "2026-12-21T02-20-02",
+  "startedAt": "2026-12-21T02:20:02.478Z",
+  "deadline": "2026-12-21T08:20:02.478Z",
+  "hours": 6,
+  "intervalSeconds": 600,
+  "cycle": 0,
+  "finishedAt": "2026-12-21T02:20:02.532Z",
+  "stopReason": "preflight",
+  "attempts": {},
+  "totals": {
+    "fixed": 0,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 0
+  }
+}

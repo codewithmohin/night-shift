@@ -3,6 +3,7 @@
  * end the night; one stop signal does, and it stops cleanly.
  */
 import { runCycle } from "./cycle.mjs";
+import { publishNight } from "./publish.mjs";
 import { buildReport, writeReport } from "./report.mjs";
 import { appendJsonLine } from "./paths.mjs";
 
@@ -23,10 +24,10 @@ function sleepUntil(timestamp, shouldStop) {
 
 /**
  * @param {{settings: any, paths: any, log: any, state: any, model: any, sonar: any, git: any,
- *          shouldStop: () => boolean}} input
+ *          github?: any, shouldStop: () => boolean}} input
  */
 export async function runNight(input) {
-  const { settings, paths, log, state, model, sonar, git, shouldStop } = input;
+  const { settings, paths, log, state, model, sonar, git, github, shouldStop } = input;
   const deadline = Date.parse(state.current.deadline);
   let stopReason = "deadline";
   let cycle = state.current.cycle;
@@ -63,9 +64,12 @@ export async function runNight(input) {
     .gate()
     .then((status) => status)
     .catch((error) => ({ status: "UNKNOWN", error: error.message }));
+  // The branch is pushed, one pull request is opened, its own gate is read, and the crew merges it
+  // only when it was started with --merge and that gate is OK. Nothing is ever pushed to the base.
+  const pull = await publishNight({ settings, paths, log, state, sonar, git, github });
   state.finish(stopReason);
-  const reportPath = writeReport({ state: state.current, paths, gate, settings });
+  const reportPath = writeReport({ state: state.current, paths, gate, settings, pull });
   log.line("report", `morning report written to ${reportPath}`);
-  log.plain(buildReport({ state: state.current, paths, gate, settings }));
-  return { stopReason, reportPath };
+  log.plain(buildReport({ state: state.current, paths, gate, settings, pull }));
+  return { stopReason, reportPath, pull };
 }

@@ -16,5 +16,6 @@
     }
   ],
   "fixer": { "command": ["tirion"], "timeoutSeconds": 900 },
-  "sonar": { "analysisTimeoutSeconds": 480, "pollSeconds": 15 }
+  "sonar": { "analysisTimeoutSeconds": 480, "pollSeconds": 15, "prAnalysisTimeoutSeconds": 600 },
+  "github": { "baseBranch": "main", "mergeMethod": "merge" }
 }
