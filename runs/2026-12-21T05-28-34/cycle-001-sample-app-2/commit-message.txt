@@ -1,0 +1,8 @@
+crew: fix AaKXEfoOBd4_MKOvx95H in sample-app-2
+
+Fixed by the Night Shift crew: Triage picked the issue, the Fixer wrote the work order,
+Tirion made the change, and the project's own checks passed before it was committed.
+
+issue: AaKXEfoOBd4_MKOvx95H
+night: 2026-12-21T05-28-34
+cycle: 1
