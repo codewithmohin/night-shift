@@ -51,7 +51,7 @@ function normalisePull(pull) {
 export function createGitHub(options) {
   const { token, repo, apiBase = "https://api.github.com", fetchImpl = fetch } = options;
   const enabled = typeof token === "string" && token !== "" && typeof repo === "string" && repo !== "";
-  const base = apiBase.replace(/\/+$/, "");
+  const base = apiBase.replace(/\/+$|\B\/+/, "");
 
   async function request(method, pathname, payload) {
     const headers = {
