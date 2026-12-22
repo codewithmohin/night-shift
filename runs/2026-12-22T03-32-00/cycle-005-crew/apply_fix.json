@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKW_7i4gDY9FuzkejMO",
+  "issue": {
+    "key": "AaKW_7i4gDY9FuzkejMO",
+    "rule": "jssecurity:S8476",
+    "severity": "MINOR",
+    "type": "VULNERABILITY",
+    "path": "crew/github.mjs",
+    "line": 67,
+    "message": "Client-Side Request Forgery via unsanitized user input"
+  },
+  "reason": "Tirion failed: tirion: session sess_abb1c5c9fd45a184\ntirion: failed after 3s · no tool calls · gpt-4.1 · 2,081 input and 1 output tokens · $0.00 · session sess_abb1c5c9fd45a184\nerror: provider request failed: GitHub Copilot 429 Too Many Requests: Sorry, you've exceeded your rate limit for utility models. Please review our [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). ; the provider asked to retry after 1h 41m 38s, longer than the 1m 00s Tirion waits\n  next: wait 1h 41m 38s, then retry it in the session with `tirion --resume sess_abb1c5c9fd45a184`",
+  "tirionText": "",
+  "tirion": {
+    "status": "failed",
+    "exitCode": 1,
+    "durationMs": 4418
+  }
+}

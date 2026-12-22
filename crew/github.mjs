@@ -65,7 +65,11 @@ export function createGitHub(options) {
       init.body = JSON.stringify(payload);
     }
 
-      const response = await fetchImpl(`${base}${pathname}`, init);
+      // Sanitize only the path, not the query string, for CSRFIssue fix
+const [pathOnly, q = ''] = pathname.split('?');
+const safePath = encodeURI(pathOnly);
+const safeUrl = q ? `${base}${safePath}?${q}` : `${base}${safePath}`;
+const response = await fetchImpl(safeUrl, init);
     const text = await response.text();
     let body;
     try {
