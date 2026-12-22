@@ -51,7 +51,29 @@ function normalisePull(pull) {
 export function createGitHub(options) {
   const { token, repo, apiBase = "https://api.github.com", fetchImpl = fetch } = options;
   const enabled = typeof token === "string" && token !== "" && typeof repo === "string" && repo !== "";
-  const base = apiBase.replace(/\/+$/, "");
+  let base = apiBase;
+  while (base.endsWith("/")) {
+    base = base.slice(0, -1);
+  }
+  const apiOrigin = new URL(base).origin;
+
+  /**
+   * The only place a request URL is built. The path must be plain URL characters, must not contain
+   * a parent segment, and the finished URL must still point at the API host. Anything else throws
+   * instead of being sent, so no caller can steer a request somewhere else.
+   */
+  function requestUrl(pathname) {
+    const raw = String(pathname ?? "");
+    const allowed = /^\/[A-Za-z0-9._~\-/%?=&:+,]*$/.test(raw);
+    if (allowed === false || raw.includes("..")) {
+      throw new GitHubError(`github: refused an unsafe API path: ${raw.slice(0, 80)}`, 0, "unsafe-path", "unsafe path");
+    }
+    const url = new URL(`${base}${raw}`);
+    if (url.origin !== apiOrigin) {
+      throw new GitHubError("github: refused a request outside the API host", 0, "unsafe-path", "unsafe path");
+    }
+    return url.toString();
+  }
 
   async function request(method, pathname, payload) {
     const headers = {
@@ -65,11 +87,7 @@ export function createGitHub(options) {
       init.body = JSON.stringify(payload);
     }
 
-      // Sanitize only the path, not the query string, for CSRFIssue fix
-const [pathOnly, q = ''] = pathname.split('?');
-const safePath = encodeURI(pathOnly);
-const safeUrl = q ? `${base}${safePath}?${q}` : `${base}${safePath}`;
-const response = await fetchImpl(safeUrl, init);
+    const response = await fetchImpl(requestUrl(pathname), init);
     const text = await response.text();
     let body;
     try {
