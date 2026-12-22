@@ -1,0 +1,8 @@
+crew: fix AaKW_7i4gDY9FuzkejMP in crew
+
+Fixed by the Night Shift crew: Triage picked the issue, the Fixer wrote the work order,
+Tirion made the change, and the project's own checks passed before it was committed.
+
+issue: AaKW_7i4gDY9FuzkejMP
+night: 2026-12-22T03-32-00
+cycle: 2

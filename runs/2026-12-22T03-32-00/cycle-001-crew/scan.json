@@ -1,0 +1,74 @@
+{
+  "project": "crew",
+  "cycle": 1,
+  "scannedAt": "2026-12-22T03:32:04.316Z",
+  "total": 3,
+  "inScope": 3,
+  "candidateCount": 3,
+  "skipped": [],
+  "retrying": [],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "ERROR",
+        "actual": "3",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.5",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKW_7i3gDY9FuzkejMN",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "path": "crew/github.mjs",
+      "line": 54,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "key": "AaKW_7i4gDY9FuzkejMP",
+      "rule": "jssecurity:S7044",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "path": "crew/github.mjs",
+      "line": 67,
+      "message": "API Traversal via unsanitized user input"
+    },
+    {
+      "key": "AaKW_7i4gDY9FuzkejMO",
+      "rule": "jssecurity:S8476",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "path": "crew/github.mjs",
+      "line": 67,
+      "message": "Client-Side Request Forgery via unsanitized user input"
+    }
+  ]
+}

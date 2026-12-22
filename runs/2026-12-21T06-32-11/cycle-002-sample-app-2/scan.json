@@ -1,0 +1,56 @@
+{
+  "project": "sample-app-2",
+  "cycle": 2,
+  "scannedAt": "2026-12-21T06:39:04.366Z",
+  "total": 4,
+  "inScope": 1,
+  "candidateCount": 1,
+  "skipped": [],
+  "retrying": [],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "ERROR",
+        "actual": "4",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "ERROR",
+        "actual": "3",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.5",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKXEfoOBd4_MKOvx95H",
+      "rule": "javascript:S4125",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "path": "sample-app-2/extra.js",
+      "line": 3,
+      "message": "Invalid typeof comparison value."
+    }
+  ]
+}

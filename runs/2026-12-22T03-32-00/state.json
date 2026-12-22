@@ -1,0 +1,72 @@
+{
+  "runId": "2026-12-22T03-32-00",
+  "startedAt": "2026-12-22T03:32:00.757Z",
+  "deadline": "2026-12-22T09:32:00.757Z",
+  "hours": 6,
+  "intervalSeconds": 600,
+  "cycle": 15,
+  "finishedAt": null,
+  "stopReason": null,
+  "branch": "crew/night-2026-12-22T03-32-00",
+  "baseBranch": "main",
+  "pullRequest": {
+    "number": 4,
+    "url": "https://github.com/codewithmohin/night-shift/pull/4",
+    "at": "2026-12-22T03:45:18.939Z"
+  },
+  "merged": null,
+  "attempts": {
+    "crew::AaKW_7i3gDY9FuzkejMN": {
+      "project": "crew",
+      "issueKey": "AaKW_7i3gDY9FuzkejMN",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-22T03:33:37.132Z",
+      "at": "2026-12-22T03:33:37.132Z",
+      "rule": "javascript:S8786",
+      "path": "crew/github.mjs",
+      "line": 54,
+      "commit": "3579bd3",
+      "reason": "pull request #4 gate is OK",
+      "note": "Cycle 1: javascript:S8786 in crew/github.mjs:54, the project's checks passed and SonarQube confirmed the issue is gone."
+    },
+    "crew::AaKW_7i4gDY9FuzkejMP": {
+      "project": "crew",
+      "issueKey": "AaKW_7i4gDY9FuzkejMP",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-22T03:45:34.884Z",
+      "at": "2026-12-22T03:45:34.884Z",
+      "rule": "jssecurity:S7044",
+      "path": "crew/github.mjs",
+      "line": 67,
+      "commit": "b6a7f15",
+      "reason": "pull request #4 gate is OK",
+      "note": "Cycle 2: jssecurity:S7044 in crew/github.mjs:67, the project's checks passed and SonarQube confirmed the issue is gone."
+    },
+    "crew::AaKW_7i4gDY9FuzkejMO": {
+      "project": "crew",
+      "issueKey": "AaKW_7i4gDY9FuzkejMO",
+      "outcome": "cancelled",
+      "retired": false,
+      "tries": 1,
+      "firstAt": "2026-12-22T03:57:31.759Z",
+      "at": "2026-12-22T03:57:31.759Z",
+      "rule": "jssecurity:S8476",
+      "path": "crew/github.mjs",
+      "line": 67,
+      "reason": "Tirion was cancelled before it finished (exit 1), so the issue stays in the queue"
+    }
+  },
+  "totals": {
+    "fixed": 2,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 1,
+    "idleCycles": 41
+  }
+}

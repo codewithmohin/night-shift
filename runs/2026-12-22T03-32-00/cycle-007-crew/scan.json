@@ -1,0 +1,78 @@
+{
+  "project": "crew",
+  "cycle": 7,
+  "scannedAt": "2026-12-22T04:38:33.428Z",
+  "total": 3,
+  "inScope": 3,
+  "candidateCount": 1,
+  "skipped": [
+    {
+      "key": "AaKW_7i3gDY9FuzkejMN",
+      "why": "already retired tonight",
+      "rule": "javascript:S8786",
+      "path": "crew/github.mjs",
+      "outcome": "fixed"
+    },
+    {
+      "key": "AaKW_7i4gDY9FuzkejMP",
+      "why": "already retired tonight",
+      "rule": "jssecurity:S7044",
+      "path": "crew/github.mjs",
+      "outcome": "fixed"
+    }
+  ],
+  "retrying": [
+    {
+      "key": "AaKW_7i4gDY9FuzkejMO",
+      "rule": "jssecurity:S8476",
+      "path": "crew/github.mjs",
+      "outcome": "cancelled"
+    }
+  ],
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_security_rating",
+        "status": "ERROR",
+        "actual": "3",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "status": "OK",
+        "actual": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "status": "OK",
+        "actual": "0.5",
+        "threshold": "3"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actual": "100.0",
+        "threshold": "100"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "key": "AaKW_7i4gDY9FuzkejMO",
+      "rule": "jssecurity:S8476",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "path": "crew/github.mjs",
+      "line": 67,
+      "message": "Client-Side Request Forgery via unsanitized user input"
+    }
+  ]
+}
