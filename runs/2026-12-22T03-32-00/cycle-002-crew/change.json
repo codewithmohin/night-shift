@@ -1,0 +1,3 @@
+{
+  "diff": "crew/github.mjs                                    |  3 +-\n runs/2026-12-22T03-32-00/checkpoint-crew.json      |  2 +-\n .../checkpoint-sample-app-2.json                   |  2 +-\n .../2026-12-22T03-32-00/checkpoint-sample-app.json |  2 +-\n runs/2026-12-22T03-32-00/checkpoints.jsonl         | 33 ++++++++++++++\n runs/2026-12-22T03-32-00/cycles.jsonl              |  3 ++\n runs/2026-12-22T03-32-00/night-shift.log           | 53 ++++++++++++++++++++++\n runs/2026-12-22T03-32-00/state.json                | 30 ++++++++++--\n 8 files changed, 119 insertions(+), 9 deletions(-)"
+}

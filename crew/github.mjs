@@ -64,7 +64,8 @@ export function createGitHub(options) {
       headers["content-type"] = "application/json";
       init.body = JSON.stringify(payload);
     }
-    const response = await fetchImpl(`${base}${pathname}`, init);
+
+      const response = await fetchImpl(`${base}${pathname}`, init);
     const text = await response.text();
     let body;
     try {
