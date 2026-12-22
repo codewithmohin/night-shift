@@ -212,3 +212,11 @@ pushed. No key, no network, no Tirion needed.
 ## License
 
 MIT. See `LICENSE`.
+
+
+AI tools used
+
+- Tirion (Sonar): every code change the crew makes.
+- Omega (Future AGI): the agent workflow, its steps and its checkpoints.
+- The language model the agents think with, set in OMEGA_LIVE_MODEL.
+- An AI coding assistant (Instinct) wrote this project's code with me, from my direction.
