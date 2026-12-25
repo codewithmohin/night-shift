@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "skipped": false,
+  "checks": [
+    {
+      "name": "npm run check",
+      "ok": true,
+      "code": 0,
+      "durationMs": 304,
+      "tail": "  duration_ms: 0.21071\n  type: 'test'\n  ...\n1..41\n# tests 41\n# suites 0\n# pass 41\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 106.834788"
+    }
+  ]
+}

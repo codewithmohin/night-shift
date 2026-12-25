@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKXEfoOBd4_MKOvx95H",
+  "issue": {
+    "key": "AaKXEfoOBd4_MKOvx95H",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app-2/extra.js",
+    "line": 3,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "",
+  "tirionText": "I changed the typeof comparison in sample-app-2/extra.js from typeof value === \"String\" to typeof value === \"string\", which is the correct string literal for checking JavaScript primitive types. This change is safe because typeof always returns \"string\" for primitive strings—not \"String\", which would never match, possibly causing logic errors. All checks now pass, confirming the fix does not break existing functionality.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 19222
+  }
+}

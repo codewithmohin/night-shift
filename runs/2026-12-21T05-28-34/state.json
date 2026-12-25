@@ -1,0 +1,24 @@
+{
+  "runId": "2026-12-21T05-28-34",
+  "startedAt": "2026-12-21T05:28:34.361Z",
+  "deadline": "2026-12-21T11:28:34.361Z",
+  "hours": 6,
+  "intervalSeconds": 600,
+  "cycle": 1,
+  "finishedAt": null,
+  "stopReason": null,
+  "branch": "crew/night-2026-12-21T05-28-34",
+  "baseBranch": "main",
+  "pullRequest": null,
+  "merged": null,
+  "attempts": {},
+  "totals": {
+    "fixed": 0,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 1
+  }
+}
