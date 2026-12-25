@@ -1,0 +1,16 @@
+{
+  "cycle": 2,
+  "project": "crew",
+  "outcome": "fixed",
+  "issueKey": "AaKW_7i4gDY9FuzkejMP",
+  "note": "Cycle 2: jssecurity:S7044 in crew/github.mjs:67, the project's checks passed and SonarQube confirmed the issue is gone.",
+  "totals": {
+    "fixed": 2,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 4
+  }
+}

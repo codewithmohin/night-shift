@@ -6,7 +6,7 @@
  *   scan       read SonarQube, drop what is out of scope or already tried
  *   apply_fix  hand the work order to Tirion, the coding agent
  *   verify     run the project's own checks
- *   publish    commit, push, wait for SonarQube, keep or revert
+ *   publish    commit, push, open the pull request, read that pull request's gate
  *   record     write the night's state and journal
  */
 import { writeFileSync } from "node:fs";
@@ -14,7 +14,9 @@ import { join, relative } from "node:path";
 import { tool } from "@future-agi/omega-core";
 import { parseAnswer, buildWorkOrder } from "./agents.mjs";
 import { runCommand } from "./exec.mjs";
+import { oneLine } from "./github.mjs";
 import { appendJsonLine, readJson, writeJsonAtomic } from "./paths.mjs";
+import { ensurePullRequest, waitForPullRequestGate } from "./publish.mjs";
 import { runTirion } from "./tirion.mjs";
 
 const TAIL_LINES = 12;
@@ -40,12 +42,6 @@ export function stagePaths(project, root) {
   return project.includePaths.length === 0 ? [prefix] : project.includePaths.map((path) => join(prefix, path));
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
 /**
  * A run that never reached a verdict: killed, cancelled, timed out, or stopped before Tirion
  * answered. Its outcome is unknown, so the issue is tried again instead of being retired.
@@ -58,11 +54,11 @@ function interrupted(run) {
 
 /**
  * @param {{settings: any, project: any, cycle: number, cycleDir: string, log: any,
- *          sonar: any, git: any, state: any, runId: string, branch?: string,
+ *          sonar: any, git: any, github?: any, state: any, runId: string, branch?: string,
  *          now?: () => Date}} ctx
  */
 export function createCycleTools(ctx) {
-  const { settings, project, cycle, cycleDir, log, sonar, git, state, runId, branch } = ctx;
+  const { settings, project, cycle, cycleDir, log, sonar, git, github, state, runId, branch } = ctx;
   const now = ctx.now ?? (() => new Date());
   const file = (name) => join(cycleDir, name);
   const cached = (name) => readJson(file(name), undefined);
@@ -218,7 +214,7 @@ export function createCycleTools(ctx) {
 
   const publish = tool({
     name: "publish",
-    description: "Commit a change that passed, push it to the night's branch, wait for SonarQube's analysis of that branch, and keep it only if the issue is gone.",
+    description: "Commit a change that passed, push it to the night's branch, open the night's pull request straight away, and confirm the fix from that pull request's own SonarQube analysis.",
     inputSchema: { issueKey: "string", applied: "boolean", passed: "boolean" },
     execute: async (args) => {
       const replay = cached("publish.json");
@@ -259,7 +255,6 @@ export function createCycleTools(ctx) {
         log.line("publish", `${project.name}: committed ${commit.sha} locally (push is off)`);
         return remember("publish.json", { outcome: "committed", commit: commit.sha, reason: "push is off, SonarQube cannot confirm it yet" });
       }
-      const pushedAt = now().toISOString();
       const push = await git.push({ branch });
       if (!push.ok) {
         log.line("publish", `${project.name}: git push failed: ${tail(push.stderr, 3)}`);
@@ -269,22 +264,30 @@ export function createCycleTools(ctx) {
           reason: `push failed: ${tail(push.stderr, 3)}`
         });
       }
-      log.line("publish", `${project.name}: pushed ${commit.sha} to ${branch ?? "the current branch"}, waiting for SonarQube to analyse it`);
-      const confirmation = await waitForSonar({ sonar, issueKey: args.issueKey, pushedAt, settings, log, project, branch });
-      if (confirmation.confirmed === false) {
-        const reverted = await git.revertHead();
-        if (reverted.ok) await git.push({ branch });
-        log.line("publish", `${project.name}: SonarQube still reports the issue, the change is reverted`);
-        return remember("publish.json", {
-          outcome: "reverted",
-          commit: commit.sha,
-          reason: "SonarQube still reports the issue after the analysis",
-          sonar: confirmation
-        });
-      }
+      log.line("publish", `${project.name}: pushed ${commit.sha} to ${branch ?? "the current branch"}`);
+      // The pull request goes up before the first gate read: it is the only analysis SonarQube
+      // Cloud makes of a night's branch, and a gate read that names no pull request has nothing
+      // to answer with.
+      const confirmation = await confirmOnPullRequest({
+        github,
+        sonar,
+        settings,
+        log,
+        state,
+        git,
+        branch,
+        baseBranch: state.current.baseBranch ?? "main"
+      });
       const outcome = confirmation.confirmed === true ? "fixed" : "unconfirmed";
       log.line("publish", `${project.name}: ${outcome} ${commit.sha} (${confirmation.detail})`);
-      return remember("publish.json", { outcome, commit: commit.sha, sonar: confirmation, reason: confirmation.detail });
+      return remember("publish.json", {
+        outcome,
+        commit: commit.sha,
+        pull: confirmation.pull,
+        gate: confirmation.gate,
+        sonar: { confirmed: confirmation.confirmed, detail: confirmation.detail, gate: confirmation.gate },
+        reason: confirmation.detail
+      });
     }
   });
 
@@ -334,38 +337,42 @@ export function createCycleTools(ctx) {
 }
 
 /**
- * Poll SonarQube until an analysis of the branch newer than the push exists, then ask whether the
- * issue is gone from that branch. The base branch is never analysed for this: nothing is pushed there.
+ * The fix is pushed, so the night's pull request is opened at once and the fix is confirmed from
+ * that pull request's own SonarQube analysis.
+ *
+ * SonarQube Cloud with automatic analysis does not analyse a branch the crew invents: it analyses
+ * the base branch and pull requests. Reading the branch therefore only ever answered
+ * "Component ... on branch ... not found" until the wait ran out, and every fix ended unconfirmed.
+ * A pull request analysis does exist, so the pull request is opened before the first gate read and
+ * every gate read names it.
+ *
+ * A pull request that has not been analysed yet answers 404, which is pending, not failure: the
+ * wait keeps polling until the analysis appears or the wait runs out.
  */
-export async function waitForSonar({ sonar, issueKey, pushedAt, settings, log, project, branch }) {
-  const deadline = Date.parse(pushedAt) + settings.sonar.analysisTimeoutSeconds * 1000;
-  const pollMs = settings.sonar.pollSeconds * 1000;
-  let analysed = false;
-  while (Date.now() < deadline) {
-    await sleep(pollMs);
-    let newest;
-    try {
-      newest = await sonar.lastAnalysis({ branch });
-    } catch (error) {
-      log.line("sonar", `${project.name}: ${error.message}`);
-      continue;
-    }
-    if (newest === undefined) continue;
-    if (Date.parse(newest.date) > Date.parse(pushedAt)) {
-      analysed = true;
-      break;
-    }
+export async function confirmOnPullRequest(input) {
+  const { github, sonar, settings, log, state, git, branch, baseBranch } = input;
+  if (github === undefined || github.enabled !== true) {
+    return {
+      confirmed: null,
+      detail: "no GITHUB_TOKEN, so no pull request was opened and no SonarQube analysis can confirm the fix"
+    };
   }
-  if (!analysed) {
-    return { confirmed: null, detail: `no new analysis of ${branch ?? "the branch"} within ${settings.sonar.analysisTimeoutSeconds}s` };
-  }
+  let opened;
   try {
-    const open = await sonar.isIssueOpen(issueKey, { branch });
-    const gate = await sonar.gate({ branch });
-    if (open === false) return { confirmed: true, detail: `issue gone, gate ${gate.status}`, gate: gate.status };
-    if (open === true) return { confirmed: false, detail: "the issue is still open", gate: gate.status };
-    return { confirmed: null, detail: "SonarQube no longer knows this issue key", gate: gate.status };
+    const head = branch ?? (await git.currentBranch());
+    const commits = await git.commitsSince(baseBranch);
+    opened = await ensurePullRequest({ github, store: state, log, commits, branch: head, baseBranch });
   } catch (error) {
-    return { confirmed: null, detail: `could not read SonarQube: ${error.message}` };
+    return { confirmed: null, detail: `the pull request could not be opened: ${oneLine(error)}` };
   }
+  const gate = await waitForPullRequestGate({ sonar, number: opened.number, settings, log });
+  const pull = { number: opened.number, url: opened.url, gate: gate.status, gateSettled: gate.settled };
+  if (gate.settled !== true) {
+    const why = gate.detail ?? "it did not appear before the wait ran out";
+    return { confirmed: null, pull, gate: gate.status, detail: `pull request #${opened.number} has no SonarQube analysis yet: ${why}` };
+  }
+  if (gate.status === "OK") {
+    return { confirmed: true, pull, gate: gate.status, detail: `pull request #${opened.number} gate is OK` };
+  }
+  return { confirmed: null, pull, gate: gate.status, detail: `pull request #${opened.number} gate is ${gate.status}` };
 }

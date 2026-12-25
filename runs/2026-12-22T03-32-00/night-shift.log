@@ -1,0 +1,671 @@
+Night Shift 2026-12-22T03-32-00: sample-app, sample-app-2, crew
+03:32:00  start     6h, a cycle every 600s, push on
+03:32:00  start     this night ends at 2026-12-22T09:32:00.757Z
+03:32:01  start     Tirion tirion 0.5.0.983+a793bae22837
+03:32:01  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate ERROR
+03:32:01  branch    crew/night-2026-12-22T03-32-00 from main: every fix is committed here, never to main
+03:32:01  branch    pull requests for codewithmohin/night-shift, left open for you to merge
+03:32:01  model     agents think with the offline model night-shift-offline (set OMEGA_LIVE_MODEL to use a real one)
+03:32:01  cycle     sample-app: cycle 1 starts
+03:32:01  checkpoint sample-app: cycle 1 saved after superstep 0, next scan
+03:32:02  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 1, next triage
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 2, next fixer
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 3, next apply_fix
+03:32:02  fix       sample-app: nothing to fix this cycle
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 4, next verify
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 5, next publish
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 6, next scribe
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 7, next record
+03:32:02  cycle     sample-app: cycle 1 done (idle)
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 8, next final
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+03:32:02  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+03:32:02  cycle     sample-app-2: cycle 1 starts
+03:32:02  checkpoint sample-app-2: cycle 1 saved after superstep 0, next scan
+03:32:03  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 1, next triage
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 2, next fixer
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 3, next apply_fix
+03:32:03  fix       sample-app-2: nothing to fix this cycle
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 4, next verify
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 5, next publish
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 6, next scribe
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 7, next record
+03:32:03  cycle     sample-app-2: cycle 1 done (idle)
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 8, next final
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+03:32:03  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+03:32:03  cycle     crew: cycle 1 starts
+03:32:03  checkpoint crew: cycle 1 saved after superstep 0, next scan
+03:32:04  scan      crew: 3 open, 3 in scope, 3 to try, gate ERROR
+03:32:04  checkpoint crew: cycle 1 saved after superstep 1, next triage
+03:32:04  checkpoint crew: cycle 1 saved after superstep 2, next fixer
+03:32:04  checkpoint crew: cycle 1 saved after superstep 3, next apply_fix
+03:32:04  fix       crew: Tirion is working on javascript:S8786 in crew/github.mjs:54
+03:32:46  fix       crew: Tirion finished in 42s (completed)
+03:32:46  checkpoint crew: cycle 1 saved after superstep 4, next verify
+03:33:01  check     crew: npm test passed
+03:33:01  checkpoint crew: cycle 1 saved after superstep 5, next publish
+03:33:03  publish   crew: pushed 3579bd3 to crew/night-2026-12-22T03-32-00
+03:33:05  pull      opened #4 from crew/night-2026-12-22T03-32-00 into main: https://github.com/codewithmohin/night-shift/pull/4
+03:33:05  sonar     pull request #4: waiting for its own analysis (up to 600s)
+03:33:37  sonar     pull request #4: gate OK
+03:33:37  publish   crew: fixed 3579bd3 (pull request #4 gate is OK)
+03:33:37  checkpoint crew: cycle 1 saved after superstep 6, next scribe
+03:33:37  checkpoint crew: cycle 1 saved after superstep 7, next record
+03:33:37  cycle     crew: cycle 1 done (fixed)
+03:33:37  checkpoint crew: cycle 1 saved after superstep 8, next final
+03:33:37  checkpoint crew: cycle 1 saved after superstep 9, next end
+03:33:37  checkpoint crew: cycle 1 saved after superstep 9, next end
+03:33:37  wait      next cycle at 3:43:37 AM (600s)
+03:43:37  cycle     sample-app: cycle 2 starts
+03:43:37  checkpoint sample-app: cycle 2 saved after superstep 0, next scan
+03:43:38  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 1, next triage
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 2, next fixer
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 3, next apply_fix
+03:43:38  fix       sample-app: nothing to fix this cycle
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 4, next verify
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 5, next publish
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 6, next scribe
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 7, next record
+03:43:38  cycle     sample-app: cycle 2 done (idle)
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 8, next final
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 9, next end
+03:43:38  checkpoint sample-app: cycle 2 saved after superstep 9, next end
+03:43:38  cycle     sample-app-2: cycle 2 starts
+03:43:38  checkpoint sample-app-2: cycle 2 saved after superstep 0, next scan
+03:43:40  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 1, next triage
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 2, next fixer
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 3, next apply_fix
+03:43:40  fix       sample-app-2: nothing to fix this cycle
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 4, next verify
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 5, next publish
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 6, next scribe
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 7, next record
+03:43:40  cycle     sample-app-2: cycle 2 done (idle)
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 8, next final
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 9, next end
+03:43:40  checkpoint sample-app-2: cycle 2 saved after superstep 9, next end
+03:43:40  cycle     crew: cycle 2 starts
+03:43:40  checkpoint crew: cycle 2 saved after superstep 0, next scan
+03:43:41  scan      crew: 3 open, 3 in scope, 2 to try, gate ERROR
+03:43:41  checkpoint crew: cycle 2 saved after superstep 1, next triage
+03:43:41  checkpoint crew: cycle 2 saved after superstep 2, next fixer
+03:43:41  checkpoint crew: cycle 2 saved after superstep 3, next apply_fix
+03:43:41  fix       crew: Tirion is working on jssecurity:S7044 in crew/github.mjs:67
+03:45:01  fix       crew: Tirion finished in 80s (completed)
+03:45:01  checkpoint crew: cycle 2 saved after superstep 4, next verify
+03:45:15  check     crew: npm test passed
+03:45:15  checkpoint crew: cycle 2 saved after superstep 5, next publish
+03:57:31  fix       crew: Tirion was cancelled in 114s (incomplete)
+03:57:31  checkpoint crew: cycle 3 saved after superstep 4, next verify
+03:57:31  checkpoint crew: cycle 3 saved after superstep 5, next publish
+03:57:31  checkpoint crew: cycle 3 saved after superstep 6, next scribe
+03:57:31  checkpoint crew: cycle 3 saved after superstep 7, next record
+03:57:31  cycle     crew: cycle 3 done (idle)
+03:57:31  checkpoint crew: cycle 3 saved after superstep 8, next final
+03:57:31  checkpoint crew: cycle 3 saved after superstep 9, next end
+03:57:31  checkpoint crew: cycle 3 saved after superstep 9, next end
+03:57:31  wait      next cycle at 4:07:31 AM (600s)
+04:07:31  cycle     sample-app: cycle 4 starts
+04:07:31  checkpoint sample-app: cycle 4 saved after superstep 0, next scan
+04:07:32  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 1, next triage
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 2, next fixer
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 3, next apply_fix
+04:07:32  fix       sample-app: nothing to fix this cycle
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 4, next verify
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 5, next publish
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 6, next scribe
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 7, next record
+04:07:32  cycle     sample-app: cycle 4 done (idle)
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 8, next final
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 9, next end
+04:07:32  checkpoint sample-app: cycle 4 saved after superstep 9, next end
+04:07:32  cycle     sample-app-2: cycle 4 starts
+04:07:32  checkpoint sample-app-2: cycle 4 saved after superstep 0, next scan
+04:07:33  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 1, next triage
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 2, next fixer
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 3, next apply_fix
+04:07:33  fix       sample-app-2: nothing to fix this cycle
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 4, next verify
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 5, next publish
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 6, next scribe
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 7, next record
+04:07:33  cycle     sample-app-2: cycle 4 done (idle)
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 8, next final
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 9, next end
+04:07:33  checkpoint sample-app-2: cycle 4 saved after superstep 9, next end
+04:07:33  cycle     crew: cycle 4 starts
+04:07:33  checkpoint crew: cycle 4 saved after superstep 0, next scan
+04:07:34  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:07:34  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:07:34  checkpoint crew: cycle 4 saved after superstep 1, next triage
+04:07:34  checkpoint crew: cycle 4 saved after superstep 2, next fixer
+04:07:34  checkpoint crew: cycle 4 saved after superstep 3, next apply_fix
+04:07:34  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:08:13  fix       crew: Tirion failed in 39s (failed)
+04:08:13  checkpoint crew: cycle 4 saved after superstep 4, next verify
+04:08:13  checkpoint crew: cycle 4 saved after superstep 5, next publish
+04:08:13  checkpoint crew: cycle 4 saved after superstep 6, next scribe
+04:08:13  checkpoint crew: cycle 4 saved after superstep 7, next record
+04:08:13  cycle     crew: cycle 4 done (idle)
+04:08:13  checkpoint crew: cycle 4 saved after superstep 8, next final
+04:08:13  checkpoint crew: cycle 4 saved after superstep 9, next end
+04:08:13  checkpoint crew: cycle 4 saved after superstep 9, next end
+04:08:13  wait      next cycle at 4:18:13 AM (600s)
+04:18:13  cycle     sample-app: cycle 5 starts
+04:18:13  checkpoint sample-app: cycle 5 saved after superstep 0, next scan
+04:18:14  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 1, next triage
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 2, next fixer
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 3, next apply_fix
+04:18:14  fix       sample-app: nothing to fix this cycle
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 4, next verify
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 5, next publish
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 6, next scribe
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 7, next record
+04:18:14  cycle     sample-app: cycle 5 done (idle)
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 8, next final
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 9, next end
+04:18:14  checkpoint sample-app: cycle 5 saved after superstep 9, next end
+04:18:14  cycle     sample-app-2: cycle 5 starts
+04:18:14  checkpoint sample-app-2: cycle 5 saved after superstep 0, next scan
+04:18:17  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 1, next triage
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 2, next fixer
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 3, next apply_fix
+04:18:17  fix       sample-app-2: nothing to fix this cycle
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 4, next verify
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 5, next publish
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 6, next scribe
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 7, next record
+04:18:17  cycle     sample-app-2: cycle 5 done (idle)
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 8, next final
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 9, next end
+04:18:17  checkpoint sample-app-2: cycle 5 saved after superstep 9, next end
+04:18:17  cycle     crew: cycle 5 starts
+04:18:17  checkpoint crew: cycle 5 saved after superstep 0, next scan
+04:18:18  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:18:18  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:18:18  checkpoint crew: cycle 5 saved after superstep 1, next triage
+04:18:18  checkpoint crew: cycle 5 saved after superstep 2, next fixer
+04:18:18  checkpoint crew: cycle 5 saved after superstep 3, next apply_fix
+04:18:18  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:18:23  fix       crew: Tirion failed in 4s (failed)
+04:18:23  checkpoint crew: cycle 5 saved after superstep 4, next verify
+04:18:23  checkpoint crew: cycle 5 saved after superstep 5, next publish
+04:18:23  checkpoint crew: cycle 5 saved after superstep 6, next scribe
+04:18:23  checkpoint crew: cycle 5 saved after superstep 7, next record
+04:18:23  cycle     crew: cycle 5 done (idle)
+04:18:23  checkpoint crew: cycle 5 saved after superstep 8, next final
+04:18:23  checkpoint crew: cycle 5 saved after superstep 9, next end
+04:18:23  checkpoint crew: cycle 5 saved after superstep 9, next end
+04:18:23  wait      next cycle at 4:28:23 AM (600s)
+04:28:23  cycle     sample-app: cycle 6 starts
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 0, next scan
+04:28:23  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 1, next triage
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 2, next fixer
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 3, next apply_fix
+04:28:23  fix       sample-app: nothing to fix this cycle
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 4, next verify
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 5, next publish
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 6, next scribe
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 7, next record
+04:28:23  cycle     sample-app: cycle 6 done (idle)
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 8, next final
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 9, next end
+04:28:23  checkpoint sample-app: cycle 6 saved after superstep 9, next end
+04:28:23  cycle     sample-app-2: cycle 6 starts
+04:28:23  checkpoint sample-app-2: cycle 6 saved after superstep 0, next scan
+04:28:24  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 1, next triage
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 2, next fixer
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 3, next apply_fix
+04:28:24  fix       sample-app-2: nothing to fix this cycle
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 4, next verify
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 5, next publish
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 6, next scribe
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 7, next record
+04:28:24  cycle     sample-app-2: cycle 6 done (idle)
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 8, next final
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 9, next end
+04:28:24  checkpoint sample-app-2: cycle 6 saved after superstep 9, next end
+04:28:24  cycle     crew: cycle 6 starts
+04:28:24  checkpoint crew: cycle 6 saved after superstep 0, next scan
+04:28:25  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:28:25  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:28:25  checkpoint crew: cycle 6 saved after superstep 1, next triage
+04:28:25  checkpoint crew: cycle 6 saved after superstep 2, next fixer
+04:28:25  checkpoint crew: cycle 6 saved after superstep 3, next apply_fix
+04:28:25  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:28:30  fix       crew: Tirion failed in 5s (failed)
+04:28:30  checkpoint crew: cycle 6 saved after superstep 4, next verify
+04:28:30  checkpoint crew: cycle 6 saved after superstep 5, next publish
+04:28:30  checkpoint crew: cycle 6 saved after superstep 6, next scribe
+04:28:30  checkpoint crew: cycle 6 saved after superstep 7, next record
+04:28:30  cycle     crew: cycle 6 done (idle)
+04:28:30  checkpoint crew: cycle 6 saved after superstep 8, next final
+04:28:30  checkpoint crew: cycle 6 saved after superstep 9, next end
+04:28:30  checkpoint crew: cycle 6 saved after superstep 9, next end
+04:28:30  wait      next cycle at 4:38:30 AM (600s)
+04:38:30  cycle     sample-app: cycle 7 starts
+04:38:30  checkpoint sample-app: cycle 7 saved after superstep 0, next scan
+04:38:31  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 1, next triage
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 2, next fixer
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 3, next apply_fix
+04:38:31  fix       sample-app: nothing to fix this cycle
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 4, next verify
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 5, next publish
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 6, next scribe
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 7, next record
+04:38:31  cycle     sample-app: cycle 7 done (idle)
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 8, next final
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 9, next end
+04:38:31  checkpoint sample-app: cycle 7 saved after superstep 9, next end
+04:38:31  cycle     sample-app-2: cycle 7 starts
+04:38:31  checkpoint sample-app-2: cycle 7 saved after superstep 0, next scan
+04:38:32  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 1, next triage
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 2, next fixer
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 3, next apply_fix
+04:38:32  fix       sample-app-2: nothing to fix this cycle
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 4, next verify
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 5, next publish
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 6, next scribe
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 7, next record
+04:38:32  cycle     sample-app-2: cycle 7 done (idle)
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 8, next final
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 9, next end
+04:38:32  checkpoint sample-app-2: cycle 7 saved after superstep 9, next end
+04:38:32  cycle     crew: cycle 7 starts
+04:38:32  checkpoint crew: cycle 7 saved after superstep 0, next scan
+04:38:33  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:38:33  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:38:33  checkpoint crew: cycle 7 saved after superstep 1, next triage
+04:38:33  checkpoint crew: cycle 7 saved after superstep 2, next fixer
+04:38:33  checkpoint crew: cycle 7 saved after superstep 3, next apply_fix
+04:38:33  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:38:38  fix       crew: Tirion failed in 5s (failed)
+04:38:38  checkpoint crew: cycle 7 saved after superstep 4, next verify
+04:38:38  checkpoint crew: cycle 7 saved after superstep 5, next publish
+04:38:38  checkpoint crew: cycle 7 saved after superstep 6, next scribe
+04:38:38  checkpoint crew: cycle 7 saved after superstep 7, next record
+04:38:38  cycle     crew: cycle 7 done (idle)
+04:38:38  checkpoint crew: cycle 7 saved after superstep 8, next final
+04:38:38  checkpoint crew: cycle 7 saved after superstep 9, next end
+04:38:38  checkpoint crew: cycle 7 saved after superstep 9, next end
+04:38:38  wait      next cycle at 4:48:38 AM (600s)
+04:48:38  cycle     sample-app: cycle 8 starts
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 0, next scan
+04:48:38  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 1, next triage
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 2, next fixer
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 3, next apply_fix
+04:48:38  fix       sample-app: nothing to fix this cycle
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 4, next verify
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 5, next publish
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 6, next scribe
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 7, next record
+04:48:38  cycle     sample-app: cycle 8 done (idle)
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 8, next final
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 9, next end
+04:48:38  checkpoint sample-app: cycle 8 saved after superstep 9, next end
+04:48:38  cycle     sample-app-2: cycle 8 starts
+04:48:38  checkpoint sample-app-2: cycle 8 saved after superstep 0, next scan
+04:48:39  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 1, next triage
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 2, next fixer
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 3, next apply_fix
+04:48:39  fix       sample-app-2: nothing to fix this cycle
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 4, next verify
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 5, next publish
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 6, next scribe
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 7, next record
+04:48:39  cycle     sample-app-2: cycle 8 done (idle)
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 8, next final
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 9, next end
+04:48:39  checkpoint sample-app-2: cycle 8 saved after superstep 9, next end
+04:48:39  cycle     crew: cycle 8 starts
+04:48:39  checkpoint crew: cycle 8 saved after superstep 0, next scan
+04:48:40  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:48:40  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:48:40  checkpoint crew: cycle 8 saved after superstep 1, next triage
+04:48:40  checkpoint crew: cycle 8 saved after superstep 2, next fixer
+04:48:40  checkpoint crew: cycle 8 saved after superstep 3, next apply_fix
+04:48:40  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:48:44  fix       crew: Tirion failed in 5s (failed)
+04:48:44  checkpoint crew: cycle 8 saved after superstep 4, next verify
+04:48:44  checkpoint crew: cycle 8 saved after superstep 5, next publish
+04:48:44  checkpoint crew: cycle 8 saved after superstep 6, next scribe
+04:48:44  checkpoint crew: cycle 8 saved after superstep 7, next record
+04:48:44  cycle     crew: cycle 8 done (idle)
+04:48:44  checkpoint crew: cycle 8 saved after superstep 8, next final
+04:48:44  checkpoint crew: cycle 8 saved after superstep 9, next end
+04:48:44  checkpoint crew: cycle 8 saved after superstep 9, next end
+04:48:44  wait      next cycle at 4:58:44 AM (600s)
+04:58:44  cycle     sample-app: cycle 9 starts
+04:58:44  checkpoint sample-app: cycle 9 saved after superstep 0, next scan
+04:58:46  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 1, next triage
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 2, next fixer
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 3, next apply_fix
+04:58:46  fix       sample-app: nothing to fix this cycle
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 4, next verify
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 5, next publish
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 6, next scribe
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 7, next record
+04:58:46  cycle     sample-app: cycle 9 done (idle)
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 8, next final
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 9, next end
+04:58:46  checkpoint sample-app: cycle 9 saved after superstep 9, next end
+04:58:46  cycle     sample-app-2: cycle 9 starts
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 0, next scan
+04:58:46  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 1, next triage
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 2, next fixer
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 3, next apply_fix
+04:58:46  fix       sample-app-2: nothing to fix this cycle
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 4, next verify
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 5, next publish
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 6, next scribe
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 7, next record
+04:58:46  cycle     sample-app-2: cycle 9 done (idle)
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 8, next final
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 9, next end
+04:58:46  checkpoint sample-app-2: cycle 9 saved after superstep 9, next end
+04:58:46  cycle     crew: cycle 9 starts
+04:58:46  checkpoint crew: cycle 9 saved after superstep 0, next scan
+04:58:47  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+04:58:47  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+04:58:47  checkpoint crew: cycle 9 saved after superstep 1, next triage
+04:58:47  checkpoint crew: cycle 9 saved after superstep 2, next fixer
+04:58:47  checkpoint crew: cycle 9 saved after superstep 3, next apply_fix
+04:58:47  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+04:58:52  fix       crew: Tirion failed in 5s (failed)
+04:58:52  checkpoint crew: cycle 9 saved after superstep 4, next verify
+04:58:52  checkpoint crew: cycle 9 saved after superstep 5, next publish
+04:58:52  checkpoint crew: cycle 9 saved after superstep 6, next scribe
+04:58:52  checkpoint crew: cycle 9 saved after superstep 7, next record
+04:58:52  cycle     crew: cycle 9 done (idle)
+04:58:52  checkpoint crew: cycle 9 saved after superstep 8, next final
+04:58:52  checkpoint crew: cycle 9 saved after superstep 9, next end
+04:58:52  checkpoint crew: cycle 9 saved after superstep 9, next end
+04:58:52  wait      next cycle at 5:08:52 AM (600s)
+05:08:52  cycle     sample-app: cycle 10 starts
+05:08:52  checkpoint sample-app: cycle 10 saved after superstep 0, next scan
+05:08:53  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 1, next triage
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 2, next fixer
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 3, next apply_fix
+05:08:53  fix       sample-app: nothing to fix this cycle
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 4, next verify
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 5, next publish
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 6, next scribe
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 7, next record
+05:08:53  cycle     sample-app: cycle 10 done (idle)
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 8, next final
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 9, next end
+05:08:53  checkpoint sample-app: cycle 10 saved after superstep 9, next end
+05:08:53  cycle     sample-app-2: cycle 10 starts
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 0, next scan
+05:08:53  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 1, next triage
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 2, next fixer
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 3, next apply_fix
+05:08:53  fix       sample-app-2: nothing to fix this cycle
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 4, next verify
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 5, next publish
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 6, next scribe
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 7, next record
+05:08:53  cycle     sample-app-2: cycle 10 done (idle)
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 8, next final
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 9, next end
+05:08:53  checkpoint sample-app-2: cycle 10 saved after superstep 9, next end
+05:08:53  cycle     crew: cycle 10 starts
+05:08:53  checkpoint crew: cycle 10 saved after superstep 0, next scan
+05:08:54  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:08:54  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:08:54  checkpoint crew: cycle 10 saved after superstep 1, next triage
+05:08:54  checkpoint crew: cycle 10 saved after superstep 2, next fixer
+05:08:54  checkpoint crew: cycle 10 saved after superstep 3, next apply_fix
+05:08:54  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+05:08:59  fix       crew: Tirion failed in 5s (failed)
+05:08:59  checkpoint crew: cycle 10 saved after superstep 4, next verify
+05:08:59  checkpoint crew: cycle 10 saved after superstep 5, next publish
+05:08:59  checkpoint crew: cycle 10 saved after superstep 6, next scribe
+05:08:59  checkpoint crew: cycle 10 saved after superstep 7, next record
+05:08:59  cycle     crew: cycle 10 done (idle)
+05:08:59  checkpoint crew: cycle 10 saved after superstep 8, next final
+05:08:59  checkpoint crew: cycle 10 saved after superstep 9, next end
+05:08:59  checkpoint crew: cycle 10 saved after superstep 9, next end
+05:08:59  wait      next cycle at 5:18:59 AM (600s)
+05:18:59  cycle     sample-app: cycle 11 starts
+05:18:59  checkpoint sample-app: cycle 11 saved after superstep 0, next scan
+05:19:01  checkpoint sample-app: cycle 11 saved after superstep 1, next end
+05:19:01  cycle     sample-app: cycle 11 ended failed
+05:19:01  cycle     sample-app-2: cycle 11 starts
+05:19:01  checkpoint sample-app-2: cycle 11 saved after superstep 0, next scan
+05:19:02  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 1, next triage
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 2, next fixer
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 3, next apply_fix
+05:19:02  fix       sample-app-2: nothing to fix this cycle
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 4, next verify
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 5, next publish
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 6, next scribe
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 7, next record
+05:19:02  cycle     sample-app-2: cycle 11 done (idle)
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 8, next final
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 9, next end
+05:19:02  checkpoint sample-app-2: cycle 11 saved after superstep 9, next end
+05:19:02  cycle     crew: cycle 11 starts
+05:19:02  checkpoint crew: cycle 11 saved after superstep 0, next scan
+05:19:03  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:19:03  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:19:03  checkpoint crew: cycle 11 saved after superstep 1, next triage
+05:19:03  checkpoint crew: cycle 11 saved after superstep 2, next fixer
+05:19:03  checkpoint crew: cycle 11 saved after superstep 3, next apply_fix
+05:19:03  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+05:19:09  fix       crew: Tirion failed in 5s (failed)
+05:19:09  checkpoint crew: cycle 11 saved after superstep 4, next verify
+05:19:09  checkpoint crew: cycle 11 saved after superstep 5, next publish
+05:19:09  checkpoint crew: cycle 11 saved after superstep 6, next scribe
+05:19:09  checkpoint crew: cycle 11 saved after superstep 7, next record
+05:19:09  cycle     crew: cycle 11 done (idle)
+05:19:09  checkpoint crew: cycle 11 saved after superstep 8, next final
+05:19:09  checkpoint crew: cycle 11 saved after superstep 9, next end
+05:19:09  checkpoint crew: cycle 11 saved after superstep 9, next end
+05:19:09  wait      next cycle at 5:29:09 AM (600s)
+05:29:09  cycle     sample-app: cycle 12 starts
+05:29:09  checkpoint sample-app: cycle 12 saved after superstep 0, next scan
+05:29:11  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 1, next triage
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 2, next fixer
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 3, next apply_fix
+05:29:11  fix       sample-app: nothing to fix this cycle
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 4, next verify
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 5, next publish
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 6, next scribe
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 7, next record
+05:29:11  cycle     sample-app: cycle 12 done (idle)
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 8, next final
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 9, next end
+05:29:11  checkpoint sample-app: cycle 12 saved after superstep 9, next end
+05:29:11  cycle     sample-app-2: cycle 12 starts
+05:29:11  checkpoint sample-app-2: cycle 12 saved after superstep 0, next scan
+05:29:12  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 1, next triage
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 2, next fixer
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 3, next apply_fix
+05:29:12  fix       sample-app-2: nothing to fix this cycle
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 4, next verify
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 5, next publish
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 6, next scribe
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 7, next record
+05:29:12  cycle     sample-app-2: cycle 12 done (idle)
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 8, next final
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 9, next end
+05:29:12  checkpoint sample-app-2: cycle 12 saved after superstep 9, next end
+05:29:12  cycle     crew: cycle 12 starts
+05:29:12  checkpoint crew: cycle 12 saved after superstep 0, next scan
+05:29:13  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:29:13  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:29:13  checkpoint crew: cycle 12 saved after superstep 1, next triage
+05:29:13  checkpoint crew: cycle 12 saved after superstep 2, next fixer
+05:29:13  checkpoint crew: cycle 12 saved after superstep 3, next apply_fix
+05:29:13  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+05:29:22  fix       crew: Tirion failed in 9s (failed)
+05:29:22  checkpoint crew: cycle 12 saved after superstep 4, next verify
+05:29:22  checkpoint crew: cycle 12 saved after superstep 5, next publish
+05:29:22  checkpoint crew: cycle 12 saved after superstep 6, next scribe
+05:29:22  checkpoint crew: cycle 12 saved after superstep 7, next record
+05:29:22  cycle     crew: cycle 12 done (idle)
+05:29:22  checkpoint crew: cycle 12 saved after superstep 8, next final
+05:29:22  checkpoint crew: cycle 12 saved after superstep 9, next end
+05:29:22  checkpoint crew: cycle 12 saved after superstep 9, next end
+05:29:22  wait      next cycle at 5:39:22 AM (600s)
+05:39:22  cycle     sample-app: cycle 13 starts
+05:39:22  checkpoint sample-app: cycle 13 saved after superstep 0, next scan
+05:39:23  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 1, next triage
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 2, next fixer
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 3, next apply_fix
+05:39:23  fix       sample-app: nothing to fix this cycle
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 4, next verify
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 5, next publish
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 6, next scribe
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 7, next record
+05:39:23  cycle     sample-app: cycle 13 done (idle)
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 8, next final
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 9, next end
+05:39:23  checkpoint sample-app: cycle 13 saved after superstep 9, next end
+05:39:23  cycle     sample-app-2: cycle 13 starts
+05:39:23  checkpoint sample-app-2: cycle 13 saved after superstep 0, next scan
+05:39:24  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 1, next triage
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 2, next fixer
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 3, next apply_fix
+05:39:24  fix       sample-app-2: nothing to fix this cycle
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 4, next verify
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 5, next publish
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 6, next scribe
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 7, next record
+05:39:24  cycle     sample-app-2: cycle 13 done (idle)
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 8, next final
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 9, next end
+05:39:24  checkpoint sample-app-2: cycle 13 saved after superstep 9, next end
+05:39:24  cycle     crew: cycle 13 starts
+05:39:24  checkpoint crew: cycle 13 saved after superstep 0, next scan
+05:39:25  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:39:25  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:39:25  checkpoint crew: cycle 13 saved after superstep 1, next triage
+05:39:25  checkpoint crew: cycle 13 saved after superstep 2, next fixer
+05:39:25  checkpoint crew: cycle 13 saved after superstep 3, next apply_fix
+05:39:25  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+05:39:31  fix       crew: Tirion failed in 7s (failed)
+05:39:31  checkpoint crew: cycle 13 saved after superstep 4, next verify
+05:39:31  checkpoint crew: cycle 13 saved after superstep 5, next publish
+05:39:31  checkpoint crew: cycle 13 saved after superstep 6, next scribe
+05:39:31  checkpoint crew: cycle 13 saved after superstep 7, next record
+05:39:31  cycle     crew: cycle 13 done (idle)
+05:39:31  checkpoint crew: cycle 13 saved after superstep 8, next final
+05:39:31  checkpoint crew: cycle 13 saved after superstep 9, next end
+05:39:31  checkpoint crew: cycle 13 saved after superstep 9, next end
+05:39:31  wait      next cycle at 5:49:31 AM (600s)
+05:49:31  cycle     sample-app: cycle 14 starts
+05:49:31  checkpoint sample-app: cycle 14 saved after superstep 0, next scan
+05:49:34  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 1, next triage
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 2, next fixer
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 3, next apply_fix
+05:49:34  fix       sample-app: nothing to fix this cycle
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 4, next verify
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 5, next publish
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 6, next scribe
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 7, next record
+05:49:34  cycle     sample-app: cycle 14 done (idle)
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 8, next final
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 9, next end
+05:49:34  checkpoint sample-app: cycle 14 saved after superstep 9, next end
+05:49:34  cycle     sample-app-2: cycle 14 starts
+05:49:34  checkpoint sample-app-2: cycle 14 saved after superstep 0, next scan
+05:49:34  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:49:34  checkpoint sample-app-2: cycle 14 saved after superstep 1, next triage
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 2, next fixer
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 3, next apply_fix
+05:49:35  fix       sample-app-2: nothing to fix this cycle
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 4, next verify
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 5, next publish
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 6, next scribe
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 7, next record
+05:49:35  cycle     sample-app-2: cycle 14 done (idle)
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 8, next final
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 9, next end
+05:49:35  checkpoint sample-app-2: cycle 14 saved after superstep 9, next end
+05:49:35  cycle     crew: cycle 14 starts
+05:49:35  checkpoint crew: cycle 14 saved after superstep 0, next scan
+05:49:35  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:49:35  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:49:35  checkpoint crew: cycle 14 saved after superstep 1, next triage
+05:49:35  checkpoint crew: cycle 14 saved after superstep 2, next fixer
+05:49:35  checkpoint crew: cycle 14 saved after superstep 3, next apply_fix
+05:49:35  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+05:49:41  fix       crew: Tirion failed in 6s (failed)
+05:49:41  checkpoint crew: cycle 14 saved after superstep 4, next verify
+05:49:41  checkpoint crew: cycle 14 saved after superstep 5, next publish
+05:49:41  checkpoint crew: cycle 14 saved after superstep 6, next scribe
+05:49:41  checkpoint crew: cycle 14 saved after superstep 7, next record
+05:49:41  cycle     crew: cycle 14 done (idle)
+05:49:41  checkpoint crew: cycle 14 saved after superstep 8, next final
+05:49:41  checkpoint crew: cycle 14 saved after superstep 9, next end
+05:49:41  checkpoint crew: cycle 14 saved after superstep 9, next end
+05:49:41  wait      next cycle at 5:59:41 AM (600s)
+05:59:41  cycle     sample-app: cycle 15 starts
+05:59:41  checkpoint sample-app: cycle 15 saved after superstep 0, next scan
+05:59:43  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 1, next triage
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 2, next fixer
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 3, next apply_fix
+05:59:43  fix       sample-app: nothing to fix this cycle
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 4, next verify
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 5, next publish
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 6, next scribe
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 7, next record
+05:59:43  cycle     sample-app: cycle 15 done (idle)
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 8, next final
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 9, next end
+05:59:43  checkpoint sample-app: cycle 15 saved after superstep 9, next end
+05:59:43  cycle     sample-app-2: cycle 15 starts
+05:59:43  checkpoint sample-app-2: cycle 15 saved after superstep 0, next scan
+05:59:44  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 1, next triage
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 2, next fixer
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 3, next apply_fix
+05:59:44  fix       sample-app-2: nothing to fix this cycle
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 4, next verify
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 5, next publish
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 6, next scribe
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 7, next record
+05:59:44  cycle     sample-app-2: cycle 15 done (idle)
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 8, next final
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 9, next end
+05:59:44  checkpoint sample-app-2: cycle 15 saved after superstep 9, next end
+05:59:44  cycle     crew: cycle 15 starts
+05:59:44  checkpoint crew: cycle 15 saved after superstep 0, next scan
+05:59:45  scan      crew: 3 open, 3 in scope, 1 to try, gate ERROR
+05:59:45  scan      crew: 1 of them were left unfinished earlier tonight, so they are tried again
+05:59:45  checkpoint crew: cycle 15 saved after superstep 1, next triage
+05:59:45  checkpoint crew: cycle 15 saved after superstep 2, next fixer
+05:59:45  checkpoint crew: cycle 15 saved after superstep 3, next apply_fix
+05:59:45  fix       crew: Tirion is working on jssecurity:S8476 in crew/github.mjs:67
+06:03:18  fix       crew: Tirion finished in 214s (completed)
+06:03:18  checkpoint crew: cycle 15 saved after superstep 4, next verify
+06:03:36  check     crew: npm test passed
+06:03:36  checkpoint crew: cycle 15 saved after superstep 5, next publish

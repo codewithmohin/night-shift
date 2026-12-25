@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { baseBranchFor, nightBranchName } from "../crew/branch.mjs";
 import { createGit } from "../crew/gitops.mjs";
@@ -124,7 +124,7 @@ test("a restart checks out the night's branch instead of making a second one", a
   }
 });
 
-test("the pull request body lists the fixes, their commit SHAs and the gate", () => {
+test("the pull request body lists the fixes and their commit SHAs, and names where the gate comes from", () => {
   const body = buildPullRequestBody({
     state: {
       runId: "2026-12-21T08-50-00",
@@ -138,11 +138,10 @@ test("the pull request body lists the fixes, their commit SHAs and the gate", ()
     commits: [
       { sha: "abc1234", subject: "crew: fix AX1 in sample-app" },
       { sha: "def5678", subject: "crew: fix AX2 in sample-app" }
-    ],
-    gate: { status: "ERROR" }
+    ]
   });
   assert.match(body, /`crew\/night-test-night` into `main`/);
-  assert.match(body, /quality gate on the branch when this was opened: \*\*ERROR\*\*/);
+  assert.match(body, /SonarQube gate: read from this pull request's own analysis/);
   assert.match(body, /`abc1234` crew: fix AX1 in sample-app/);
   assert.match(body, /`def5678` crew: fix AX2 in sample-app/);
   assert.match(body, /javascript:S2871/);
@@ -328,4 +327,84 @@ test("a whole night commits to its branch, never to the base branch, and opens o
     await githubMock.close();
     repo.remove();
   }
+});
+
+/** A whole night against the two stand-ins, so a test can read the order of the calls it made. */
+async function runNightWithStandIns({ prGate, events } = {}) {
+  const repo = makeTempRepo("night-shift-night-");
+  const git = createGit({ dir: repo.dir });
+  const baseBranch = await git.currentBranch();
+  await git.ensureBranch(BRANCH);
+  const sonarMock = await startMockSonar({ gate: "ERROR", prGate, events });
+  const githubMock = await startMockGithub({ events });
+  const tirion = writeFakeTirion(repo.dir);
+  const paths = runPaths(repo.dir, "test-night");
+  const state = nightState(paths, { baseBranch });
+  const log = recordingLog();
+  const settings = testSettings({
+    root: repo.dir,
+    sonarHost: sonarMock.host,
+    fixerCommand: [process.execPath, tirion],
+    push: true,
+    merge: false,
+    github: { token: "test-token", repo: "demo/repo", apiBase: githubMock.url, mergeMethod: "merge" }
+  });
+  const context = { paths, state, log, sonarMock, githubMock, result: undefined, publish: undefined, report: undefined };
+  try {
+    context.result = await runNight({
+      settings,
+      paths,
+      log,
+      state,
+      model: resolveModel({ log }),
+      sonar: createSonar({ host: sonarMock.host, projectKey: "demo" }),
+      git,
+      github: createGitHub({ token: "test-token", repo: "demo/repo", apiBase: githubMock.url }),
+      shouldStop: () => false
+    });
+    // Read what the night wrote before the throwaway repository goes away.
+    context.publish = JSON.parse(readFileSync(join(paths.cycle("sample-app", 1), "publish.json"), "utf8"));
+    context.report = readFileSync(paths.report, "utf8");
+  } finally {
+    await sonarMock.close();
+    await githubMock.close();
+    repo.remove();
+  }
+  return context;
+}
+
+test("the pull request is opened before the first gate is read, and no branch is analysed", async () => {
+  const events = [];
+  const { result, publish, sonarMock, githubMock } = await runNightWithStandIns({ prGate: "OK", events });
+  const created = events.indexOf("pr-create");
+  const firstGateRead = events.indexOf("pr-gate");
+  assert.notEqual(created, -1, "the night opened its pull request");
+  assert.notEqual(firstGateRead, -1, "the night read the pull request's gate");
+  assert.ok(created < firstGateRead, `the pull request exists before the first gate read: ${events.join(", ")}`);
+  assert.equal(sonarMock.state.requests.analyses, 0, "no branch analysis is polled any more");
+  assert.equal(sonarMock.state.branchGateRequests, 0, "no gate is read for the night's branch");
+  assert.equal(sonarMock.state.requests.gate, 2, "only the base branch gate the scan and the report print");
+
+  assert.equal(publish.outcome, "fixed", "the pull request gate confirmed the fix");
+  assert.equal(publish.pull.number, 1);
+  assert.equal(publish.pull.gate, "OK");
+  assert.equal(githubMock.state.creates, 1, "one pull request for the night");
+  assert.equal(result.pull.number, 1, "the end of the night reuses the pull request the cycle opened");
+});
+
+test("a pull request analysis that never appears leaves the fix unconfirmed, and the report says why in one line", async () => {
+  // No prGate: the stand-in answers 404 for the pull request gate, exactly as SonarQube does before
+  // it has analysed the pull request. That is pending, and it must not read as a failed fix.
+  const { result, publish, report, state } = await runNightWithStandIns({ prGate: undefined });
+  assert.equal(publish.outcome, "unconfirmed", "a pull request with no analysis yet does not confirm a fix");
+  assert.match(publish.reason, /pull request #1 has no SonarQube analysis yet: its analysis did not appear within 5s/);
+  assert.equal(publish.reason.split("\n").length, 1, "the reason is one line");
+  assert.equal(result.pull.gate, "UNKNOWN");
+  assert.equal(result.pull.gateSettled, false);
+
+  assert.match(report, /## Committed, not confirmed/);
+  assert.match(report, /pull request #1 has no SonarQube analysis yet: its analysis did not appear within 5s/);
+  assert.match(report, /Check the pull request's analysis for the 1 fix/);
+  const attempt = Object.values(state.current.attempts).find((candidate) => candidate.outcome === "unconfirmed");
+  assert.notEqual(attempt, undefined, "the fix is recorded as unconfirmed, not as fixed");
 });

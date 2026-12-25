@@ -7,11 +7,14 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runCycle } from "../crew/cycle.mjs";
 import { createGit } from "../crew/gitops.mjs";
+import { createGitHub } from "../crew/github.mjs";
 import { resolveModel } from "../crew/model.mjs";
 import { runPaths } from "../crew/paths.mjs";
 import { createSonar } from "../crew/sonar.mjs";
 import { createStateStore, emptyState } from "../crew/state.mjs";
-import { makeTempRepo, recordingLog, startMockSonar, testSettings, writeFakeTirion } from "./helpers.mjs";
+import { makeTempRepo, recordingLog, startMockGithub, startMockSonar, testSettings, writeFakeTirion } from "./helpers.mjs";
+
+const BRANCH = "crew/night-test-night";
 
 const CHILD = fileURLToPath(new URL("./fixtures/cycle-child.mjs", import.meta.url));
 
@@ -86,9 +89,9 @@ test("a process killed in the middle of a fix resumes the same cycle without sca
 
 test("a finished cycle is not repeated by the next process", async () => {
   const repo = makeTempRepo("night-shift-repeat-");
-  // Push on, and the analysis closes only the issue the first cycle fixed: the rest of the queue
-  // is still open when the second process starts.
-  const sonarMock = await startMockSonar({ gate: "ERROR", resolve: ["AX1"] });
+  // Push on, and the pull request's gate is OK, which is what confirms the first cycle's fix.
+  const sonarMock = await startMockSonar({ gate: "ERROR", prGate: "OK" });
+  const githubMock = await startMockGithub({});
   const tirion = writeFakeTirion(repo.dir);
   try {
     const log = recordingLog();
@@ -106,9 +109,13 @@ test("a finished cycle is not repeated by the next process", async () => {
     );
     const sonar = createSonar({ host: sonarMock.host, projectKey: "demo" });
     const git = createGit({ dir: repo.dir });
-    const first = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model: resolveModel({ log }), sonar, git });
+    const baseBranch = await git.currentBranch();
+    await git.ensureBranch(BRANCH);
+    state.setBranch({ branch: BRANCH, baseBranch });
+    const github = createGitHub({ token: "test-token", repo: "demo/repo", apiBase: githubMock.url });
+    const first = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model: resolveModel({ log }), sonar, git, github });
     assert.equal(first.status, "succeeded");
-    assert.equal(first.output.outcome, "fixed", "SonarQube confirmed the fix, so the issue is retired");
+    assert.equal(first.output.outcome, "fixed", "the pull request gate confirmed the fix, so the issue is retired");
     const attemptsAfterFirst = Object.keys(state.current.attempts).length;
 
     const reloaded = createStateStore(paths.state);
@@ -122,15 +129,18 @@ test("a finished cycle is not repeated by the next process", async () => {
       state: reloaded,
       model: resolveModel({ log }),
       sonar,
-      git
+      git,
+      github
     });
     assert.equal(second.status, "succeeded");
     assert.notEqual(second.output.issueKey, "AX1", "the second cycle does not take the issue the first one fixed");
     assert.equal(reloaded.current.attempts["sample-app::AX1"].tries, 1, "the retired issue is never tried again");
     assert.equal(reloaded.wasAttempted("sample-app", "AX1"), true);
     assert.equal(attemptsAfterFirst, 1);
+    assert.equal(githubMock.state.creates, 1, "both cycles share the night's one pull request");
   } finally {
     await sonarMock.close();
+    await githubMock.close();
     repo.remove();
   }
 });

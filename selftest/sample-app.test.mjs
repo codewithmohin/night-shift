@@ -16,17 +16,17 @@ import { PROJECT_ROOT } from "./helpers.mjs";
  * S2688, S4125 across tickets.js, dates.js and report.js) were fixed for real, so they are gone
  * from this list. The crew itself then took the last `isNaN` in tickets.js (javascript:S7773) off
  * the queue, which is why the S6679 entry that used to sit here is gone as well: the code now
- * calls `Number.isNaN`. What remains is the rest of the crew's playground, the defects SonarQube
- * does not report on this project, kept so the sample app stays a realistic queue. One new S4125
- * issue in sample-app-2/extra.js is the active fixture for the next run.
+ * calls `Number.isNaN`. The S4125 fixture in sample-app-2/extra.js went the same way on 2026-12-21:
+ * the crew's own pull request fixed it, so it is no longer guarded here. What remains is the rest of
+ * the crew's playground, the defects SonarQube does not report on this project, kept so the sample
+ * app stays a realistic queue.
  */
 const DEFECTS = [
   { file: "sample-app/tickets.js", rule: "javascript:S2871", pattern: /copy\.sort\(\);/ },
   { file: "sample-app/tickets.js", rule: "javascript:S3981", pattern: /tickets\.length >= 0/ },
   { file: "sample-app/tickets.js", rule: "javascript:S2201", pattern: /tickets\.map\(\(ticket\) => \{/ },
   { file: "sample-app/dates.js", rule: "javascript:S2871", pattern: /copy\.sort\(\);/ },
-  { file: "sample-app/report.js", rule: "javascript:S6959", pattern: /\.reduce\(\(sum, ticket\) => sum \+ ticket\.priority\)/ },
-  { file: "sample-app-2/extra.js", rule: "javascript:S4125", pattern: /typeof value === "String"/ }
+  { file: "sample-app/report.js", rule: "javascript:S6959", pattern: /\.reduce\(\(sum, ticket\) => sum \+ ticket\.priority\)/ }
 ];
 
 test("every tracked sample-app defect is still present", () => {
@@ -34,7 +34,7 @@ test("every tracked sample-app defect is still present", () => {
     const source = readFileSync(join(PROJECT_ROOT, defect.file), "utf8");
     assert.match(source, defect.pattern, `${defect.rule} is missing from ${defect.file}`);
   }
-  assert.equal(DEFECTS.length, 6, "the tracked sample apps still have 6 guarded defects");
+  assert.equal(DEFECTS.length, 5, "the tracked sample apps still have 5 guarded defects");
 });
 
 /**

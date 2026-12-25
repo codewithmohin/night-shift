@@ -1,0 +1,44 @@
+{
+  "runId": "2026-12-21T17-31-23",
+  "startedAt": "2026-12-21T17:31:23.086Z",
+  "deadline": "2026-12-21T23:31:23.086Z",
+  "hours": 6,
+  "intervalSeconds": 600,
+  "cycle": 3,
+  "finishedAt": "2026-12-21T18:04:43.294Z",
+  "stopReason": "signal",
+  "branch": "crew/night-2026-12-21T17-31-23",
+  "baseBranch": "main",
+  "pullRequest": {
+    "number": 3,
+    "url": "https://github.com/codewithmohin/night-shift/pull/3",
+    "at": "2026-12-21T18:04:27.377Z"
+  },
+  "merged": null,
+  "attempts": {
+    "crew::AaKW_7i3gDY9FuzkejMN": {
+      "project": "crew",
+      "issueKey": "AaKW_7i3gDY9FuzkejMN",
+      "outcome": "fixed",
+      "retired": true,
+      "tries": 1,
+      "firstAt": "2026-12-21T17:34:04.563Z",
+      "at": "2026-12-21T17:34:04.563Z",
+      "rule": "javascript:S8786",
+      "path": "crew/github.mjs",
+      "line": 54,
+      "commit": "9cd5d49",
+      "reason": "pull request #3 gate is OK",
+      "note": "Cycle 1: javascript:S8786 in crew/github.mjs:54, the project's checks passed and SonarQube confirmed the issue is gone."
+    }
+  },
+  "totals": {
+    "fixed": 1,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 0,
+    "idleCycles": 8
+  }
+}

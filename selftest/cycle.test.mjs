@@ -5,11 +5,14 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { runCycle } from "../crew/cycle.mjs";
 import { createGit } from "../crew/gitops.mjs";
+import { createGitHub } from "../crew/github.mjs";
 import { resolveModel } from "../crew/model.mjs";
 import { readJsonLines, runPaths } from "../crew/paths.mjs";
 import { createSonar } from "../crew/sonar.mjs";
 import { createStateStore, emptyState } from "../crew/state.mjs";
-import { makeTempRepo, recordingLog, startMockSonar, testSettings, writeFakeTirion } from "./helpers.mjs";
+import { makeTempRepo, recordingLog, startMockGithub, startMockSonar, testSettings, writeFakeTirion } from "./helpers.mjs";
+
+const BRANCH = "crew/night-test-night";
 
 function freshState(paths) {
   const state = createStateStore(paths.state);
@@ -25,9 +28,11 @@ function freshState(paths) {
   return state;
 }
 
-test("one cycle scans, fixes, checks, commits and records the work", async () => {
+test("one cycle scans, fixes, checks, commits, opens the pull request and records the work", async () => {
   const repo = makeTempRepo();
-  const sonarMock = await startMockSonar({ gate: "ERROR" });
+  // The pull request's own analysis is the one that confirms a fix: the branch is never analysed.
+  const sonarMock = await startMockSonar({ gate: "ERROR", prGate: "OK" });
+  const githubMock = await startMockGithub({});
   const fake = writeFakeTirion(repo.dir);
   try {
     const log = recordingLog();
@@ -36,9 +41,23 @@ test("one cycle scans, fixes, checks, commits and records the work", async () =>
     const state = freshState(paths);
     const sonar = createSonar({ host: sonarMock.host, projectKey: "demo" });
     const git = createGit({ dir: repo.dir });
+    const baseBranch = await git.currentBranch();
+    await git.ensureBranch(BRANCH);
+    state.setBranch({ branch: BRANCH, baseBranch });
     const model = resolveModel({ log });
 
-    const result = await runCycle({ settings, project: settings.projects[0], cycle: 1, paths, log, state, model, sonar, git });
+    const result = await runCycle({
+      settings,
+      project: settings.projects[0],
+      cycle: 1,
+      paths,
+      log,
+      state,
+      model,
+      sonar,
+      git,
+      github: createGitHub({ token: "test-token", repo: "demo/repo", apiBase: githubMock.url })
+    });
 
     assert.equal(result.status, "succeeded", JSON.stringify(result.output));
     assert.equal(result.output.issueKey, "AX1", "the most severe issue is the one the crew takes");
@@ -67,8 +86,11 @@ test("one cycle scans, fixes, checks, commits and records the work", async () =>
     assert.match(text, /publish\s+sample-app: fixed/);
     assert.match(text, /cycle\s+sample-app: cycle 1 done \(fixed\)/);
     assert.match(text, /checkpoint\s+sample-app: cycle 1 saved after superstep/);
+    assert.equal(githubMock.state.creates, 1, "the cycle opened the night's pull request");
+    assert.equal(sonarMock.state.requests.analyses, 0, "the cycle never waited for a branch analysis");
   } finally {
     await sonarMock.close();
+    await githubMock.close();
     repo.remove();
   }
 });

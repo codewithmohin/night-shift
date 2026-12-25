@@ -91,7 +91,7 @@ export function createGit({ dir, env = {} }) {
       const run = await git(args, 180_000);
       return { ok: run.code === 0, stdout: run.stdout, stderr: run.stderr };
     },
-    /** Undo the last commit, keeping nothing: used when SonarQube rejects a fix. */
+    /** Undo the last commit, keeping nothing: the crew's own escape hatch on a branch it owns. */
     async revertHead() {
       const run = await git(["revert", "--no-edit", "HEAD"], 120_000);
       return { ok: run.code === 0, stdout: run.stdout, stderr: run.stderr };

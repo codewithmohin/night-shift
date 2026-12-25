@@ -1,0 +1,20 @@
+{
+  "applied": true,
+  "issueKey": "AaKXEfoOBd4_MKOvx95H",
+  "issue": {
+    "key": "AaKXEfoOBd4_MKOvx95H",
+    "rule": "javascript:S4125",
+    "severity": "CRITICAL",
+    "type": "BUG",
+    "path": "sample-app-2/extra.js",
+    "line": 3,
+    "message": "Invalid typeof comparison value."
+  },
+  "reason": "",
+  "tirionText": "I changed the typeof comparison on line 3 from typeof value === \"String\" to typeof value === \"string\". This resolves the SonarQube javascript:S4125 issue, as typeof always returns lowercase type strings in JavaScript (e.g., \"string\", not \"String\"). All tests pass, confirming the behavior is unchanged and the fix is safe.",
+  "tirion": {
+    "status": "completed",
+    "exitCode": 0,
+    "durationMs": 31789
+  }
+}

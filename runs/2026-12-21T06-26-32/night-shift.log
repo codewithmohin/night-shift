@@ -1,0 +1,4 @@
+Night Shift 2026-12-21T06-26-32: sample-app, sample-app-2, crew
+06:26:32  start     1h, a cycle every 300s, push on
+06:26:32  start     this night ends at 2026-12-21T07:26:32.650Z
+06:26:32  error     the git tree has uncommitted changes; commit or stash them, or pass --allow-dirty

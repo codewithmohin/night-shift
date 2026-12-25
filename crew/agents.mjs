@@ -127,7 +127,7 @@ export function buildWorkOrder({ issue, plan, caution, project }) {
     `1. Open ${issue.path} and read the code around line ${issue.line ?? 1}.`,
     `2. Make the smallest change that removes this exact problem. The plan from the crew: ${plan}`,
     "3. Change nothing else. Do not touch tests, do not reformat the file, do not rename anything.",
-    "4. Run `npm run check` and make sure it passes.",
+    "4. Run `npm test` and make sure it passes.",
     "5. Reply with one short paragraph: what you changed, and why it is safe.",
     "",
     caution === undefined || caution === "" ? "" : `Watch out for: ${caution}`,

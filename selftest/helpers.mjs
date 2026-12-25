@@ -47,10 +47,16 @@ export const SAMPLE_ISSUES = [
  * act like a fresh analysis that closes the issue it was asked about.
  */
 export async function startMockSonar(options = {}) {
+  // A shared list, when a test wants the order of the calls the two stand-ins see: "pr-create" and
+  // "pr-gate". Undefined means the test does not care.
+  const events = options.events;
   const state = {
     issues: options.issues ?? SAMPLE_ISSUES.map((issue) => ({ ...issue })),
     gate: options.gate ?? "ERROR",
     requests: { issues: 0, gate: 0, analyses: 0 },
+    // A gate read that names the night's branch: SonarQube Cloud never answers one, so it must not
+    // be asked any more.
+    branchGateRequests: 0,
     analysisAt: options.analysisAt ?? "2026-12-20T00:00:00+0000",
     // The gate of the pull request's own analysis. Undefined means SonarQube has not analysed the
     // pull request yet, which is a 404 until it does.
@@ -84,6 +90,7 @@ export async function startMockSonar(options = {}) {
     if (url.pathname === "/api/qualitygates/project_status") {
       if (url.searchParams.get("pullRequest") !== null) {
         state.prGateRequests += 1;
+        events?.push("pr-gate");
         if (state.prGate === undefined) {
           response.writeHead(404, { "content-type": "application/json" });
           return response.end(JSON.stringify({ errors: [{ msg: "No analysis found for pull request" }] }));
@@ -91,6 +98,7 @@ export async function startMockSonar(options = {}) {
         return send({ projectStatus: { status: state.prGate === "CLEARED" ? "OK" : state.prGate, conditions: [] } });
       }
       state.requests.gate += 1;
+      if (url.searchParams.get("branch") !== null) state.branchGateRequests += 1;
       return send({ projectStatus: { status: state.gate === "CLEARED" ? "OK" : state.gate, conditions: [] } });
     }
     if (url.pathname === "/api/project_analyses/search") {
@@ -129,6 +137,7 @@ export async function startMockSonar(options = {}) {
  * way a token without the pull request permission is refused.
  */
 export async function startMockGithub(options = {}) {
+  const events = options.events;
   const state = {
     pulls: [],
     creates: 0,
@@ -172,6 +181,7 @@ export async function startMockGithub(options = {}) {
           return send(state.createStatus, { message: "Resource not accessible by personal access token" });
         }
         state.creates += 1;
+        events?.push("pr-create");
         const body = JSON.parse(raw === "" ? "{}" : raw);
         state.lastBody = body;
         const pull = { number: state.nextNumber, head: body.head, base: body.base, merged: false };

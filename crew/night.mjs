@@ -38,7 +38,7 @@ export async function runNight(input) {
     for (const project of settings.projects) {
       if (shouldStop() || Date.now() >= deadline) break;
       try {
-        const result = await runCycle({ settings, project, cycle, paths, log, state, model, sonar, git });
+        const result = await runCycle({ settings, project, cycle, paths, log, state, model, sonar, git, github });
         if (result.status !== "succeeded") {
           log.line("cycle", `${project.name}: cycle ${cycle} ended ${result.status}`);
         }
