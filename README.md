@@ -19,7 +19,7 @@ Built for the [Night Shift hackathon](https://www.wemakedevs.org/hackathons/nigh
 `sample-app/` is a small support-desk library written in an old style. SonarQube reports 18 real
 issues in it: a sort with no compare function, a loop that can never finish, `NaN` comparisons, an
 extra argument in a call, a duplicated `if` condition, a `reduce` with no initial value, and more.
-It is the crew's queue. Fix all 18 and the project's quality gate goes from red to green.
+It is the crew's queue: every fix the crew makes comes from this list.
 
 You can point the crew at any repository instead: see `night-shift.config.json`.
 
@@ -112,7 +112,7 @@ already on disk and not repeated.
 ```
 crew/           the agents, the workflow, the tools, the night loop, the report
 sample-app/     the legacy module the crew cleans up (the queue), with its own tests
-selftest/       96 tests, no API key needed
+selftest/       the crew's own tests, no API key needed
 scripts/        reset: the escape hatch
 runs/           every night's log, checkpoints, journal and morning report
 ```
@@ -124,7 +124,7 @@ Node.js 22.18 or later, and Tirion installed (`curl -fsSL https://raw.githubuser
 ```bash
 npm install
 cp .env.example .env      # then fill SONAR_TOKEN; OMEGA_LIVE_MODEL is optional
-npm test                  # 93 tests, no key needed
+npm test                  # the crew's tests, no key needed
 ```
 
 `.env`:
@@ -181,7 +181,7 @@ Two things, and then it runs by itself.
 ## Tests
 
 ```bash
-npm test          # 93 tests: the crew, its pull requests, and the sample app
+npm test          # the crew, its pull requests, and the sample app
 npm run check     # only the sample app's tests, what the crew runs on every fix
 ```
 
@@ -209,6 +209,14 @@ pushed. No key, no network, no Tirion needed.
   report's per-fix line is the place to check.
 - A SonarQube analysis takes a minute or two, so a cycle is not instant. The crew waits for it.
 
+## AI tools used
+
+- Tirion (Sonar): every code change the crew makes.
+- Omega (Future AGI): the agent workflow, its steps and its checkpoints.
+- The language model the agents think with, set in OMEGA_LIVE_MODEL.
+- An AI coding assistant (Instinct) wrote this project's code with me, from my direction.
+
 ## License
 
 MIT. See `LICENSE`.
+
