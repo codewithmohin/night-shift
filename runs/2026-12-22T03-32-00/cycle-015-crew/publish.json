@@ -1,0 +1,17 @@
+{
+  "outcome": "fixed",
+  "commit": "035f129",
+  "pull": {
+    "number": 4,
+    "url": "https://github.com/codewithmohin/night-shift/pull/4",
+    "gate": "OK",
+    "gateSettled": true
+  },
+  "gate": "OK",
+  "sonar": {
+    "confirmed": true,
+    "detail": "pull request #4 gate is OK",
+    "gate": "OK"
+  },
+  "reason": "pull request #4 gate is OK"
+}

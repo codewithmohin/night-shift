@@ -1,0 +1,20 @@
+{
+  "applied": false,
+  "issueKey": "AaKW_7i3gDY9FuzkejMN",
+  "issue": {
+    "key": "AaKW_7i3gDY9FuzkejMN",
+    "rule": "javascript:S8786",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "path": "crew/github.mjs",
+    "line": 54,
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+  },
+  "reason": "Tirion was cancelled before it finished (exit 130), so the issue stays in the queue",
+  "tirionText": "",
+  "tirion": {
+    "status": "cancelled",
+    "exitCode": 130,
+    "durationMs": 12078
+  }
+}

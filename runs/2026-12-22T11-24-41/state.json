@@ -1,0 +1,42 @@
+{
+  "runId": "2026-12-22T11-24-41",
+  "startedAt": "2026-12-22T11:24:41.249Z",
+  "deadline": "2026-12-22T12:24:41.249Z",
+  "hours": 1,
+  "intervalSeconds": 300,
+  "cycle": 2,
+  "finishedAt": "2026-12-22T11:26:44.572Z",
+  "stopReason": "signal",
+  "branch": "crew/night-2026-12-22T11-24-41",
+  "baseBranch": "main",
+  "pullRequest": {
+    "number": 5,
+    "url": "https://github.com/codewithmohin/night-shift/pull/5",
+    "at": "2026-12-22T11:25:56.592Z"
+  },
+  "merged": null,
+  "attempts": {
+    "crew::AaKW_7i3gDY9FuzkejMN": {
+      "project": "crew",
+      "issueKey": "AaKW_7i3gDY9FuzkejMN",
+      "outcome": "cancelled",
+      "retired": false,
+      "tries": 1,
+      "firstAt": "2026-12-22T11:25:49.949Z",
+      "at": "2026-12-22T11:25:49.949Z",
+      "rule": "javascript:S8786",
+      "path": "crew/github.mjs",
+      "line": 54,
+      "reason": "Tirion was cancelled before it finished (exit 130), so the issue stays in the queue"
+    }
+  },
+  "totals": {
+    "fixed": 0,
+    "failed": 0,
+    "discarded": 0,
+    "reverted": 0,
+    "unconfirmed": 0,
+    "cancelled": 1,
+    "idleCycles": 5
+  }
+}

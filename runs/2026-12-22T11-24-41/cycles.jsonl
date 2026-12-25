@@ -1,0 +1,6 @@
+{"at":"2026-12-22T11:24:43.590Z","cycle":1,"project":"sample-app","issueKey":null,"outcome":"idle","note":"Cycle 1: nothing to fix, the queue was empty or the change was skipped."}
+{"at":"2026-12-22T11:24:44.532Z","cycle":1,"project":"sample-app-2","issueKey":null,"outcome":"idle","note":"Cycle 1: nothing to fix, the queue was empty or the change was skipped."}
+{"at":"2026-12-22T11:25:36.556Z","cycle":2,"project":"sample-app","issueKey":null,"outcome":"idle","note":"Cycle 2: nothing to fix, the queue was empty or the change was skipped."}
+{"at":"2026-12-22T11:25:37.163Z","cycle":2,"project":"sample-app-2","issueKey":null,"outcome":"idle","note":"Cycle 2: nothing to fix, the queue was empty or the change was skipped."}
+{"at":"2026-12-22T11:25:49.963Z","cycle":2,"project":"crew","issueKey":"AaKW_7i3gDY9FuzkejMN","rule":"javascript:S8786","path":"crew/github.mjs","outcome":"idle","note":"Cycle 2: nothing to fix, the queue was empty or the change was skipped."}
+{"at":"2026-12-22T11:26:44.572Z","outcome":"pull-request","note":"#5 open, gate ERROR, left open for you: the crew merges only with --merge"}

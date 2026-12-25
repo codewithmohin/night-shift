@@ -1,0 +1,49 @@
+Night Shift 2026-12-22T12-34-35: sample-app, sample-app-2, crew
+12:34:35  start     1h, a cycle every 300s, push on
+12:34:35  start     this night ends at 2026-12-22T13:34:35.851Z
+12:34:36  start     Tirion tirion 0.5.0.983+a793bae22837
+12:34:36  start     SonarQube https://sonarcloud.io/ project codewithmohin_night-shift: gate ERROR
+12:34:36  branch    crew/night-2026-12-22T12-34-35 from main: every fix is committed here, never to main
+12:34:36  branch    pull requests for codewithmohin/night-shift, left open for you to merge
+12:34:36  model     agents think with the offline model night-shift-offline (set OMEGA_LIVE_MODEL to use a real one)
+12:34:36  cycle     sample-app: cycle 1 starts
+12:34:36  checkpoint sample-app: cycle 1 saved after superstep 0, next scan
+12:34:37  scan      sample-app: 3 open, 0 in scope, 0 to try, gate ERROR
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 1, next triage
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 2, next fixer
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 3, next apply_fix
+12:34:37  fix       sample-app: nothing to fix this cycle
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 4, next verify
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 5, next publish
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 6, next scribe
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 7, next record
+12:34:37  cycle     sample-app: cycle 1 done (idle)
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 8, next final
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+12:34:37  checkpoint sample-app: cycle 1 saved after superstep 9, next end
+12:34:37  cycle     sample-app-2: cycle 1 starts
+12:34:37  checkpoint sample-app-2: cycle 1 saved after superstep 0, next scan
+12:34:38  scan      sample-app-2: 3 open, 0 in scope, 0 to try, gate ERROR
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 1, next triage
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 2, next fixer
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 3, next apply_fix
+12:34:38  fix       sample-app-2: nothing to fix this cycle
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 4, next verify
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 5, next publish
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 6, next scribe
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 7, next record
+12:34:38  cycle     sample-app-2: cycle 1 done (idle)
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 8, next final
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+12:34:38  checkpoint sample-app-2: cycle 1 saved after superstep 9, next end
+12:34:38  cycle     crew: cycle 1 starts
+12:34:38  checkpoint crew: cycle 1 saved after superstep 0, next scan
+12:34:39  scan      crew: 3 open, 3 in scope, 3 to try, gate ERROR
+12:34:39  checkpoint crew: cycle 1 saved after superstep 1, next triage
+12:34:39  checkpoint crew: cycle 1 saved after superstep 2, next fixer
+12:34:39  checkpoint crew: cycle 1 saved after superstep 3, next apply_fix
+12:34:39  fix       crew: Tirion is working on javascript:S8786 in crew/github.mjs:54
+12:35:46  fix       crew: Tirion finished in 68s (completed)
+12:35:46  checkpoint crew: cycle 1 saved after superstep 4, next verify
+12:36:01  check     crew: npm test passed
+12:36:01  checkpoint crew: cycle 1 saved after superstep 5, next publish
